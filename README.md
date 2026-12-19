@@ -5,7 +5,7 @@ The new public website for Green Award. The design follows the client's feedback
 - The **header** combines Options 2 and 3: a light top bar, a prominent logo, mega menus and an **Apply** button.
 - The **programme panels** come from Option 3.
 - The **audience cards** come from Option 2.
-- The **mission band** and **news-and-insights** layout come from Option 1.
+- The **mission band** comes from Option 1; the homepage **News** section (lead story plus four, no filters) from Option 3.
 - The provider **world map** is new.
 
 ## Stack
@@ -53,8 +53,9 @@ src/
     home/              Homepage sections
     content/           Block renderer, the blocks and the inner-page template
     news/, providers/, map/   Feature components (cards, explorers, map)
-  app/                 Routes. Pages only fetch data through lib/ and compose components.
-  proxy.ts             Returns a real 404 for unknown slugs before streaming starts
+  app/[lang]/          Routes, one tree for every language. Pages only fetch data through lib/ and compose components.
+  i18n/                Locales, translation catalogs, translator, localised Link and metadata
+  proxy.ts             Maps URLs to languages and returns a real 404 for unknown paths
 ```
 
 ### Pages are made of blocks
@@ -72,6 +73,31 @@ All Inland programmes share one template (`app/inland/programmes/[slug]`). Addin
 ### Documents live in one library
 
 `content/documents.ts` is the single source for requirements, tariffs and applications. Pages reference a document by sector or programme, so updating a file updates every page that shows it.
+
+## Languages
+
+The site is available in English, Dutch, German and French. English keeps unprefixed URLs (`/seagoing`); the others are prefixed (`/nl/seagoing`, `/de/seagoing`, `/fr/seagoing`). The EN · NL · DE · FR switch in the top bar opens the same page in the other language.
+
+How it works:
+
+- Every route lives under `app/[lang]`. `src/proxy.ts` maps public URLs onto it, redirects `/en/...` to the unprefixed URL, and sends unknown paths to a real 404.
+- Translations are gettext-style catalogs keyed by the English text, in `src/i18n/messages/`:
+  - `ui/<locale>.json`: interface text (buttons, filters, labels). These are also sent to the browser.
+  - `content/<locale>.json`: page copy (pages, programmes, news, navigation). These stay on the server.
+  - `untranslatable.json`: names and places that stay as they are.
+- The content layer (`lib/content.ts`) reads the locale with `next/root-params` and returns translated content, so components never need a `lang` prop. Links use `@/i18n/link`, which keeps visitors in their language.
+- A missing translation falls back to English, so an incomplete catalog never breaks a page.
+- Each page sets its canonical URL and `hreflang` alternates, and the sitemap lists every language.
+
+Changing text:
+
+```powershell
+npm run i18n:check
+```
+
+This lists any English text without a translation, and catalog entries whose English text no longer exists. `npm run i18n:check -- --write` adds the missing entries (empty) for translators to fill in.
+
+**The current Dutch, German and French texts are a first translation. A native speaker at Green Award should review them before launch.**
 
 ## Routes
 
@@ -94,7 +120,7 @@ These are placeholders, not bugs:
 - **Document files**: add `href` to each entry in `content/documents.ts`. Until then the site shows "File coming soon".
 - **Provider locations**: only 5 providers have map coordinates (`content/providers.ts` → `location`). The others appear in the list only.
 - **Legal texts** (cookies, disclaimer, privacy) and the **team and board** members.
-- **Translations** (NL, DE, FR) are shown as "coming", waiting for the CMS translation workflow.
+- **Translation review**: the NL, DE and FR texts need checking by native speakers (see Languages).
 - **Photos** for the river cruise programmes reuse existing inland photos.
 - **Contact form and newsletter**: connect `NEWSLETTER_WEBHOOK_URL`. A contact form needs a mail service before it can be added.
 - **News text**: the articles use headlines from the design files with short summary bodies. Replace them with the real articles.

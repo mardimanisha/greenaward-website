@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { newsTypeLabels, sectorLabels } from "@/content/news";
+import { useI18n } from "@/i18n/client";
+import { Link } from "@/i18n/link";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { NewsArticle } from "@/types/content";
@@ -11,11 +14,12 @@ type Variant = "card" | "feature" | "compact" | "insight";
 
 /** One article teaser in four layouts; all share the same tags and date format. */
 export function NewsCard({ article, variant = "card", className }: { article: NewsArticle; variant?: Variant; className?: string }) {
+  const { locale, t } = useI18n();
   const href = `/news/${article.slug}`;
   const meta = (
     <p className="text-[12.5px] font-semibold tracking-wide text-ocean uppercase">
       {article.topic}
-      <span className="font-medium text-muted-foreground normal-case"> · {formatDate(article.date, variant === "feature" ? "long" : "short")}</span>
+      <span className="font-medium text-muted-foreground normal-case"> · {formatDate(article.date, locale, variant === "feature" ? "long" : "short")}</span>
     </p>
   );
 
@@ -27,7 +31,7 @@ export function NewsCard({ article, variant = "card", className }: { article: Ne
         </div>
         <div className="p-6">
           <p className="text-[11.5px] font-bold tracking-[0.12em] text-lime-bright uppercase">
-            {newsTypeLabels[article.type]} · {article.sectors.map((s) => sectorLabels[s]).join(" · ")}
+            {t(newsTypeLabels[article.type])} · {article.sectors.map((s) => t(sectorLabels[s])).join(" · ")}
           </p>
           <h3 className="mt-1.5 text-lg leading-snug font-bold text-white group-hover:underline">{article.title}</h3>
         </div>
@@ -67,15 +71,15 @@ export function NewsCard({ article, variant = "card", className }: { article: Ne
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap gap-1.5">
-          <Badge className="bg-sky text-navy">{newsTypeLabels[article.type]}</Badge>
+          <Badge className="bg-sky text-navy">{t(newsTypeLabels[article.type])}</Badge>
           {article.sectors.map((sector) => (
             <Badge key={sector} variant="outline" className="border-lime/40 bg-lime-soft text-[#5b6512]">
-              {sectorLabels[sector]}
+              {t(sectorLabels[sector])}
             </Badge>
           ))}
         </div>
         <h3 className="mt-3 text-[17px] leading-snug font-bold group-hover:text-ocean">{article.title}</h3>
-        <p className="mt-auto pt-3 text-sm text-muted-foreground">{formatDate(article.date)}</p>
+        <p className="mt-auto pt-3 text-sm text-muted-foreground">{formatDate(article.date, locale)}</p>
       </div>
     </Link>
   );

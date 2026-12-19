@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/link";
 import type { Link as LinkType } from "@/types/content";
 
 type ButtonProps = React.ComponentProps<typeof Button>;

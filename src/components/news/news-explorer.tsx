@@ -8,6 +8,7 @@ import { NewsCard } from "@/components/news/news-card";
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { newsTypeLabels, sectorLabels } from "@/content/news";
+import { useI18n } from "@/i18n/client";
 import { filterNews, isNewsType, isSector, newsTypes, sectors } from "@/lib/news";
 import type { NewsArticle, NewsType, Sector } from "@/types/content";
 
@@ -18,6 +19,7 @@ const toggleItemClass = "h-9 px-3.5 text-[13.5px] font-semibold data-[state=on]:
  * so filtered views can be shared and linked to from the homepage chips.
  */
 export function NewsExplorer({ articles }: { articles: NewsArticle[] }) {
+  const { t } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -45,23 +47,23 @@ export function NewsExplorer({ articles }: { articles: NewsArticle[] }) {
   return (
     <div>
       <div className="flex flex-col gap-4 border-b border-border pb-6 xl:flex-row xl:items-center">
-        <ToggleGroup type="single" variant="outline" value={type} onValueChange={(value) => update("type", value || "all")} aria-label="Content type" className="flex-wrap">
+        <ToggleGroup type="single" variant="outline" value={type} onValueChange={(value) => update("type", value || "all")} aria-label={t("Content type")} className="flex-wrap">
           <ToggleGroupItem value="all" className={toggleItemClass}>
-            All types
+            {t("All types")}
           </ToggleGroupItem>
           {newsTypes.map((item) => (
             <ToggleGroupItem key={item} value={item} className={toggleItemClass}>
-              {newsTypeLabels[item]}
+              {t(newsTypeLabels[item])}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <ToggleGroup type="single" variant="outline" value={sector} onValueChange={(value) => update("sector", value || "all")} aria-label="Sector" className="flex-wrap">
+        <ToggleGroup type="single" variant="outline" value={sector} onValueChange={(value) => update("sector", value || "all")} aria-label={t("Sector")} className="flex-wrap">
           <ToggleGroupItem value="all" className={toggleItemClass}>
-            All sectors
+            {t("All sectors")}
           </ToggleGroupItem>
           {sectors.map((item) => (
             <ToggleGroupItem key={item} value={item} className={toggleItemClass}>
-              {sectorLabels[item]}
+              {t(sectorLabels[item])}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
@@ -71,15 +73,15 @@ export function NewsExplorer({ articles }: { articles: NewsArticle[] }) {
             type="search"
             defaultValue={query}
             onChange={(event) => update("q", event.target.value)}
-            placeholder="Search news…"
-            aria-label="Search news"
+            placeholder={t("Search news…")}
+            aria-label={t("Search news")}
             className="h-9 pl-9"
           />
         </div>
       </div>
 
       <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">
-        {visible.length} {visible.length === 1 ? "item" : "items"}
+        {t(visible.length === 1 ? "{count} item" : "{count} items", { count: visible.length })}
       </p>
 
       {visible.length > 0 ? (
@@ -91,7 +93,7 @@ export function NewsExplorer({ articles }: { articles: NewsArticle[] }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-6 rounded-2xl bg-foam p-8 text-center text-muted-foreground">Nothing matches these filters yet.</p>
+        <p className="mt-6 rounded-2xl bg-foam p-8 text-center text-muted-foreground">{t("Nothing matches these filters yet.")}</p>
       )}
     </div>
   );

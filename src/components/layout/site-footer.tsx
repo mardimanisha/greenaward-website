@@ -1,21 +1,22 @@
-import Link from "next/link";
-
 import { LogoMark } from "@/components/layout/logo";
 import { Container } from "@/components/shared/section";
 import { siteConfig } from "@/config/site";
-import { footerColumns, legalLinks, simpleNav } from "@/content/navigation";
+import { Link } from "@/i18n/link";
+import { getTranslator } from "@/i18n/server";
+import { getNavigation } from "@/lib/content";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const [{ footerColumns, legalLinks, simpleNav }, t] = await Promise.all([getNavigation(), getTranslator()]);
   return (
     <footer className="border-t-4 border-lime bg-white">
       <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
           <LogoMark />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{siteConfig.description}</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{t(siteConfig.description)}</p>
           <address className="mt-4 text-sm leading-relaxed text-muted-foreground not-italic">
             {siteConfig.contact.address.map((line) => (
               <span key={line} className="block">
-                {line}
+                {t(line)}
               </span>
             ))}
             <a href={siteConfig.contact.phoneHref} className="mt-2 block hover:text-navy">
@@ -45,7 +46,7 @@ export function SiteFooter() {
         <span>
           © {siteConfig.copyrightYear} {siteConfig.legalName}
         </span>
-        <ul className="flex gap-4">
+        <ul className="flex gap-4" aria-label={t("Legal")}>
           {legalLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="hover:text-navy">

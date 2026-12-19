@@ -8,6 +8,8 @@ import { MapLegend, MapPins } from "@/components/map/map-pins";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { sectorLabels } from "@/content/news";
+import { useI18n } from "@/i18n/client";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { MapPoint } from "@/lib/geo/types";
 import { filterProviders, providerCountries, type ProviderFilter } from "@/lib/providers";
@@ -20,12 +22,16 @@ interface ProviderExplorerProps {
   points: MapPoint[];
   /** The server-rendered dotted world map, passed in so map data never ships to the browser. */
   baseMap: React.ReactNode;
+  /** Translated legend labels and map name */
+  legend: Record<MapPoint["kind"], string>;
+  mapLabel: string;
 }
 
 const toggleItemClass = "h-9 px-3.5 text-[13.5px] font-semibold data-[state=on]:bg-navy data-[state=on]:text-white";
 
 /** Incentive Provider Directory: map and list views with filters (feedback 2.3). */
-export function ProviderExplorer({ providers, points, baseMap }: ProviderExplorerProps) {
+export function ProviderExplorer({ providers, points, baseMap, legend, mapLabel }: ProviderExplorerProps) {
+  const { t } = useI18n();
   const [view, setView] = useState<"map" | "list">("map");
   const [filter, setFilter] = useState<ProviderFilter>({ sector: "all", kind: "all", country: "all", query: "" });
   const [activeId, setActiveId] = useState<string | undefined>();
@@ -39,26 +45,26 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
   return (
     <div>
       <div className="flex flex-col gap-3 border-b border-border pb-5 lg:flex-row lg:flex-wrap lg:items-center">
-        <ToggleGroup type="single" variant="outline" value={view} onValueChange={(value) => value && setView(value as "map" | "list")} aria-label="View">
+        <ToggleGroup type="single" variant="outline" value={view} onValueChange={(value) => value && setView(value as "map" | "list")} aria-label={t("View")}>
           <ToggleGroupItem value="map" className={toggleItemClass}>
-            <MapIcon aria-hidden="true" /> Map
+            <MapIcon aria-hidden="true" /> {t("Map")}
           </ToggleGroupItem>
           <ToggleGroupItem value="list" className={toggleItemClass}>
-            <List aria-hidden="true" /> List
+            <List aria-hidden="true" /> {t("List")}
           </ToggleGroupItem>
         </ToggleGroup>
-        <ToggleGroup type="single" variant="outline" value={filter.sector} onValueChange={(value) => setField("sector", (value || "all") as ProviderFilter["sector"])} aria-label="Sector">
-          <ToggleGroupItem value="all" className={toggleItemClass}>All sectors</ToggleGroupItem>
-          <ToggleGroupItem value="seagoing" className={toggleItemClass}>Seagoing</ToggleGroupItem>
-          <ToggleGroupItem value="inland" className={toggleItemClass}>Inland</ToggleGroupItem>
+        <ToggleGroup type="single" variant="outline" value={filter.sector} onValueChange={(value) => setField("sector", (value || "all") as ProviderFilter["sector"])} aria-label={t("Sector")}>
+          <ToggleGroupItem value="all" className={toggleItemClass}>{t("All sectors")}</ToggleGroupItem>
+          <ToggleGroupItem value="seagoing" className={toggleItemClass}>{t("Seagoing")}</ToggleGroupItem>
+          <ToggleGroupItem value="inland" className={toggleItemClass}>{t("Inland")}</ToggleGroupItem>
         </ToggleGroup>
-        <ToggleGroup type="single" variant="outline" value={filter.kind} onValueChange={(value) => setField("kind", (value || "all") as ProviderFilter["kind"])} aria-label="Provider type">
-          <ToggleGroupItem value="all" className={toggleItemClass}>All types</ToggleGroupItem>
-          <ToggleGroupItem value="port" className={toggleItemClass}>Ports</ToggleGroupItem>
-          <ToggleGroupItem value="service" className={toggleItemClass}>Service providers</ToggleGroupItem>
+        <ToggleGroup type="single" variant="outline" value={filter.kind} onValueChange={(value) => setField("kind", (value || "all") as ProviderFilter["kind"])} aria-label={t("Provider type")}>
+          <ToggleGroupItem value="all" className={toggleItemClass}>{t("All types")}</ToggleGroupItem>
+          <ToggleGroupItem value="port" className={toggleItemClass}>{t("Ports")}</ToggleGroupItem>
+          <ToggleGroupItem value="service" className={toggleItemClass}>{t("Service providers")}</ToggleGroupItem>
         </ToggleGroup>
         <label className="sr-only" htmlFor="provider-country">
-          Country
+          {t("Country")}
         </label>
         <select
           id="provider-country"
@@ -66,7 +72,7 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
           onChange={(event) => setField("country", event.target.value)}
           className="h-9 rounded-lg border border-input bg-white px-3 text-sm font-medium text-navy focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
-          <option value="all">All countries</option>
+          <option value="all">{t("All countries")}</option>
           {countries.map((country) => (
             <option key={country} value={country}>
               {country}
@@ -75,12 +81,12 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
         </select>
         <div className="relative lg:ml-auto lg:w-64">
           <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input type="search" value={filter.query} onChange={(event) => setField("query", event.target.value)} placeholder="Search provider or port…" aria-label="Search providers" className="h-9 pl-9" />
+          <Input type="search" value={filter.query} onChange={(event) => setField("query", event.target.value)} placeholder={t("Search provider or port…")} aria-label={t("Search providers")} className="h-9 pl-9" />
         </div>
       </div>
 
       <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
-        {visible.length} of {providers.length} providers
+        {t("{visible} of {total} providers", { visible: visible.length, total: providers.length })}
       </p>
 
       {view === "map" ? (
@@ -88,14 +94,14 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
           <figure className="rounded-2xl border border-border bg-white p-4 md:p-5">
             <div className="relative">
               {baseMap}
-              <MapPins points={visiblePoints} activeId={activeId} onSelect={setActiveId} showLabels={false} />
+              <MapPins points={visiblePoints} activeId={activeId} onSelect={setActiveId} showLabels={false} label={mapLabel} />
             </div>
             <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <MapLegend />
-              <span className="text-xs text-muted-foreground italic">Select a pin to find the provider. Providers without a known location appear in the list only.</span>
+              <MapLegend labels={legend} />
+              <span className="text-xs text-muted-foreground italic">{t("Select a pin to find the provider. Providers without a known location appear in the list only.")}</span>
             </figcaption>
           </figure>
-          <ul className="max-h-[560px] divide-y divide-border overflow-y-auto rounded-2xl border border-border bg-white" aria-label="Providers">
+          <ul className="max-h-[560px] divide-y divide-border overflow-y-auto rounded-2xl border border-border bg-white" aria-label={t("Providers")}>
             {visible.map((provider) => (
               <li key={provider.id}>
                 <button
@@ -129,8 +135,8 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
               <div className="p-5">
                 <div className="flex flex-wrap gap-1.5">
                   {provider.sectors.map((sector) => (
-                    <Badge key={sector} variant="outline" className="capitalize">
-                      {sector}
+                    <Badge key={sector} variant="outline">
+                      {t(sectorLabels[sector])}
                     </Badge>
                   ))}
                 </div>
@@ -145,9 +151,9 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
 
       {visible.length === 0 && (
         <div className="mt-6 rounded-2xl bg-foam p-8 text-center">
-          <p className="text-muted-foreground">No providers match these filters.</p>
+          <p className="text-muted-foreground">{t("No providers match these filters.")}</p>
           <Button variant="outline-navy" className="mt-4" onClick={() => setFilter({ sector: "all", kind: "all", country: "all", query: "" })}>
-            Clear filters
+            {t("Clear filters")}
           </Button>
         </div>
       )}

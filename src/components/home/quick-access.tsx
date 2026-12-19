@@ -1,16 +1,17 @@
-import Link from "next/link";
-
 import { IconBadge } from "@/components/shared/icon-badge";
 import { Container } from "@/components/shared/section";
+import { Link } from "@/i18n/link";
+import { getTranslator } from "@/i18n/server";
 import type { IconName } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import type { Link as LinkType } from "@/types/content";
 
 /** Shortcuts for existing users (Options 1/2), overlapping the bottom of the hero. */
-export function QuickAccess({ items }: { items: (LinkType & { icon: IconName })[] }) {
+export async function QuickAccess({ items }: { items: (LinkType & { icon: IconName })[] }) {
+  const t = await getTranslator();
   return (
     <Container className="relative z-10 -mt-14">
-      <nav aria-label="Quick access">
+      <nav aria-label={t("Quick access")}>
         <ul className="grid grid-cols-2 overflow-hidden rounded-2xl bg-white shadow-lift lg:grid-cols-5">
           {items.map((item, index) => {
             const last = index === items.length - 1;

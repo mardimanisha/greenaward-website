@@ -148,6 +148,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keep anchored headings clear of the sticky 72px menu bar. */
+    scroll-padding-top: 88px;
   }
   :where(h1, h2, h3, h4) {
     @apply text-navy text-balance;

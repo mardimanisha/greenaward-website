@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { DocumentList } from "@/components/content/document-list";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useI18n } from "@/i18n/client";
 import type { DocumentRef } from "@/types/content";
 
 interface DocumentSelectorProps {
@@ -13,6 +14,7 @@ interface DocumentSelectorProps {
 
 /** Programme selector for Inland Requirements & Tariffs (feedback 2.1). */
 export function DocumentSelector({ programmes, documents }: DocumentSelectorProps) {
+  const { t } = useI18n();
   const [programme, setProgramme] = useState(programmes[0]?.slug ?? "");
   const visible = documents.filter((doc) => doc.programme === programme);
 
@@ -23,7 +25,7 @@ export function DocumentSelector({ programmes, documents }: DocumentSelectorProp
         value={programme}
         onValueChange={(value) => value && setProgramme(value)}
         variant="outline"
-        aria-label="Certification programme"
+        aria-label={t("Certification programme")}
         className="flex-wrap"
       >
         {programmes.map((item) => (

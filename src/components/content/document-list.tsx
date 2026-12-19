@@ -1,17 +1,21 @@
+"use client";
+
 import { Download, ExternalLink, FileText } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { useI18n } from "@/i18n/client";
 import type { DocumentRef } from "@/types/content";
 
 /** Documents from the central library. A document without a file yet is shown as "coming soon". */
 export function DocumentList({ documents }: { documents: DocumentRef[] }) {
+  const { t } = useI18n();
   if (documents.length === 0) {
-    return <p className="rounded-xl bg-foam p-5 text-muted-foreground">No documents for this selection yet.</p>;
+    return <p className="rounded-xl bg-foam p-5 text-muted-foreground">{t("No documents for this selection yet.")}</p>;
   }
   return (
     <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
       {documents.map((doc) => {
-        const isForm = doc.format === "Online form";
+        const isForm = doc.kind === "form";
         return (
           <li key={doc.id} className="flex flex-wrap items-center gap-4 px-5 py-4">
             <span className="flex size-10 items-center justify-center rounded-lg bg-sky text-navy">
@@ -25,12 +29,12 @@ export function DocumentList({ documents }: { documents: DocumentRef[] }) {
             </span>
             {doc.href ? (
               <a href={doc.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:underline">
-                {isForm ? "Open form" : "Download"}
+                {isForm ? t("Open form") : t("Download")}
                 {isForm ? <ExternalLink className="size-4" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}
               </a>
             ) : (
               <Badge variant="outline" className="text-muted-foreground">
-                File coming soon
+                {t("File coming soon")}
               </Badge>
             )}
           </li>

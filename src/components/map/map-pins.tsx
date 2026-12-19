@@ -13,15 +13,17 @@ interface MapPinsProps {
   showLabels?: boolean;
   onSelect?: (id: string) => void;
   className?: string;
+  /** Accessible name of the map, already translated */
+  label?: string;
 }
 
 /**
  * Pin overlay in map coordinates. Has no state of its own, so it renders on the server
  * (homepage) and inside the interactive directory alike.
  */
-export function MapPins({ points, activeId, showLabels = true, onSelect, className }: MapPinsProps) {
+export function MapPins({ points, activeId, showLabels = true, onSelect, className, label = "Map of Green Award network locations" }: MapPinsProps) {
   return (
-    <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} className={cn("absolute inset-0 size-full", className)} role="img" aria-label="Map of Green Award network locations">
+    <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} className={cn("absolute inset-0 size-full", className)} role="img" aria-label={label}>
       {points.map((point) => {
         const active = point.id === activeId;
         const colour = pinColour[point.kind];
@@ -73,12 +75,11 @@ export function MapPins({ points, activeId, showLabels = true, onSelect, classNa
   );
 }
 
-export function MapLegend({ className }: { className?: string }) {
-  const items: { kind: MapPoint["kind"]; label: string }[] = [
-    { kind: "port", label: "Port" },
-    { kind: "service", label: "Service provider" },
-    { kind: "office", label: "Green Award office" },
-  ];
+export const mapLegendLabels: Record<MapPoint["kind"], string> = { port: "Port", service: "Service provider", office: "Green Award office" };
+
+/** Legend for the pin colours. Pass translated labels. */
+export function MapLegend({ className, labels = mapLegendLabels }: { className?: string; labels?: Record<MapPoint["kind"], string> }) {
+  const items = (Object.keys(labels) as MapPoint["kind"][]).map((kind) => ({ kind, label: labels[kind] }));
   return (
     <ul className={cn("flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground", className)}>
       {items.map((item) => (

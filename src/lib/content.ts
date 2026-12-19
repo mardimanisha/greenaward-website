@@ -1,23 +1,43 @@
 import "server-only";
 
-import { articles } from "@/content/news";
 import { documents } from "@/content/documents";
+import { homeContent } from "@/content/home";
+import { applyLinks, footerColumns, legalLinks, loginLinks, mainNav, quickAccess, simpleNav } from "@/content/navigation";
+import { articles } from "@/content/news";
 import { pages } from "@/content/pages";
 import { programmes } from "@/content/programmes";
 import { providers } from "@/content/providers";
+import { getLocale, localize } from "@/i18n/server";
 import { filterNews, sortByDateDesc, type NewsFilter } from "@/lib/news";
 import type { ContentPage, DocumentRef, NewsArticle, Programme, Provider, Sector } from "@/types/content";
 
 /**
  * Data-access layer. Pages and components read content only through these functions,
  * so swapping the static modules for a headless CMS later changes this file and nothing else.
+ *
+ * Every function returns content in the language of the current request (from the [lang] route
+ * segment). Text without a translation stays in English.
  */
 
-export function getPage(path: string): ContentPage | undefined {
-  return pages.find((page) => page.path === path);
+const navigation = { mainNav, simpleNav, applyLinks, loginLinks, quickAccess, footerColumns, legalLinks };
+
+async function localized<T>(key: string, value: T): Promise<T> {
+  return localize(key, value, await getLocale());
 }
 
-/** Child slugs of a section, e.g. "seagoing" → ["certification-process", …], for generateStaticParams. */
+export function getNavigation() {
+  return localized("navigation", navigation);
+}
+
+export function getHomeContent() {
+  return localized("home", homeContent);
+}
+
+export async function getPage(path: string): Promise<ContentPage | undefined> {
+  return (await localized("pages", pages)).find((page) => page.path === path);
+}
+
+/** Child slugs of a section, e.g. "seagoing" → ["certification-process", …], for generateStaticParams. Same in every language. */
 export function getSectionSlugs(section: ContentPage["section"]): string[] {
   const prefix = `/${section}/`;
   return pages
@@ -26,42 +46,53 @@ export function getSectionSlugs(section: ContentPage["section"]): string[] {
     .filter((slug) => !slug.includes("/"));
 }
 
-export function getAllPages(): ContentPage[] {
-  return pages;
+export function getAllPages(): Promise<ContentPage[]> {
+  return localized("pages", pages);
 }
 
-export function getProgrammes(): Programme[] {
-  return programmes;
+export function getProgrammes(): Promise<Programme[]> {
+  return localized("programmes", programmes);
 }
 
-export function getProgramme(slug: string): Programme | undefined {
-  return programmes.find((programme) => programme.slug === slug);
+/** Programme slugs, for generateStaticParams. */
+export function getProgrammeSlugs(): string[] {
+  return programmes.map((programme) => programme.slug);
 }
 
-export function getDocuments(filter: { sector: Exclude<Sector, "general">; programme?: string }): DocumentRef[] {
-  return documents.filter(
+export async function getProgramme(slug: string): Promise<Programme | undefined> {
+  return (await getProgrammes()).find((programme) => programme.slug === slug);
+}
+
+export async function getDocuments(filter: { sector: Exclude<Sector, "general">; programme?: string }): Promise<DocumentRef[]> {
+  return (await localized("documents", documents)).filter(
     (doc) => doc.sector === filter.sector && (filter.programme === undefined || doc.programme === filter.programme),
   );
 }
 
-export function getArticles(filter: NewsFilter = {}): NewsArticle[] {
-  return filterNews(articles, filter);
+export async function getArticles(filter: NewsFilter = {}): Promise<NewsArticle[]> {
+  return filterNews(await localized("articles", articles), filter);
 }
 
-export function getAllArticles(): NewsArticle[] {
-  return sortByDateDesc(articles);
+export async function getAllArticles(): Promise<NewsArticle[]> {
+  return sortByDateDesc(await localized("articles", articles));
 }
 
-export function getArticle(slug: string): NewsArticle | undefined {
-  return articles.find((article) => article.slug === slug);
+/** Article slugs, for generateStaticParams. */
+export function getArticleSlugs(): string[] {
+  return articles.map((article) => article.slug);
 }
 
-export function getRelatedArticles(article: NewsArticle, limit = 3): NewsArticle[] {
-  return sortByDateDesc(articles)
+export async function getArticle(slug: string): Promise<NewsArticle | undefined> {
+  return (await localized("articles", articles)).find((article) => article.slug === slug);
+}
+
+export async function getRelatedArticles(article: NewsArticle, limit = 3): Promise<NewsArticle[]> {
+  return (await getAllArticles())
     .filter((other) => other.slug !== article.slug && other.sectors.some((s) => article.sectors.includes(s)))
     .slice(0, limit);
 }
 
-export function getProviders(sector?: Exclude<Sector, "general">): Provider[] {
-  return sector ? providers.filter((p) => p.sectors.includes(sector)) : providers;
+export async function getProviders(sector?: Exclude<Sector, "general">): Promise<Provider[]> {
+  const all = await localized("providers", providers);
+  return sector ? all.filter((p) => p.sectors.includes(sector)) : all;
 }

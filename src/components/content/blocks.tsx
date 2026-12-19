@@ -1,10 +1,10 @@
 import { Check } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 import { ActionLink } from "@/components/shared/action-link";
 import { IconBadge } from "@/components/shared/icon-badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Link } from "@/i18n/link";
 import { cn } from "@/lib/utils";
 import type { Block, Programme } from "@/types/content";
 

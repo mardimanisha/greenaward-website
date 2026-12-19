@@ -2,27 +2,31 @@ import { LinkMenu } from "@/components/layout/link-menu";
 import { LogoTile } from "@/components/layout/logo";
 import { MainNav } from "@/components/layout/main-nav";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { StickyHeader } from "@/components/layout/sticky-header";
 import { TopBar } from "@/components/layout/top-bar";
 import { Container } from "@/components/shared/section";
-import { applyLinks, loginLinks, mainNav, simpleNav } from "@/content/navigation";
+import { getTranslator } from "@/i18n/server";
+import { getNavigation } from "@/lib/content";
 
 /**
- * Header from the final design: Option 2's clean white bar with Option 1's prominent logo tile.
+ * Header from the final design: the top bar scrolls away, then Option 2's white menu bar
+ * (72px, sticky) with the logo tile hanging below it.
  */
-export function SiteHeader() {
+export async function SiteHeader() {
+  const [{ mainNav, simpleNav, applyLinks, loginLinks }, t] = await Promise.all([getNavigation(), getTranslator()]);
   return (
-    <header className="relative z-40">
-      <TopBar />
-      <div className="border-b border-border bg-white">
-        <Container className="relative flex h-[68px] items-center gap-6 lg:h-[84px]">
+    <>
+      <TopBar loginLinks={loginLinks} />
+      <StickyHeader>
+        <Container className="relative flex h-[72px] items-center gap-6">
           <LogoTile />
-          <div className="ml-auto hidden items-center gap-4 lg:flex">
+          <div className="ml-auto hidden items-center gap-4 xl:flex">
             <MainNav sections={mainNav} links={simpleNav} />
-            <LinkMenu label="Apply" links={applyLinks} size="xl" className="h-11" />
+            <LinkMenu label={t("Apply")} links={applyLinks} size="xl" className="h-11" />
           </div>
           <MobileNav sections={mainNav} links={simpleNav} applyLinks={applyLinks} loginLinks={loginLinks} />
         </Container>
-      </div>
-    </header>
+      </StickyHeader>
+    </>
   );
 }

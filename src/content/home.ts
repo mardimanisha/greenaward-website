@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import type { IconName } from "@/lib/icons";
 import type { FeatureItem, ImageRef, Link } from "@/types/content";
 
 /**
@@ -12,9 +13,9 @@ export const homeContent = {
     description: siteConfig.description,
     image: { src: "/images/hero-tanker.jpg", alt: "Tanker under way at sea" } satisfies ImageRef,
     actions: [
-      { label: "Seagoing shipping", href: "/seagoing" },
-      { label: "Inland shipping", href: "/inland" },
-    ] satisfies Link[],
+      { label: "Seagoing", href: "/seagoing", icon: "ship" as IconName },
+      { label: "Inland", href: "/inland", icon: "anchor" as IconName },
+    ],
   },
   programmes: {
     eyebrow: "Our programmes",
@@ -76,6 +77,7 @@ export const homeContent = {
         description: "Get recognition for your efforts and improve even further with Green Award.",
         points: ["Independent surveys and audits", "Listing in the public directories", "Incentives from ports worldwide"],
         image: { src: "/images/mol.jpg", alt: "MOL team receiving their Green Award certificate" },
+        icon: "ship" as IconName,
         action: { label: "Become a certificate holder", href: "/seagoing" },
       },
       {
@@ -84,6 +86,7 @@ export const homeContent = {
         description: "Reward quality ships and show your commitment to sustainable shipping.",
         points: ["Attract the best-run ships", "CSR visibility", "A network in Asia, Europe and beyond"],
         image: { src: "/images/skaramangas.jpg", alt: "Skaramangas Shipyards receiving their Green Award plaque" },
+        icon: "anchor" as IconName,
         action: { label: "Become an incentive provider", href: "/incentive-providers" },
       },
     ],
@@ -103,7 +106,7 @@ export const homeContent = {
   news: {
     eyebrow: "News & insights",
     title: "Latest from Green Award and the industry",
-    action: { label: "All news & media", href: "/news" } satisfies Link,
+    action: { label: "All news", href: "/news" } satisfies Link,
   },
   cta: {
     eyebrow: "Get started",

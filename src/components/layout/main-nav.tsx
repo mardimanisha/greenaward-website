@@ -2,7 +2,6 @@
 
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import {
@@ -13,6 +12,9 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { splitLocale } from "@/i18n/config";
+import { useI18n } from "@/i18n/client";
+import { Link } from "@/i18n/link";
 import { cn } from "@/lib/utils";
 import type { Link as LinkType, NavSection } from "@/types/content";
 
@@ -28,12 +30,13 @@ function isActive(pathname: string, href: string) {
 const itemClass =
   "relative h-auto whitespace-nowrap bg-transparent px-2.5 py-2 text-[15px] xl:px-3 font-semibold text-navy hover:bg-transparent hover:text-ocean focus:bg-transparent data-open:bg-transparent data-open:text-ocean data-[active=true]:text-ocean after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:scale-x-0 after:bg-lime after:transition-transform data-open:after:scale-x-100 data-[active=true]:after:scale-x-100";
 
-/** Desktop navigation: one mega panel per section, built from the navigation content. */
+/** Desktop navigation (from 1280px, so the longer German and French labels fit): one mega panel per section, built from the navigation content. */
 export function MainNav({ sections, links }: MainNavProps) {
-  const pathname = usePathname();
+  const { t } = useI18n();
+  const { path: pathname } = splitLocale(usePathname());
 
   return (
-    <NavigationMenu className="static hidden lg:flex [&>div:last-child]:right-0 [&>div:last-child]:justify-end" aria-label="Main">
+    <NavigationMenu className="static hidden xl:flex [&>div:last-child]:right-0 [&>div:last-child]:justify-end" aria-label={t("Main")}>
       <NavigationMenuList className="gap-1">
         {sections.map((section) => (
           <NavigationMenuItem key={section.id}>

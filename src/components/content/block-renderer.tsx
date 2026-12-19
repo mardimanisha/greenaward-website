@@ -22,7 +22,7 @@ import type { Block } from "@/types/content";
  * Maps a content block to its component and supplies any data it needs from the data layer.
  * Adding a block type means: extend the `Block` union, add a component, add a case here.
  */
-export function BlockRenderer({ block }: { block: Block }) {
+export async function BlockRenderer({ block }: { block: Block }) {
   switch (block.type) {
     case "rich-text":
       return <RichTextBlock block={block} />;
@@ -43,14 +43,14 @@ export function BlockRenderer({ block }: { block: Block }) {
     case "cta":
       return <CtaBlock block={block} />;
     case "programme-cards":
-      return <ProgrammeCardsBlock block={block} programmes={getProgrammes()} />;
+      return <ProgrammeCardsBlock block={block} programmes={await getProgrammes()} />;
     case "documents": {
-      const documents = getDocuments({ sector: block.sector, programme: block.selector ? undefined : block.programme });
+      const documents = await getDocuments({ sector: block.sector, programme: block.selector ? undefined : block.programme });
       return (
         <div>
           <BlockHeading heading={block.heading} intro={block.intro} />
           {block.selector ? (
-            <DocumentSelector programmes={getProgrammes().map(({ slug, name }) => ({ slug, name }))} documents={documents} />
+            <DocumentSelector programmes={(await getProgrammes()).map(({ slug, name }) => ({ slug, name }))} documents={documents} />
           ) : (
             <DocumentList documents={documents} />
           )}
@@ -58,7 +58,7 @@ export function BlockRenderer({ block }: { block: Block }) {
       );
     }
     case "news-feed": {
-      const articles = getArticles({ sector: block.sector, type: block.newsType }).slice(0, block.limit ?? 3);
+      const articles = (await getArticles({ sector: block.sector, type: block.newsType })).slice(0, block.limit ?? 3);
       if (articles.length === 0) return null;
       return (
         <div>

@@ -1,9 +1,10 @@
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 import { Container } from "@/components/shared/section";
 import { Eyebrow } from "@/components/shared/section-heading";
+import { Link } from "@/i18n/link";
+import { getTranslator } from "@/i18n/server";
 import type { ImageRef, Link as LinkType } from "@/types/content";
 
 interface PageHeroProps {
@@ -16,7 +17,8 @@ interface PageHeroProps {
 }
 
 /** Navy header used by every inner page; an optional photo sits behind a navy gradient. */
-export function PageHero({ eyebrow, title, summary, image, breadcrumbs, children }: PageHeroProps) {
+export async function PageHero({ eyebrow, title, summary, image, breadcrumbs, children }: PageHeroProps) {
+  const t = await getTranslator();
   return (
     <header className="relative overflow-hidden bg-navy text-white">
       {image && (
@@ -26,7 +28,7 @@ export function PageHero({ eyebrow, title, summary, image, breadcrumbs, children
         </>
       )}
       <Container className="relative py-14 md:py-20">
-        <nav aria-label="Breadcrumb">
+        <nav aria-label={t("Breadcrumb")}>
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-sky/75">
             {breadcrumbs.map((crumb, index) => (
               <li key={crumb.href} className="flex items-center gap-1.5">

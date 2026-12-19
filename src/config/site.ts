@@ -18,13 +18,7 @@ export const siteConfig = {
     inlandEmail: "inlandshipping@greenaward.org",
     address: ["Westerkade 7b", "3016 CL Rotterdam", "The Netherlands"],
   },
-  /** EN is live; the other languages arrive with the CMS translation workflow. */
-  languages: [
-    { code: "en", label: "EN", available: true },
-    { code: "nl", label: "NL", available: false },
-    { code: "de", label: "DE", available: false },
-    { code: "fr", label: "FR", available: false },
-  ],
+  /** Languages are configured in src/i18n/config.ts. */
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/green-award-foundation" }, // TODO confirm
   ],

@@ -1,9 +1,13 @@
+"use client";
+
 import { Container } from "@/components/shared/section";
+import { useI18n } from "@/i18n/client";
 
 /** Fallback shown while a dynamic route reads its URL params during client navigation. */
 export function PageSkeleton() {
+  const { t } = useI18n();
   return (
-    <div aria-busy="true" aria-label="Loading page">
+    <div aria-busy="true" aria-label={t("Loading page")}>
       <div className="bg-navy">
         <Container className="space-y-4 py-14 md:py-20">
           <div className="h-3 w-40 animate-pulse rounded bg-white/15" />

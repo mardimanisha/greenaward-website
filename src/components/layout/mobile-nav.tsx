@@ -1,13 +1,14 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useI18n } from "@/i18n/client";
+import { Link } from "@/i18n/link";
 import type { Link as LinkType, NavSection } from "@/types/content";
 
 interface MobileNavProps {
@@ -19,23 +20,24 @@ interface MobileNavProps {
 
 /** The same five sections as the desktop menu, as an accordion in a slide-in sheet. */
 export function MobileNav({ sections, links, applyLinks, loginLinks }: MobileNavProps) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon-lg" className="ml-auto size-11 lg:hidden" aria-label="Open menu">
+        <Button variant="outline" size="icon-lg" className="ml-auto size-11 xl:hidden" aria-label={t("Open menu")}>
           <Menu className="size-5 text-navy" />
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-md">
         <SheetHeader className="border-b">
-          <SheetTitle className="text-navy">Menu</SheetTitle>
-          <SheetDescription className="sr-only">Site navigation</SheetDescription>
+          <SheetTitle className="text-navy">{t("Menu")}</SheetTitle>
+          <SheetDescription className="sr-only">{t("Site navigation")}</SheetDescription>
         </SheetHeader>
 
-        <nav aria-label="Mobile" className="px-4">
+        <nav aria-label={t("Mobile")} className="px-4">
           <Accordion type="single" collapsible>
             {sections.map((section) => (
               <AccordionItem key={section.id} value={section.id}>
@@ -68,7 +70,7 @@ export function MobileNav({ sections, links, applyLinks, loginLinks }: MobileNav
         </nav>
 
         <div className="space-y-3 p-4">
-          <p className="text-xs font-bold tracking-[0.12em] text-ocean uppercase">Apply</p>
+          <p className="text-xs font-bold tracking-[0.12em] text-ocean uppercase">{t("Apply")}</p>
           {applyLinks.map((link) => (
             <Button key={link.href} asChild variant="ocean" size="xl" className="h-auto w-full flex-col items-start gap-0.5 py-2.5">
               <Link href={link.href} onClick={close}>
@@ -78,7 +80,7 @@ export function MobileNav({ sections, links, applyLinks, loginLinks }: MobileNav
             </Button>
           ))}
           <Separator className="my-2" />
-          <p className="text-xs font-bold tracking-[0.12em] text-ocean uppercase">Login</p>
+          <p className="text-xs font-bold tracking-[0.12em] text-ocean uppercase">{t("Login")}</p>
           {loginLinks.map((link) => (
             <Button key={link.label} asChild variant="outline-navy" size="xl" className="w-full justify-start">
               <Link href={link.href} onClick={close}>
