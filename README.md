@@ -1,0 +1,100 @@
+# Green Award website
+
+The new public website for Green Award. The design follows the client's feedback on the three homepage options (see `../Green-Award-Feedback-Review-and-Final-Design.pdf`):
+
+- The **header** combines Options 2 and 3: a light top bar, a prominent logo, mega menus and an **Apply** button.
+- The **programme panels** come from Option 3.
+- The **audience cards** come from Option 2.
+- The **mission band** and **news-and-insights** layout come from Option 1.
+- The provider **world map** is new.
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack, Cache Components). Every page is prerendered, and URL-dependent parts stream inside `<Suspense>`.
+- React 19, TypeScript, Tailwind CSS v4.
+- shadcn/ui (Radix, `nova` preset) with lucide icons.
+- d3-geo, topojson-client and world-atlas build the dotted world map **on the server**, so no map data ships to the browser.
+
+## Run it
+
+```powershell
+npm install
+npm run dev -- -p 3030
+```
+
+Other commands: `npm run build` (production build), `npm run lint`.
+
+| Environment variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public address, used for canonical URLs, the sitemap and robots.txt (default `http://localhost:3030`) |
+| `NEWSLETTER_WEBHOOK_URL` | Optional. The newsletter form POSTs `{ email }` here. Without it, the form says sign-up is not connected yet. |
+
+## How the code is organised
+
+Each layer has one job, so the content can later move to a CMS without touching any component.
+
+```
+src/
+  types/content.ts     Content model: pages, blocks, programmes, news, providers, documents
+  content/             Static, typed content (the stand-in for a CMS)
+  config/site.ts       Site-wide settings: contact details, portals, languages
+  lib/
+    content.ts         Data-access layer (server-only). This is the one place to swap in a CMS.
+    routes.ts          Every valid path, derived from content (used by the sitemap and the proxy)
+    news.ts, providers.ts, format.ts   Pure logic: filtering, sorting, formatting
+    search.ts          Site search over all content (server-only)
+    geo/               Map projection and land dots (server-only)
+    icons.ts           Icon name -> component registry, so content stays serialisable
+    actions/           Server Actions (newsletter)
+  components/
+    ui/                shadcn primitives (only button.tsx has brand variants added)
+    layout/            Header, top bar, mega menu, mobile menu, footer
+    shared/            Section, headings, page hero, action links, skeleton
+    home/              Homepage sections
+    content/           Block renderer, the blocks and the inner-page template
+    news/, providers/, map/   Feature components (cards, explorers, map)
+  app/                 Routes. Pages only fetch data through lib/ and compose components.
+  proxy.ts             Returns a real 404 for unknown slugs before streaming starts
+```
+
+### Pages are made of blocks
+
+An inner page (`content/pages.ts`) is a list of typed **blocks**: rich text, features, steps, levels, documents, FAQ, news feed, provider map, call to action, and so on.
+
+`components/content/block-renderer.tsx` maps each block to its component. To add a new kind of section:
+
+1. Extend the `Block` union.
+2. Write the component.
+3. Add a `case` to the renderer. TypeScript flags any missing case.
+
+All Inland programmes share one template (`app/inland/programmes/[slug]`). Adding a programme to `content/programmes.ts` creates its page, its switcher card and its documents.
+
+### Documents live in one library
+
+`content/documents.ts` is the single source for requirements, tariffs and applications. Pages reference a document by sector or programme, so updating a file updates every page that shows it.
+
+## Routes
+
+| Path | Notes |
+| --- | --- |
+| `/` | Homepage |
+| `/seagoing`, `/seagoing/[slug]` | Overview, certification process, requirements & tariffs, GHG labels, services for ports |
+| `/inland`, `/inland/[slug]` | Overview, certification levels, requirements & tariffs (with programme selector) |
+| `/inland/programmes/[slug]` | Inland Navigation, River Cruise Vessels, River Cruise Terminals |
+| `/incentive-providers`, `/incentive-providers/directory` | Directory with map/list view and sector, type, country and text filters |
+| `/organisation`, `/organisation/[slug]` | About, governing boards, team, careers |
+| `/news`, `/news/[slug]` | One News & Media page. Type and sector filters are kept in the URL, so links like `/news?type=insight` work. |
+| `/contact`, `/search`, `/legal/[slug]` | Contact details, site search, legal placeholders |
+
+## Before launch: content still to supply
+
+These are placeholders, not bugs:
+
+- **Portal links** (certificate holder login, CO₂ portal): `config/site.ts` → `portals`.
+- **Document files**: add `href` to each entry in `content/documents.ts`. Until then the site shows "File coming soon".
+- **Provider locations**: only 5 providers have map coordinates (`content/providers.ts` → `location`). The others appear in the list only.
+- **Legal texts** (cookies, disclaimer, privacy) and the **team and board** members.
+- **Translations** (NL, DE, FR) are shown as "coming", waiting for the CMS translation workflow.
+- **Photos** for the river cruise programmes reuse existing inland photos.
+- **Contact form and newsletter**: connect `NEWSLETTER_WEBHOOK_URL`. A contact form needs a mail service before it can be added.
+- **News text**: the articles use headlines from the design files with short summary bodies. Replace them with the real articles.

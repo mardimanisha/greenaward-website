@@ -1,0 +1,18 @@
+import { Suspense } from "react";
+
+import { ContentRoute, contentMetadata } from "@/components/content/content-route";
+import { PageSkeleton } from "@/components/shared/page-skeleton";
+import { getSectionSlugs } from "@/lib/content";
+
+export function generateStaticParams() {
+  return getSectionSlugs("inland").map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/inland/[slug]">) {
+  const { slug } = await params;
+  return contentMetadata(`/inland/${slug}`);
+}
+
+export default function Page({ params }: PageProps<"/inland/[slug]">) {
+  return <Suspense fallback={<PageSkeleton />}>{params.then(({ slug }) => <ContentRoute path={`/inland/${slug}`} />)}</Suspense>;
+}

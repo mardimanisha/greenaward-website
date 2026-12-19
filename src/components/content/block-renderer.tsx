@@ -1,0 +1,92 @@
+import { NetworkMap } from "@/components/map/network-map";
+import { NewsCard } from "@/components/news/news-card";
+import {
+  BlockHeading,
+  ChipsBlock,
+  CtaBlock,
+  FaqBlock,
+  FeaturesBlock,
+  LevelsBlock,
+  PeopleBlock,
+  ProgrammeCardsBlock,
+  RichTextBlock,
+  StatsBlock,
+  StepsBlock,
+} from "@/components/content/blocks";
+import { DocumentList } from "@/components/content/document-list";
+import { DocumentSelector } from "@/components/content/document-selector";
+import { getArticles, getDocuments, getProgrammes } from "@/lib/content";
+import type { Block } from "@/types/content";
+
+/**
+ * Maps a content block to its component and supplies any data it needs from the data layer.
+ * Adding a block type means: extend the `Block` union, add a component, add a case here.
+ */
+export function BlockRenderer({ block }: { block: Block }) {
+  switch (block.type) {
+    case "rich-text":
+      return <RichTextBlock block={block} />;
+    case "features":
+      return <FeaturesBlock block={block} />;
+    case "chips":
+      return <ChipsBlock block={block} />;
+    case "steps":
+      return <StepsBlock block={block} />;
+    case "levels":
+      return <LevelsBlock block={block} />;
+    case "stats":
+      return <StatsBlock block={block} />;
+    case "faq":
+      return <FaqBlock block={block} />;
+    case "people":
+      return <PeopleBlock block={block} />;
+    case "cta":
+      return <CtaBlock block={block} />;
+    case "programme-cards":
+      return <ProgrammeCardsBlock block={block} programmes={getProgrammes()} />;
+    case "documents": {
+      const documents = getDocuments({ sector: block.sector, programme: block.selector ? undefined : block.programme });
+      return (
+        <div>
+          <BlockHeading heading={block.heading} intro={block.intro} />
+          {block.selector ? (
+            <DocumentSelector programmes={getProgrammes().map(({ slug, name }) => ({ slug, name }))} documents={documents} />
+          ) : (
+            <DocumentList documents={documents} />
+          )}
+        </div>
+      );
+    }
+    case "news-feed": {
+      const articles = getArticles({ sector: block.sector, type: block.newsType }).slice(0, block.limit ?? 3);
+      if (articles.length === 0) return null;
+      return (
+        <div>
+          <BlockHeading heading={block.heading} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <NewsCard key={article.slug} article={article} />
+            ))}
+          </div>
+        </div>
+      );
+    }
+    case "provider-map":
+      return (
+        <div>
+          <BlockHeading heading={block.heading} intro={block.intro} />
+          <NetworkMap sector={block.sector} className="border border-border shadow-none" />
+        </div>
+      );
+    default: {
+      const unreachable: never = block;
+      return unreachable;
+    }
+  }
+}
+
+/** Heading used for a block in the page's side navigation, if it has an anchor. */
+export function blockNavLabel(block: Block): string | undefined {
+  if (!block.id) return undefined;
+  return "heading" in block ? block.heading : "title" in block ? block.title : undefined;
+}
