@@ -11,10 +11,7 @@ export const homeContent = {
     eyebrow: "Seagoing & Inland · Since 1994",
     title: siteConfig.tagline,
     description: siteConfig.description,
-    images: {
-      seagoing: { src: "/images/hero-tanker.jpg", alt: "Tanker under way at sea" } satisfies ImageRef,
-      inland: { src: "/images/inland.jpg", alt: "Inland vessel on a canal" } satisfies ImageRef,
-    },
+    image: { src: "/images/hero-tanker.jpg", alt: "Tanker under way at sea" } satisfies ImageRef,
     actions: [
       { label: "Seagoing", href: "/seagoing", icon: "ship" as IconName },
       { label: "Inland", href: "/inland", icon: "anchor" as IconName },
