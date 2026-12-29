@@ -49,7 +49,7 @@ export async function PageHero({ eyebrow, title, summary, image, breadcrumbs, ch
         <Eyebrow tone="lime" className="mt-6">
           {eyebrow}
         </Eyebrow>
-        <h1 className="mt-3 max-w-3xl text-4xl leading-tight font-bold text-white md:text-5xl">{title}</h1>
+        <h1 className="mt-3 max-w-3xl text-3xl wrap-break-word sm:text-4xl leading-tight font-bold text-white md:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sky/90">{summary}</p>
         {children}
       </Container>
