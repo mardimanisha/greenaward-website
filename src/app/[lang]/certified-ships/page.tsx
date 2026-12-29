@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 
 import { CertifiedExplorer } from "@/components/certified/certified-explorer";
+import { CertifiedSkeleton } from "@/components/certified/certified-skeleton";
 import { PageHero } from "@/components/shared/page-hero";
 import { Container } from "@/components/shared/section";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslator } from "@/i18n/server";
-import { getCertifiedShips } from "@/lib/content";
+import { getCertifiedInfo } from "@/lib/content";
 
 const TITLE = "Certified ships & vessels";
 const SUMMARY = "Find Green Award certified seagoing ships and inland vessels.";
@@ -16,7 +17,7 @@ export async function generateMetadata() {
 }
 
 export default async function CertifiedShipsPage() {
-  const [{ ships, updated }, t] = await Promise.all([getCertifiedShips(), getTranslator()]);
+  const [{ names, updated }, t] = await Promise.all([getCertifiedInfo(), getTranslator()]);
   return (
     <>
       <PageHero
@@ -30,8 +31,8 @@ export default async function CertifiedShipsPage() {
         ]}
       />
       <Container className="py-10 md:py-14">
-        <Suspense fallback={<div className="min-h-[640px]" />}>
-          <CertifiedExplorer ships={ships} updated={updated} />
+        <Suspense fallback={<CertifiedSkeleton label={t("Loading the list…")} />}>
+          <CertifiedExplorer names={names} updated={updated} />
         </Suspense>
       </Container>
     </>

@@ -147,5 +147,8 @@
   "Pages": "Seiten",
   "Previous": "Zurück",
   "Page {page} of {pages}": "Seite {page} von {pages}",
-  "No ships match your search.": "Keine Schiffe entsprechen Ihrer Suche."
+  "No ships match your search.": "Keine Schiffe entsprechen Ihrer Suche.",
+  "Loading the list…": "Die Liste wird geladen…",
+  "The list could not be loaded. Please check your connection.": "Die Liste konnte nicht geladen werden. Bitte prüfen Sie Ihre Verbindung.",
+  "Try again": "Erneut versuchen"
 }

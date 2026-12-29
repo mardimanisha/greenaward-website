@@ -11,7 +11,7 @@ import { icons, type IconName } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import type { ImageRef, Link as LinkType } from "@/types/content";
 
-const SECONDS_PER_PHOTO = 6;
+const SECONDS_PER_PHOTO = 3;
 
 interface HeroProps {
   eyebrow: string;
@@ -52,7 +52,7 @@ export function Hero({ eyebrow, title, description, actions }: HeroProps) {
           fill
           priority={index === 0}
           sizes="100vw"
-          className={cn("-z-10 object-cover object-[center_60%] transition-opacity duration-1000 motion-reduce:transition-none", index === active ? "opacity-100" : "opacity-0")}
+          className={cn("-z-10 object-cover object-[center_60%] transition-opacity duration-700 motion-reduce:transition-none", index === active ? "opacity-100" : "opacity-0")}
         />
       ))}
       <div

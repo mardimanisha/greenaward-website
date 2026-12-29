@@ -147,5 +147,8 @@
   "Pages": "Pagina’s",
   "Previous": "Vorige",
   "Page {page} of {pages}": "Pagina {page} van {pages}",
-  "No ships match your search.": "Geen schepen voldoen aan uw zoekopdracht."
+  "No ships match your search.": "Geen schepen voldoen aan uw zoekopdracht.",
+  "Loading the list…": "De lijst wordt geladen…",
+  "The list could not be loaded. Please check your connection.": "De lijst kan niet worden geladen. Controleer uw verbinding.",
+  "Try again": "Opnieuw proberen"
 }

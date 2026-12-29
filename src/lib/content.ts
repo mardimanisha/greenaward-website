@@ -11,7 +11,7 @@ import { programmes } from "@/content/programmes";
 import { headquarters, mapAreas, providers } from "@/content/providers";
 import { getLocale, localize } from "@/i18n/server";
 import { filterNews, sortByDateDesc, type NewsFilter } from "@/lib/news";
-import type { ApplicationForm, CertifiedShip, ContentPage, DocumentRef, MapArea, NewsArticle, Programme, Provider, Sector } from "@/types/content";
+import type { ApplicationForm, ContentPage, DocumentRef, MapArea, NewsArticle, Programme, Provider, Sector } from "@/types/content";
 
 /**
  * Data-access layer. Pages and components read content only through these functions,
@@ -98,16 +98,14 @@ export function getMapAreas(): Promise<{ areas: MapArea[]; office: MapArea }> {
   return localized("map-areas", { areas: mapAreas, office: headquarters });
 }
 
-/** Every certified ship and vessel. Only ship types and labels are translated; names never are. */
-export async function getCertifiedShips(): Promise<{ ships: CertifiedShip[]; updated: string }> {
+/**
+ * What the certified ships page needs besides the list itself, which the browser loads separately:
+ * the date of the lists, and the ship types and labels in the visitor's language.
+ */
+export async function getCertifiedInfo(): Promise<{ names: Record<string, string>; updated: string }> {
   const words = [...new Set(certifiedShips.flatMap((ship) => [ship.type, ...(ship.labels ?? [])]))];
   const translated = await localized("certified", words);
-  const names = new Map(words.map((word, index) => [word, translated[index]]));
-  const name = (word: string) => names.get(word) ?? word;
-  return {
-    ships: certifiedShips.map((ship) => ({ ...ship, type: name(ship.type), ...(ship.labels && { labels: ship.labels.map(name) }) })),
-    updated: certifiedUpdated,
-  };
+  return { names: Object.fromEntries(words.map((word, index) => [word, translated[index]])), updated: certifiedUpdated };
 }
 
 /** Application form slugs, for generateStaticParams. */

@@ -147,5 +147,8 @@
   "Pages": "Pages",
   "Previous": "Précédent",
   "Page {page} of {pages}": "Page {page} sur {pages}",
-  "No ships match your search.": "Aucun navire ne correspond à votre recherche."
+  "No ships match your search.": "Aucun navire ne correspond à votre recherche.",
+  "Loading the list…": "Chargement de la liste…",
+  "The list could not be loaded. Please check your connection.": "La liste n’a pas pu être chargée. Vérifiez votre connexion.",
+  "Try again": "Réessayer"
 }

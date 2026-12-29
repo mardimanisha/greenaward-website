@@ -1,9 +1,10 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 
+import { CertifiedSkeleton } from "@/components/certified/certified-skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,15 +22,20 @@ const PAGE_SIZE = 50;
 const toggleItemClass = "h-10 px-5 font-semibold data-[state=on]:bg-navy data-[state=on]:text-white";
 
 interface CertifiedExplorerProps {
-  ships: CertifiedShip[];
+  /** Ship types and labels in the visitor's language */
+  names: Record<string, string>;
   /** ISO date of the lists */
   updated: string;
 }
 
-/** Searchable list of certified ships (Seagoing) or vessels (Inland). The sector lives in the URL. */
-export function CertifiedExplorer({ ships, updated }: CertifiedExplorerProps) {
+const NO_SHIPS: CertifiedShip[] = [];
+
+/**
+ * Searchable list of certified ships (Seagoing) or vessels (Inland). The sector lives in the URL.
+ * The full list is a separate file, loaded once; after that, switching and filtering need no server.
+ */
+export function CertifiedExplorer({ names, updated }: CertifiedExplorerProps) {
   const { t, locale } = useI18n();
-  const router = useRouter();
   const pathname = usePathname();
   const sector: CertifiedShip["sector"] = useSearchParams().get("sector") === "inland" ? "inland" : "seagoing";
   const inland = sector === "inland";
@@ -38,6 +44,23 @@ export function CertifiedExplorer({ ships, updated }: CertifiedExplorerProps) {
   const [level, setLevel] = useState("all");
   const [page, setPage] = useState(1);
   const results = useRef<HTMLDivElement>(null);
+
+  const [loaded, setLoaded] = useState<CertifiedShip[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let current = true;
+    import("@/content/certified.json").then(
+      (file) => current && setLoaded(file.default.ships as CertifiedShip[]),
+      () => current && setFailed(true),
+    );
+    return () => {
+      current = false;
+    };
+  }, []);
+  const ships = useMemo(
+    () => loaded?.map((ship) => ({ ...ship, type: names[ship.type] ?? ship.type, labels: ship.labels?.map((label) => names[label] ?? label) })) ?? NO_SHIPS,
+    [loaded, names],
+  );
 
   const inSector = useMemo(() => ships.filter((ship) => ship.sector === sector), [ships, sector]);
   const types = useMemo(() => [...new Set(inSector.map((ship) => ship.type))].sort((a, b) => a.localeCompare(b)), [inSector]);
@@ -74,7 +97,8 @@ export function CertifiedExplorer({ ships, updated }: CertifiedExplorerProps) {
   function changeSector(value: string) {
     if (!value) return;
     clear();
-    router.replace(value === "inland" ? `${pathname}?sector=inland` : pathname, { scroll: false });
+    // Only the address changes: the list is already here, so the page is not requested again.
+    window.history.replaceState(null, "", value === "inland" ? `${pathname}?sector=inland` : pathname);
   }
 
   return (
@@ -117,93 +141,106 @@ export function CertifiedExplorer({ ships, updated }: CertifiedExplorerProps) {
         </div>
       </div>
 
-      <div ref={results} className="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-muted-foreground">
-        <p aria-live="polite">
-          {inland
-            ? t("{visible} of {total} certified vessels", { visible: number(visible.length), total: number(inSector.length) })
-            : t("{visible} of {total} certified ships", { visible: number(visible.length), total: number(inSector.length) })}
-        </p>
-        <p>{t("Updated {date}", { date: formatDate(updated, locale) })}</p>
-      </div>
-
-      {visible.length > 0 ? (
-        <>
-          <div className="mt-3 overflow-hidden rounded-2xl border border-border">
-            <table className="w-full text-left text-[15px]">
-              <thead className="bg-foam text-[13px] text-navy">
-                <tr>
-                  <th scope="col" className="px-4 py-3 md:px-5">
-                    {t("Name")}
-                  </th>
-                  <th scope="col" className="px-4 py-3 max-md:hidden">
-                    {inland ? t("ENI number") : t("IMO number")}
-                  </th>
-                  <th scope="col" className="px-4 py-3 max-md:hidden">
-                    {t("Type")}
-                  </th>
-                  <th scope="col" className="px-4 py-3">
-                    {inland ? t("Level") : t("Labels")}
-                  </th>
-                  <th scope="col" className="px-4 py-3 max-lg:hidden">
-                    {t("Certificate holder")}
-                  </th>
-                  <th scope="col" className="px-4 py-3 max-md:hidden">
-                    {t("Valid until")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.map((ship) => (
-                  <tr key={ship.number} className="hover:bg-foam/60">
-                    <th scope="row" className="px-4 py-3.5 font-bold text-navy md:px-5">
-                      {ship.name}
-                      <span className="mt-0.5 block text-[13px] font-normal text-muted-foreground lg:hidden">{ship.holder || t("Private owner")}</span>
-                      <span className="block text-[13px] font-normal text-muted-foreground md:hidden">
-                        {ship.type} · {inland ? "ENI" : "IMO"} {ship.number}
-                      </span>
-                      <span className="block text-[13px] font-normal text-muted-foreground md:hidden">
-                        {t("Valid until")} {formatDate(ship.expires, locale, "short")}
-                      </span>
-                    </th>
-                    <td className="px-4 py-3.5 tabular-nums max-md:hidden">{ship.number}</td>
-                    <td className="px-4 py-3.5 max-md:hidden">{ship.type}</td>
-                    <td className="px-4 py-3.5">
-                      <span className="flex flex-wrap gap-1.5">
-                        {ship.level && <Badge className={cn("text-white", levelStyle[ship.level])}>{levelNames[ship.level]}</Badge>}
-                        {ship.labels?.map((label) => (
-                          <Badge key={label} className="bg-sky text-navy">
-                            {label}
-                          </Badge>
-                        ))}
-                        {!ship.level && !ship.labels && <span className="text-muted-foreground">–</span>}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3.5 text-muted-foreground max-lg:hidden">{ship.holder || t("Private owner")}</td>
-                    <td className="px-4 py-3.5 whitespace-nowrap max-md:hidden">{formatDate(ship.expires, locale, "short")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {pages > 1 && (
-            <nav aria-label={t("Pages")} className="mt-5 flex items-center justify-center gap-4 text-sm">
-              <Button variant="outline-navy" onClick={() => goTo(page - 1)} disabled={page === 1}>
-                <ChevronLeft aria-hidden="true" /> {t("Previous")}
-              </Button>
-              <span className="tabular-nums">{t("Page {page} of {pages}", { page, pages })}</span>
-              <Button variant="outline-navy" onClick={() => goTo(page + 1)} disabled={page === pages}>
-                {t("Next")} <ChevronRight aria-hidden="true" />
-              </Button>
-            </nav>
-          )}
-        </>
-      ) : (
-        <div className="mt-4 rounded-2xl bg-foam p-8 text-center">
-          <p className="text-muted-foreground">{t("No ships match your search.")}</p>
-          <Button variant="outline-navy" className="mt-4" onClick={clear}>
-            {t("Clear filters")}
+      {failed ? (
+        <div role="alert" className="mt-4 rounded-2xl bg-foam p-8 text-center">
+          <p className="text-muted-foreground">{t("The list could not be loaded. Please check your connection.")}</p>
+          <Button variant="outline-navy" className="mt-4" onClick={() => window.location.reload()}>
+            {t("Try again")}
           </Button>
         </div>
+      ) : !loaded ? (
+        <CertifiedSkeleton label={t("Loading the list…")} />
+      ) : (
+        <>
+          <div ref={results} className="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-muted-foreground">
+            <p aria-live="polite">
+              {inland
+                ? t("{visible} of {total} certified vessels", { visible: number(visible.length), total: number(inSector.length) })
+                : t("{visible} of {total} certified ships", { visible: number(visible.length), total: number(inSector.length) })}
+            </p>
+            <p>{t("Updated {date}", { date: formatDate(updated, locale) })}</p>
+          </div>
+
+          {visible.length > 0 ? (
+            <>
+              <div className="mt-3 overflow-hidden rounded-2xl border border-border">
+                <table className="w-full text-left text-[15px]">
+                  <thead className="bg-foam text-[13px] text-navy">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 md:px-5">
+                        {t("Name")}
+                      </th>
+                      <th scope="col" className="px-4 py-3 max-md:hidden">
+                        {inland ? t("ENI number") : t("IMO number")}
+                      </th>
+                      <th scope="col" className="px-4 py-3 max-md:hidden">
+                        {t("Type")}
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        {inland ? t("Level") : t("Labels")}
+                      </th>
+                      <th scope="col" className="px-4 py-3 max-lg:hidden">
+                        {t("Certificate holder")}
+                      </th>
+                      <th scope="col" className="px-4 py-3 max-md:hidden">
+                        {t("Valid until")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {rows.map((ship) => (
+                      <tr key={ship.number} className="hover:bg-foam/60">
+                        <th scope="row" className="px-4 py-3.5 font-bold text-navy md:px-5">
+                          {ship.name}
+                          <span className="mt-0.5 block text-[13px] font-normal text-muted-foreground lg:hidden">{ship.holder || t("Private owner")}</span>
+                          <span className="block text-[13px] font-normal text-muted-foreground md:hidden">
+                            {ship.type} · {inland ? "ENI" : "IMO"} {ship.number}
+                          </span>
+                          <span className="block text-[13px] font-normal text-muted-foreground md:hidden">
+                            {t("Valid until")} {formatDate(ship.expires, locale, "short")}
+                          </span>
+                        </th>
+                        <td className="px-4 py-3.5 tabular-nums max-md:hidden">{ship.number}</td>
+                        <td className="px-4 py-3.5 max-md:hidden">{ship.type}</td>
+                        <td className="px-4 py-3.5">
+                          <span className="flex flex-wrap gap-1.5">
+                            {ship.level && <Badge className={cn("text-white", levelStyle[ship.level])}>{levelNames[ship.level]}</Badge>}
+                            {ship.labels?.map((label) => (
+                              <Badge key={label} className="bg-sky text-navy">
+                                {label}
+                              </Badge>
+                            ))}
+                            {!ship.level && !ship.labels && <span className="text-muted-foreground">–</span>}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3.5 text-muted-foreground max-lg:hidden">{ship.holder || t("Private owner")}</td>
+                        <td className="px-4 py-3.5 whitespace-nowrap max-md:hidden">{formatDate(ship.expires, locale, "short")}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {pages > 1 && (
+                <nav aria-label={t("Pages")} className="mt-5 flex items-center justify-center gap-4 text-sm">
+                  <Button variant="outline-navy" onClick={() => goTo(page - 1)} disabled={page === 1}>
+                    <ChevronLeft aria-hidden="true" /> {t("Previous")}
+                  </Button>
+                  <span className="tabular-nums">{t("Page {page} of {pages}", { page, pages })}</span>
+                  <Button variant="outline-navy" onClick={() => goTo(page + 1)} disabled={page === pages}>
+                    {t("Next")} <ChevronRight aria-hidden="true" />
+                  </Button>
+                </nav>
+              )}
+            </>
+          ) : (
+            <div className="mt-4 rounded-2xl bg-foam p-8 text-center">
+              <p className="text-muted-foreground">{t("No ships match your search.")}</p>
+              <Button variant="outline-navy" className="mt-4" onClick={clear}>
+                {t("Clear filters")}
+              </Button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
