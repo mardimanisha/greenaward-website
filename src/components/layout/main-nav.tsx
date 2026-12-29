@@ -28,7 +28,7 @@ function isActive(pathname: string, href: string) {
 }
 
 const itemClass =
-  "relative h-auto whitespace-nowrap bg-transparent px-2.5 py-2 text-[15px] xl:px-3 font-semibold text-navy hover:bg-transparent hover:text-ocean focus:bg-transparent data-open:bg-transparent data-open:text-ocean data-[active=true]:text-ocean after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:scale-x-0 after:bg-lime after:transition-transform data-open:after:scale-x-100 data-[active=true]:after:scale-x-100";
+  "relative h-auto before:absolute before:inset-x-0 before:top-full before:h-5 before:content-[''] whitespace-nowrap bg-transparent px-2.5 py-2 text-[15px] xl:px-3 font-semibold text-navy hover:bg-transparent hover:text-ocean focus:bg-transparent data-open:bg-transparent data-open:text-ocean data-[active=true]:text-ocean after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:scale-x-0 after:bg-lime after:transition-transform data-open:after:scale-x-100 data-[active=true]:after:scale-x-100";
 
 /** Desktop navigation (from 1280px, so the longer German and French labels fit): one mega panel per section, built from the navigation content. */
 export function MainNav({ sections, links }: MainNavProps) {

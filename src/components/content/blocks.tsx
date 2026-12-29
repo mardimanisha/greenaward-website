@@ -131,14 +131,39 @@ export function LevelsBlock({ block }: { block: BlockOf<"levels"> }) {
 
 export function StatsBlock({ block }: { block: BlockOf<"stats"> }) {
   return (
-    <dl className="grid gap-4 rounded-2xl bg-foam p-6 sm:grid-cols-3">
-      {block.items.map((item) => (
-        <div key={item.label} className="rounded-xl bg-white p-5 shadow-soft">
-          <dt className="text-sm text-muted-foreground">{item.label}</dt>
-          <dd className="order-first text-3xl font-bold text-navy">{item.value}</dd>
-        </div>
-      ))}
-    </dl>
+    <div>
+      <BlockHeading heading={block.heading} />
+      <div className="rounded-2xl bg-foam p-6">
+        <dl className="grid gap-4 sm:grid-cols-3">
+          {block.items.map((item) => (
+            <div key={item.label} className="flex flex-col-reverse justify-end rounded-xl bg-white p-5 shadow-soft">
+              <dt className="text-sm text-muted-foreground">{item.label}</dt>
+              <dd className="text-3xl font-bold text-navy">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}
+
+export function TimelineBlock({ block }: { block: BlockOf<"timeline"> }) {
+  return (
+    <div className="max-w-3xl">
+      <BlockHeading heading={block.heading} intro={block.intro} />
+      <ol className="border-l-2 border-sky">
+        {block.events.map((event) => (
+          <li key={event.year} className="relative grid gap-x-6 pb-7 pl-7 last:pb-0 sm:grid-cols-[64px_1fr]">
+            <span className="absolute top-1.5 -left-[8px] size-3.5 rounded-full border-[3px] border-white bg-lime" aria-hidden="true" />
+            <p className="text-lg leading-snug font-bold text-ocean">{event.year}</p>
+            <div>
+              <h3 className="text-lg leading-snug font-bold">{event.title}</h3>
+              <p className="mt-1 leading-relaxed text-muted-foreground">{event.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -165,11 +190,9 @@ export function PeopleBlock({ block }: { block: BlockOf<"people"> }) {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {block.people.map((person) => (
           <li key={person.name} className="flex items-center gap-4 rounded-2xl border border-border bg-white p-5">
-            <span className="flex size-12 items-center justify-center rounded-full bg-sky font-bold text-navy" aria-hidden="true">
-              {person.name
-                .split(" ")
-                .map((part) => part[0])
-                .join("")}
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-sky font-bold text-navy" aria-hidden="true">
+              {person.name[0]}
+              {person.name.split(" ").at(-1)?.[0]}
             </span>
             <span>
               <span className="block font-bold text-navy">{person.name}</span>
@@ -218,7 +241,7 @@ export function ProgrammeCards({ programmes, activeSlug }: { programmes: Program
               href={`/inland/programmes/${programme.slug}`}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group relative isolate flex h-60 flex-col justify-end overflow-hidden rounded-2xl p-5 text-white",
+                "group relative isolate flex h-64 flex-col justify-end overflow-hidden rounded-2xl p-5 text-white",
                 active && "ring-4 ring-lime ring-inset",
               )}
             >

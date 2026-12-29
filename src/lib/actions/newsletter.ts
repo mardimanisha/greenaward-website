@@ -26,7 +26,7 @@ export async function subscribeToNewsletter(_previous: NewsletterState, formData
 
   const endpoint = process.env.NEWSLETTER_WEBHOOK_URL;
   if (!endpoint) {
-    return { status: "error", message: t("Newsletter sign-up is not connected yet. Please email {email}.", { email: "info@greenaward.org" }) };
+    return { status: "error", message: t("Sign-up is not active in this preview. Please email {email}.", { email: "info@greenaward.org" }) };
   }
 
   try {

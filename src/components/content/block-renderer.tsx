@@ -12,6 +12,7 @@ import {
   RichTextBlock,
   StatsBlock,
   StepsBlock,
+  TimelineBlock,
 } from "@/components/content/blocks";
 import { DocumentList } from "@/components/content/document-list";
 import { DocumentSelector } from "@/components/content/document-selector";
@@ -36,6 +37,8 @@ export async function BlockRenderer({ block }: { block: Block }) {
       return <LevelsBlock block={block} />;
     case "stats":
       return <StatsBlock block={block} />;
+    case "timeline":
+      return <TimelineBlock block={block} />;
     case "faq":
       return <FaqBlock block={block} />;
     case "people":

@@ -1,3 +1,4 @@
+import { forms } from "@/content/forms";
 import { legalLinks } from "@/content/navigation";
 import { articles } from "@/content/news";
 import { pages } from "@/content/pages";
@@ -9,7 +10,7 @@ import { programmes } from "@/content/programmes";
  * No "server-only" here: the proxy imports it.
  */
 
-const staticPaths = ["/", "/news", "/contact", "/search", "/incentive-providers/directory"];
+const staticPaths = ["/", "/news", "/contact", "/search", "/incentive-providers/directory", "/certified-ships"];
 
 export function getAllPaths(): string[] {
   return [
@@ -18,6 +19,7 @@ export function getAllPaths(): string[] {
       ...pages.map((page) => page.path),
       ...programmes.map((programme) => `/inland/programmes/${programme.slug}`),
       ...articles.map((article) => `/news/${article.slug}`),
+      ...forms.map((form) => `/apply/${form.slug}`),
       ...legalLinks.map((link) => link.href),
     ]),
   ];

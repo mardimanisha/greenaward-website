@@ -14,14 +14,16 @@ interface LatestNewsProps {
   action: LinkType;
   lead: NewsArticle;
   latest: NewsArticle[];
+  insights: { title: string; description: string; action: LinkType };
+  insightArticles: NewsArticle[];
 }
 
 /**
  * Option 3's "News" section: one lead story on the left and four smaller ones in a
- * 2 × 2 grid beside it, under the site's usual eyebrow and a one-line heading.
+ * 2 × 2 grid beside it, followed by a band reserved for industry insights.
  * Filtering by type and sector lives on the News & Media page.
  */
-export async function LatestNews({ eyebrow, title, action, lead, latest }: LatestNewsProps) {
+export async function LatestNews({ eyebrow, title, action, lead, latest, insights, insightArticles }: LatestNewsProps) {
   const locale = await getLocale();
   return (
     <Section aria-label={eyebrow}>
@@ -71,6 +73,30 @@ export async function LatestNews({ eyebrow, title, action, lead, latest }: Lates
                   {formatDate(article.date, locale, "long")}
                 </time>
                 <h3 className="text-[15.5px] leading-[1.35] font-medium text-navy group-hover:text-ocean">{article.title}</h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-14 rounded-2xl bg-foam p-6 md:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h3 className="text-2xl font-bold">{insights.title}</h3>
+              <p className="mt-1 text-muted-foreground">{insights.description}</p>
+            </div>
+            <Link href={insights.action.href} className="group inline-flex items-center gap-2 py-1 font-semibold text-ocean hover:text-ocean-deep">
+              {insights.action.label}
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {insightArticles.map((article) => (
+              <Link key={article.slug} href={`/news/${article.slug}`} className="group flex flex-col rounded-xl bg-white p-5 shadow-soft transition-shadow hover:shadow-lift">
+                <p className="text-xs font-bold tracking-[0.1em] text-ocean uppercase">{article.topic}</p>
+                <h4 className="mt-2 leading-snug font-bold group-hover:text-ocean">{article.title}</h4>
+                <time dateTime={article.date} className="mt-auto pt-4 text-[12.5px] text-muted-foreground">
+                  {formatDate(article.date, locale, "long")}
+                </time>
               </Link>
             ))}
           </div>

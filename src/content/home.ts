@@ -1,17 +1,20 @@
 import { siteConfig } from "@/config/site";
 import type { IconName } from "@/lib/icons";
-import type { FeatureItem, ImageRef, Link } from "@/types/content";
+import type { ImageRef, Link } from "@/types/content";
 
 /**
  * Homepage copy. Section order follows the final design:
- * hero → quick access → programmes → mission → audiences → network → news → CTA.
+ * hero → quick access → programmes → mission → audiences → featured → network → news and insights → CTA.
  */
 export const homeContent = {
   hero: {
     eyebrow: "Seagoing & Inland · Since 1994",
     title: siteConfig.tagline,
     description: siteConfig.description,
-    image: { src: "/images/hero-tanker.jpg", alt: "Tanker under way at sea" } satisfies ImageRef,
+    images: {
+      seagoing: { src: "/images/hero-tanker.jpg", alt: "Tanker under way at sea" } satisfies ImageRef,
+      inland: { src: "/images/inland.jpg", alt: "Inland vessel on a canal" } satisfies ImageRef,
+    },
     actions: [
       { label: "Seagoing", href: "/seagoing", icon: "ship" as IconName },
       { label: "Inland", href: "/inland", icon: "anchor" as IconName },
@@ -60,12 +63,12 @@ export const homeContent = {
       { text: "corporate social responsibility", strong: true },
       { text: " in shipping." },
     ],
-    action: { label: "About Green Award", href: "/organisation" } satisfies Link,
     pillars: [
-      { title: "Quality", description: "Independent audits of the ship and its management, against versioned requirements.", icon: "badge" },
-      { title: "Safety", description: "On-board surveys that go beyond the regulatory minimum for crew and vessel.", icon: "shield" },
-      { title: "Environment", description: "Lower emissions, better waste management and GHG labels that make performance visible.", icon: "leaf" },
-    ] satisfies FeatureItem[],
+      { label: "Quality", icon: "badge" as IconName },
+      { label: "Safety", icon: "shield" as IconName },
+      { label: "Environment", icon: "leaf" as IconName },
+    ],
+    action: { label: "About Green Award", href: "/organisation" } satisfies Link,
   },
   audiences: {
     eyebrow: "Who it's for",
@@ -91,22 +94,47 @@ export const homeContent = {
       },
     ],
   },
+  featured: {
+    eyebrow: "Featured",
+    title: "Stories that shape the standard",
+    items: [
+      {
+        eyebrow: "Seagoing",
+        title: "Sea-Going requirements: Version 2025",
+        description: "Clearer operational standards, and more ship types that can be certified.",
+        image: { src: "/images/requirements-2025.jpg", alt: "Green Award Sea-Going requirements, Version 2025" } as ImageRef,
+        action: { label: "Read more", href: "/news/sea-going-requirements-update-2025" } satisfies Link,
+      },
+      {
+        eyebrow: "Inland",
+        title: "CO₂ Registration Portal: register once, benefit more",
+        description: "Open to every inland vessel. Sharing your data can earn a discount on port dues.",
+        image: { src: "/images/co2.jpg", alt: "CO₂ illustration with a globe" } as ImageRef,
+        action: { label: "Discover the portal", href: "/inland/co2-registration-portal" } satisfies Link,
+      },
+    ],
+  },
   network: {
     eyebrow: "Our global network",
     title: "Recognised in ports around the world",
-    description: "Certified ships and incentive providers across Asia, Europe and beyond. The map reads the Incentive Provider Directory, so it never needs separate updates.",
+    description: "Certified ships and incentive providers across Asia, Europe and beyond.",
     figures: [
-      { value: "1,500+", label: "certified ships" },
+      { value: "200+", label: "certified seagoing ships" },
+      { value: "1,500+", label: "certified inland vessels" },
       { value: "200+", label: "incentive providers" },
       { value: "30+", label: "years · since 1994" },
-      { value: "2", label: "programmes · Seagoing & Inland" },
     ],
-    action: { label: "Open the provider directory", href: "/incentive-providers/directory" } satisfies Link,
+    action: { label: "Find incentive providers", href: "/incentive-providers/directory" } satisfies Link,
   },
   news: {
     eyebrow: "News & insights",
-    title: "Latest from Green Award and the industry",
+    title: "Latest from Green Award",
     action: { label: "All news", href: "/news" } satisfies Link,
+    insights: {
+      title: "Industry insights",
+      description: "Research and developments that matter to shipping.",
+      action: { label: "All insights", href: "/news?type=insight" } satisfies Link,
+    },
   },
   cta: {
     eyebrow: "Get started",

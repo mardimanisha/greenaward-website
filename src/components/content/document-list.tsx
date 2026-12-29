@@ -1,9 +1,10 @@
 "use client";
 
-import { Download, ExternalLink, FileText } from "lucide-react";
+import { ArrowRight, Download, FileText } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { useI18n } from "@/i18n/client";
+import { Link } from "@/i18n/link";
 import type { DocumentRef } from "@/types/content";
 
 /** Documents from the central library. A document without a file yet is shown as "coming soon". */
@@ -28,10 +29,10 @@ export function DocumentList({ documents }: { documents: DocumentRef[] }) {
               </span>
             </span>
             {doc.href ? (
-              <a href={doc.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:underline">
+              <Link href={doc.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:underline">
                 {isForm ? t("Open form") : t("Download")}
-                {isForm ? <ExternalLink className="size-4" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}
-              </a>
+                {isForm ? <ArrowRight className="size-4" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}
+              </Link>
             ) : (
               <Badge variant="outline" className="text-muted-foreground">
                 {t("File coming soon")}

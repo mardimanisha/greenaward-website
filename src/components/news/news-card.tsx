@@ -67,7 +67,7 @@ export function NewsCard({ article, variant = "card", className }: { article: Ne
   return (
     <Link href={href} className={cn("group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-shadow hover:shadow-soft", className)}>
       <div className="relative aspect-[16/10]">
-        <Image src={article.image.src} alt={article.image.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className={article.type === "insight" ? "object-contain p-3" : "object-cover"} />
+        <Image src={article.image.src} alt={article.image.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className={article.image.fit === "contain" ? "object-contain p-3" : "object-cover"} />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap gap-1.5">

@@ -25,7 +25,7 @@ interface Audience {
  */
 export function Audiences({ eyebrow, title, items }: { eyebrow: string; title: string; items: Audience[] }) {
   return (
-    <Section spacing="none" className="py-12" aria-label={title}>
+    <Section tone="foam" spacing="none" className="py-12" aria-label={title}>
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} />
         <div className="mt-6 grid gap-5 md:grid-cols-2">

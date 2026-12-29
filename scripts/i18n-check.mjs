@@ -18,7 +18,7 @@ const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "
 const write = process.argv.includes("--write");
 const locales = ["nl", "de", "fr"];
 
-const nonTextKeys = new Set(["href", "src", "id", "slug", "path", "section", "type", "kind", "icon", "sector", "sectors", "programme", "tone", "date", "newsType"]);
+const nonTextKeys = new Set(["href", "src", "id", "slug", "path", "section", "type", "kind", "icon", "sector", "sectors", "programme", "tone", "date", "newsType", "onlyFor", "criteria", "area", "side", "fit", "pattern", "level", "number", "certificate", "expires", "holder", "currentHref"]);
 const hasLetters = (s) => /\p{L}/u.test(s);
 
 function walk(value, out) {
@@ -38,14 +38,20 @@ const { pages } = await import("@/content/pages");
 const { programmes } = await import("@/content/programmes");
 const { articles, newsTypeLabels, sectorLabels } = await import("@/content/news");
 const { documents } = await import("@/content/documents");
-const { providers, headquarters } = await import("@/content/providers");
+const { providers, mapAreas, headquarters } = await import("@/content/providers");
+const { forms, contactForm } = await import("@/content/forms");
+const { legalTexts } = await import("@/content/legal");
+const { certifiedShips } = await import("@/content/certified");
+const { criterionLabels } = await import("@/lib/providers");
 const { siteConfig } = await import("@/config/site");
-walk([navigation, homeContent, pages, programmes, articles, documents, providers, headquarters.label], content);
+walk([navigation, homeContent, pages, programmes, articles, documents, providers, mapAreas, headquarters.label, forms, contactForm, legalTexts], content);
+walk(certifiedShips.map(({ type, labels }) => [type, labels ?? []]), content);
+certifiedShips.forEach((ship) => content.add(ship.type));
 walk([siteConfig.tagline, siteConfig.description, siteConfig.contact.address], content);
 
 // ---- ui strings
-const ui = new Set([...Object.values(newsTypeLabels), ...Object.values(sectorLabels)]);
-["Port", "Service provider", "Green Award office", "Page", "Programme", "News", "Incentive provider"].forEach((s) => ui.add(s));
+const ui = new Set([...Object.values(newsTypeLabels), ...Object.values(sectorLabels), ...Object.values(criterionLabels)]);
+["Page", "Programme", "News", "Incentive provider"].forEach((s) => ui.add(s));
 const files = [];
 (function collect(dir) {
   for (const name of readdirSync(dir)) {

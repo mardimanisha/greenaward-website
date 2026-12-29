@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import type { IconName } from "@/lib/icons";
 import type { Link, NavSection } from "@/types/content";
 
 /**
@@ -37,8 +38,8 @@ export const mainNav: NavSection[] = [
       },
     ],
     footer: {
-      text: "Incentive providers for seagoing ships are now under Incentive Providers.",
-      cta: { label: "Apply your ship", href: "/seagoing/certification-process#apply" },
+      text: "Looking for discounts for your ship? See Find Incentive Providers.",
+      cta: { label: "Apply your ship", href: "/apply/seagoing" },
     },
   },
   {
@@ -59,17 +60,20 @@ export const mainNav: NavSection[] = [
         ],
       },
       {
-        title: "Levels",
-        items: [{ label: "Certification Levels", href: "/inland/certification-levels", description: "Bronze, Silver, Gold and the Platinum Labels." }],
+        title: "Levels & documents",
+        items: [
+          { label: "Certification Levels", href: "/inland/certification-levels", description: "Bronze, Silver, Gold and the Platinum Labels." },
+          { label: "Requirements & Tariffs", href: "/inland/requirements-tariffs", description: "Choose a programme to see its documents." },
+        ],
       },
       {
-        title: "Documents",
-        items: [{ label: "Requirements & Tariffs", href: "/inland/requirements-tariffs", description: "Choose a programme to see its documents." }],
+        title: "CO₂ data",
+        items: [{ label: "CO₂ Registration Portal", href: "/inland/co2-registration-portal", description: "About the portal, its benefits, registration and access." }],
       },
     ],
     footer: {
-      text: "Every programme page uses the same reusable template.",
-      cta: { label: "Apply your inland vessel", href: "/inland/programmes/inland-navigation#apply" },
+      text: "Certified since 2011: more than 1,500 inland vessels across Europe.",
+      cta: { label: "Apply your inland vessel", href: "/apply/inland" },
     },
   },
   {
@@ -78,18 +82,21 @@ export const mainNav: NavSection[] = [
     href: "/incentive-providers",
     intro: {
       eyebrow: "Incentive Providers",
-      title: "One section for Seagoing and Inland",
-      description: "Ports, companies and organisations that reward quality ships.",
+      title: "Ports and companies that reward quality ships",
+      description: "A worldwide network for Seagoing and Inland.",
       image: { src: "/images/yokohama.jpg", alt: "Port of Yokohama from the air" },
     },
     groups: [
       {
         title: "Why join",
-        items: [{ label: "Become an Incentive Provider", href: "/incentive-providers", description: "Benefits for ports and service providers, and how to join." }],
+        items: [
+          { label: "About Incentive Providers", href: "/incentive-providers", description: "Eligibility, benefits, types of incentives and the network." },
+          { label: "How to Join", href: "/incentive-providers/how-to-join", description: "The process and conditions for Seagoing and Inland." },
+        ],
       },
       {
         title: "Directory",
-        items: [{ label: "Incentive Provider Directory", href: "/incentive-providers/directory", description: "Map and list, filtered by sector, type and country." }],
+        items: [{ label: "Find Incentive Providers", href: "/incentive-providers/directory", description: "Map and list, with filters by sector, type, country and criteria." }],
       },
       {
         title: "Stories",
@@ -97,8 +104,8 @@ export const mainNav: NavSection[] = [
       },
     ],
     footer: {
-      text: "A standalone section to help grow the provider network, especially ports.",
-      cta: { label: "Join as incentive provider", href: "/incentive-providers#join" },
+      text: "Ports, companies and organisations are welcome.",
+      cta: { label: "Join as incentive provider", href: "/apply/incentive-provider" },
     },
   },
   {
@@ -128,7 +135,7 @@ export const mainNav: NavSection[] = [
         items: [{ label: "Careers", href: "/organisation/careers", description: "Vacancies and career opportunities." }],
       },
     ],
-    footer: { text: "Four pages instead of eight menu items.", cta: { label: "Contact us", href: "/contact" } },
+    footer: { text: "Questions about the foundation?", cta: { label: "Contact us", href: "/contact" } },
   },
 ];
 
@@ -139,20 +146,37 @@ export const simpleNav: Link[] = [
 ];
 
 export const applyLinks: Link[] = [
-  { label: "Apply your ship", href: "/seagoing/certification-process#apply", description: "Seagoing" },
-  { label: "Apply your inland vessel", href: "/inland/programmes/inland-navigation#apply", description: "Inland" },
-  { label: "Join as incentive provider", href: "/incentive-providers#join", description: "Ports & service providers" },
+  { label: "Apply your ship", href: "/apply/seagoing", description: "Seagoing" },
+  { label: "Apply your inland vessel", href: "/apply/inland", description: "Inland" },
+  { label: "Join as incentive provider", href: "/apply/incentive-provider", description: "Ports & service providers" },
 ];
 
-export const loginLinks: Link[] = [siteConfig.portals.certificateHolder, siteConfig.portals.co2];
+export const loginLinks: Link[] = [siteConfig.portals.seagoing, siteConfig.portals.inland, siteConfig.portals.co2];
+
+/** A shortcut either links to one page (`href`) or lets the visitor choose a sector first (`choices`). */
+export interface QuickLink {
+  label: string;
+  description: string;
+  icon: IconName;
+  href?: string;
+  choices?: Link[];
+}
 
 /** Shortcuts for existing users, shown under the homepage hero. */
-export const quickAccess: (Link & { icon: "ship" | "pin" | "document" | "leaf" | "login" })[] = [
-  { label: "Certified ships & vessels", description: "Seagoing and inland lists", href: "/seagoing#certified-ships", icon: "ship" },
-  { label: "Incentive provider directory", description: "Map and list", href: "/incentive-providers/directory", icon: "pin" },
-  { label: "Requirements & tariffs", description: "Seagoing · Inland", href: "/seagoing/requirements-tariffs", icon: "document" },
-  { label: siteConfig.portals.co2.label, description: siteConfig.portals.co2.description, href: siteConfig.portals.co2.href, icon: "leaf" },
-  { ...siteConfig.portals.certificateHolder, icon: "login" },
+export const quickAccess: QuickLink[] = [
+  { label: "Certified ships & vessels", description: "Seagoing and inland lists", href: "/certified-ships", icon: "ship" },
+  { label: "Find incentive providers", description: "Map and list", href: "/incentive-providers/directory", icon: "pin" },
+  {
+    label: "Requirements & tariffs",
+    description: "Choose Seagoing or Inland",
+    icon: "document",
+    choices: [
+      { label: "Seagoing", description: "Requirements and tariffs for ships", href: "/seagoing/requirements-tariffs" },
+      { label: "Inland", description: "Requirements and tariffs by programme", href: "/inland/requirements-tariffs" },
+    ],
+  },
+  { label: "CO₂ Registration Portal", description: "Inland vessels", href: "/inland/co2-registration-portal", icon: "leaf" },
+  { label: "Certificate holder login", description: "Seagoing & Inland", icon: "login", choices: [siteConfig.portals.seagoing, siteConfig.portals.inland] },
 ];
 
 export const footerColumns: { title: string; links: Link[] }[] = [

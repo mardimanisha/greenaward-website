@@ -18,6 +18,8 @@ export interface Link {
 export interface ImageRef {
   src: string;
   alt: string;
+  /** "contain" for logos and illustrations that must not be cropped */
+  fit?: "contain";
 }
 
 /* ---------- Navigation ---------- */
@@ -52,12 +54,14 @@ export interface NewsArticle {
   topic: string;
   image: ImageRef;
   body: string[];
-  featured?: boolean;
 }
 
 /* ---------- Incentive providers ---------- */
 
 export type ProviderKind = "port" | "service";
+
+/** Seagoing ship types and Inland certificate levels an incentive can apply to. */
+export type ProviderCriterion = "bulk" | "chemical" | "container" | "lng" | "lpg" | "oil" | "roro" | "offshore" | "bronze" | "silver" | "gold" | "platinum";
 
 export interface Provider {
   id: string;
@@ -67,11 +71,72 @@ export interface Provider {
   category: string;
   country?: string;
   sectors: Exclude<Sector, "general">[];
-  incentive?: string;
-  note?: string;
+  criteria: ProviderCriterion[];
+  /** What the incentive applies to, e.g. "Port dues" */
+  incentive: string;
+  /** Size of the discount, e.g. "15%" */
+  rate?: string;
   image?: ImageRef;
-  /** Only set when the location is known; providers without it appear in the list but not on the map. */
-  location?: { lat: number; lon: number; label: string };
+  /** Map area (see `mapAreas`). Providers without one appear in the list but not on the map. */
+  area?: string;
+}
+
+export interface MapArea {
+  id: string;
+  label: string;
+  lat: number;
+  lon: number;
+  /** Side of the pin the label sits on */
+  side: "left" | "right";
+  /** Moves the pin, in map units, away from a crowded spot */
+  offset?: { x: number; y: number };
+}
+
+/* ---------- Certified ships and vessels ---------- */
+
+export interface CertifiedShip {
+  sector: Exclude<Sector, "general">;
+  name: string;
+  /** IMO number (seagoing) or ENI number (inland) */
+  number: string;
+  type: string;
+  /** Inland certificate level */
+  level?: "bronze" | "silver" | "gold";
+  /** GHG labels (seagoing) or Platinum Labels (inland) */
+  labels?: string[];
+  certificate: string;
+  /** ISO date */
+  expires: string;
+  holder: string;
+}
+
+/* ---------- Application forms ---------- */
+
+export interface FormField {
+  id: string;
+  label: string;
+  type: "text" | "email" | "tel" | "url" | "number" | "date" | "textarea" | "select" | "radio" | "checkboxes";
+  required?: boolean;
+  /** Half width on larger screens */
+  half?: boolean;
+  hint?: string;
+  pattern?: string;
+  options?: { id: string; label: string }[];
+  /** Only shown for these values of the form's "programme" field */
+  onlyFor?: string[];
+}
+
+export interface ApplicationForm {
+  slug: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  image: ImageRef;
+  /** The form or address in use today, offered while this website is a preview */
+  currentHref: string;
+  /** What happens after sending */
+  next: string[];
+  steps: { title: string; fields: FormField[] }[];
 }
 
 /* ---------- Central document library ---------- */
@@ -106,7 +171,8 @@ export type Block =
   | { type: "steps"; id?: string; heading: string; intro?: string; steps: { title: string; description: string; owner?: string }[]; cycle?: boolean }
   | { type: "levels"; id?: string; heading: string; intro?: string; levels: { name: string; tag: string; description: string; tone: "bronze" | "silver" | "gold" | "platinum" }[] }
   | { type: "documents"; id?: string; heading: string; intro?: string; sector: Exclude<Sector, "general">; programme?: string; selector?: boolean }
-  | { type: "stats"; id?: string; items: { value: string; label: string }[] }
+  | { type: "stats"; id?: string; heading?: string; items: { value: string; label: string }[] }
+  | { type: "timeline"; id?: string; heading: string; intro?: string; events: { year: string; title: string; description: string }[] }
   | { type: "faq"; id?: string; heading: string; items: { question: string; answer: string }[] }
   | { type: "programme-cards"; id?: string; heading: string; intro?: string }
   | { type: "news-feed"; id?: string; heading: string; sector?: Sector; newsType?: NewsType; limit?: number }

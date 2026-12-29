@@ -1,15 +1,17 @@
 import "server-only";
 
+import { certifiedShips } from "@/content/certified";
 import { documents } from "@/content/documents";
+import { contactForm, forms } from "@/content/forms";
 import { homeContent } from "@/content/home";
 import { applyLinks, footerColumns, legalLinks, loginLinks, mainNav, quickAccess, simpleNav } from "@/content/navigation";
 import { articles } from "@/content/news";
 import { pages } from "@/content/pages";
 import { programmes } from "@/content/programmes";
-import { providers } from "@/content/providers";
+import { headquarters, mapAreas, providers } from "@/content/providers";
 import { getLocale, localize } from "@/i18n/server";
 import { filterNews, sortByDateDesc, type NewsFilter } from "@/lib/news";
-import type { ContentPage, DocumentRef, NewsArticle, Programme, Provider, Sector } from "@/types/content";
+import type { ApplicationForm, CertifiedShip, ContentPage, DocumentRef, MapArea, NewsArticle, Programme, Provider, Sector } from "@/types/content";
 
 /**
  * Data-access layer. Pages and components read content only through these functions,
@@ -90,6 +92,27 @@ export async function getRelatedArticles(article: NewsArticle, limit = 3): Promi
   return (await getAllArticles())
     .filter((other) => other.slug !== article.slug && other.sectors.some((s) => article.sectors.includes(s)))
     .slice(0, limit);
+}
+
+export function getMapAreas(): Promise<{ areas: MapArea[]; office: MapArea }> {
+  return localized("map-areas", { areas: mapAreas, office: headquarters });
+}
+
+export function getCertifiedShips(): Promise<CertifiedShip[]> {
+  return localized("certified", certifiedShips);
+}
+
+/** Application form slugs, for generateStaticParams. */
+export function getFormSlugs(): string[] {
+  return forms.map((form) => form.slug);
+}
+
+export async function getForm(slug: string): Promise<ApplicationForm | undefined> {
+  return (await localized("forms", forms)).find((form) => form.slug === slug);
+}
+
+export function getContactForm(): Promise<ApplicationForm> {
+  return localized("contact-form", contactForm);
 }
 
 export async function getProviders(sector?: Exclude<Sector, "general">): Promise<Provider[]> {

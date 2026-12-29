@@ -54,7 +54,7 @@ async function ArticleView({ slug }: { slug: string }) {
             ))}
           </div>
           <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl bg-foam">
-            <Image src={article.image.src} alt={article.image.alt} fill priority sizes="(min-width: 768px) 768px, 100vw" className={article.type === "insight" ? "object-contain p-6" : "object-cover"} />
+            <Image src={article.image.src} alt={article.image.alt} fill priority sizes="(min-width: 768px) 768px, 100vw" className={article.image.fit === "contain" ? "object-contain p-6" : "object-cover"} />
           </div>
           <div className="mt-8 space-y-5 text-[17px] leading-[1.8] text-foreground/90">
             {article.body.map((paragraph) => (

@@ -105,22 +105,27 @@ This lists any English text without a translation, and catalog entries whose Eng
 | --- | --- |
 | `/` | Homepage |
 | `/seagoing`, `/seagoing/[slug]` | Overview, certification process, requirements & tariffs, GHG labels, services for ports |
-| `/inland`, `/inland/[slug]` | Overview, certification levels, requirements & tariffs (with programme selector) |
+| `/inland`, `/inland/[slug]` | Overview, certification levels, requirements & tariffs (with programme selector), CO₂ Registration Portal |
 | `/inland/programmes/[slug]` | Inland Navigation, River Cruise Vessels, River Cruise Terminals |
-| `/incentive-providers`, `/incentive-providers/directory` | Directory with map/list view and sector, type, country and text filters |
+| `/incentive-providers`, `/incentive-providers/how-to-join` | About the network, eligibility and incentives; how to join |
+| `/incentive-providers/directory` | Map and list with sector, type, country, criteria and text filters |
+| `/certified-ships` | Searchable sample list. `?sector=inland` opens the inland vessels. |
+| `/apply/[form]` | `seagoing`, `inland`, `incentive-provider`, `co2-portal`. `/apply/inland?programme=river-cruise-vessels` preselects a programme. |
 | `/organisation`, `/organisation/[slug]` | About, governing boards, team, careers |
 | `/news`, `/news/[slug]` | One News & Media page. Type and sector filters are kept in the URL, so links like `/news?type=insight` work. |
-| `/contact`, `/search`, `/legal/[slug]` | Contact details, site search, legal placeholders |
+| `/contact`, `/search`, `/legal/[slug]` | Contact details and form (`?subject=inland`), site search, sample legal texts |
 
 ## Before launch: content still to supply
 
 These are placeholders, not bugs:
 
-- **Portal links** (certificate holder login, CO₂ portal): `config/site.ts` → `portals`.
+- **Figures**: the numbers on the homepage, Seagoing, Inland and Incentive Providers are not labelled on the pages. Green Award must still confirm them and the wording for levels and Platinum Labels.
+- **Forms** (`content/forms.ts`): the application and contact forms work on screen but send nothing. Connect them in `components/forms/application-form.tsx`, then remove the preview notice.
+- **Newsletter**: connect `NEWSLETTER_WEBHOOK_URL`.
+- **Certified ships** (`content/certified.ts`) and **providers** (`content/providers.ts`): selections from the public lists of December 2026. Connect the full lists, then remove the preview notices.
+- **Portal and login links** go to the platforms in use today: `config/site.ts` → `portals`.
 - **Document files**: add `href` to each entry in `content/documents.ts`. Until then the site shows "File coming soon".
-- **Provider locations**: only 5 providers have map coordinates (`content/providers.ts` → `location`). The others appear in the list only.
-- **Legal texts** (cookies, disclaimer, privacy) and the **team and board** members.
+- **Legal texts** (`content/legal.ts`) are sample drafts.
 - **Translation review**: the NL, DE and FR texts need checking by native speakers (see Languages).
-- **Photos** for the river cruise programmes reuse existing inland photos.
-- **Contact form and newsletter**: connect `NEWSLETTER_WEBHOOK_URL`. A contact form needs a mail service before it can be added.
+- **Photos** added in December 2026 come from greenaward.org. Confirm that they may be reused. `river-cruise-landing-stage.jpg` is from Unsplash (photo qDxWjphPaKo, Unsplash License).
 - **News text**: the articles use headlines from the design files with short summary bodies. Replace them with the real articles.

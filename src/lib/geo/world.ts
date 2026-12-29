@@ -7,6 +7,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import land110m from "world-atlas/land-110m.json";
 
 import { MAP_HEIGHT, MAP_WIDTH, type MapPoint } from "@/lib/geo/types";
+import type { MapArea } from "@/types/content";
 
 /**
  * Builds the dotted world map at build time (server only), so no map library or
@@ -48,6 +49,7 @@ export function projectPoint(lat: number, lon: number): { x: number; y: number }
   return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
 }
 
-export function toMapPoint(input: { id: string; label: string; lat: number; lon: number; kind: MapPoint["kind"] }): MapPoint {
-  return { id: input.id, label: input.label, kind: input.kind, ...projectPoint(input.lat, input.lon) };
+export function toMapPoint(area: MapArea, kind: MapPoint["kind"]): MapPoint {
+  const origin = projectPoint(area.lat, area.lon);
+  return { id: area.id, label: area.label, kind, side: area.side, origin, x: origin.x + (area.offset?.x ?? 0), y: origin.y + (area.offset?.y ?? 0) };
 }

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { PageHero } from "@/components/shared/page-hero";
 import { PageSkeleton } from "@/components/shared/page-skeleton";
 import { Container } from "@/components/shared/section";
+import { legalTexts } from "@/content/legal";
 import { legalLinks as legalPaths } from "@/content/navigation";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslator } from "@/i18n/server";
@@ -35,14 +36,18 @@ async function LegalView({ slug }: { slug: string }) {
       <PageHero
         eyebrow={t("Legal")}
         title={link.label}
-        summary={t("The legal text is to be supplied by Green Award.")}
+        summary={t("Sample draft text. The official text will follow.")}
         breadcrumbs={[
           { label: t("Home"), href: "/" },
           { label: link.label, href: link.href },
         ]}
       />
       <Container className="max-w-3xl py-12">
-        <p className="text-muted-foreground">{t("This page will hold the official legal text.")}</p>
+        <div className="space-y-5 text-[17px] leading-[1.8] text-foreground/90">
+          {legalTexts[slug]?.map((paragraph) => (
+            <p key={paragraph}>{t(paragraph)}</p>
+          ))}
+        </div>
       </Container>
     </>
   );

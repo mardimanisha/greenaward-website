@@ -13,7 +13,7 @@ interface NetworkProps {
 }
 
 /**
- * New section from feedback 2.3: global network map with key figures, fed by the directory.
+ * Global network map with key figures.
  * The heading runs across the full width so it reads on one line; the text, figures and
  * map sit side by side below it.
  */
@@ -37,7 +37,7 @@ export function Network({
             <p className="text-lg leading-relaxed text-muted-foreground">
               {description}
             </p>
-            <dl className="my-8 grid grid-cols-2 gap-3.5">
+            <dl className="mt-8 mb-8 grid grid-cols-2 gap-3.5">
               {figures.map((figure) => (
                 <div
                   key={figure.label}
