@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Link } from "@/i18n/link";
 import { getLocale } from "@/i18n/server";
 import { formatDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import type { Link as LinkType, NewsArticle } from "@/types/content";
 
 interface LatestNewsProps {
@@ -91,12 +92,23 @@ export async function LatestNews({ eyebrow, title, action, lead, latest, insight
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {insightArticles.map((article) => (
-              <Link key={article.slug} href={`/news/${article.slug}`} className="group flex flex-col rounded-xl bg-white p-5 shadow-soft transition-shadow hover:shadow-lift">
-                <p className="text-xs font-bold tracking-[0.1em] text-ocean uppercase">{article.topic}</p>
-                <h4 className="mt-2 leading-snug font-bold group-hover:text-ocean">{article.title}</h4>
-                <time dateTime={article.date} className="mt-auto pt-4 text-[12.5px] text-muted-foreground">
-                  {formatDate(article.date, locale, "long")}
-                </time>
+              <Link key={article.slug} href={`/news/${article.slug}`} className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-shadow hover:shadow-lift">
+                <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-white">
+                  <Image
+                    src={article.image.src}
+                    alt={article.image.alt}
+                    fill
+                    sizes="(min-width: 768px) 400px, 100vw"
+                    className={cn("transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]", article.image.fit === "contain" ? "object-contain p-3" : "object-cover")}
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-xs font-bold tracking-[0.1em] text-ocean uppercase">{article.topic}</p>
+                  <h4 className="mt-2 leading-snug font-bold group-hover:text-ocean">{article.title}</h4>
+                  <time dateTime={article.date} className="mt-auto pt-4 text-[12.5px] text-muted-foreground">
+                    {formatDate(article.date, locale, "long")}
+                  </time>
+                </div>
               </Link>
             ))}
           </div>

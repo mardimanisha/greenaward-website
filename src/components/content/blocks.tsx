@@ -190,10 +190,14 @@ export function PeopleBlock({ block }: { block: BlockOf<"people"> }) {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {block.people.map((person) => (
           <li key={person.name} className="flex items-center gap-4 rounded-2xl border border-border bg-white p-5">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-sky font-bold text-navy" aria-hidden="true">
-              {person.name[0]}
-              {person.name.split(" ").at(-1)?.[0]}
-            </span>
+            {person.photo ? (
+              <Image src={person.photo.src} alt="" width={80} height={80} className="size-20 shrink-0 rounded-full object-cover" />
+            ) : (
+              <span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-sky text-xl font-bold text-navy" aria-hidden="true">
+                {person.name[0]}
+                {person.name.split(" ").at(-1)?.[0]}
+              </span>
+            )}
             <span>
               <span className="block font-bold text-navy">{person.name}</span>
               <span className="text-sm text-muted-foreground">{person.role}</span>

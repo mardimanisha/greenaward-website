@@ -22,11 +22,6 @@ export const siteConfig = {
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/green-award-foundation" }, // TODO confirm
   ],
-  /** The full public lists in use today. */
-  certifiedLists: {
-    seagoing: "https://greenaward.org/sea-shipping/certificate-holders-ships/list-of-certified-ships/",
-    inland: "https://greenaward.org/inland-shipping/certified-ships/",
-  },
   /** The platforms in use today. */
   portals: {
     seagoing: { label: "Seagoing login", description: "Certificate holders", href: "https://greenaward.org/sea-shipping/login/" },

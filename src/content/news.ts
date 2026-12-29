@@ -133,6 +133,20 @@ export const articles: NewsArticle[] = [
     body: ["The Green Award strategic plan sets out our mission, vision, challenges and strategies."],
   },
   {
+    slug: "ship-waste-module",
+    title: "European ports can now use the Green Award Ship Waste module to implement EU Regulation 2022/91",
+    excerpt: "Ports can use Green Award as verifying body when they reduce waste fees.",
+    date: "2023-12-08",
+    type: "news",
+    sectors: ["seagoing"],
+    topic: "Ship waste",
+    image: { src: "/images/plan-container.jpg", alt: "Container ship from above" },
+    body: [
+      "Under EU Regulation 2022/91, ports give ships a lower waste fee when they meet criteria set by the European Commission. Ports can now use the Green Award Ship Waste module to have those criteria verified.",
+      "Ship waste has been part of the Green Award programme for more than 20 years.",
+    ],
+  },
+  {
     slug: "inland-turns-15",
     title: "Green Award Inland Shipping turns 15 and passes 1,500 certified vessels",
     excerpt: "A milestone for green inland shipping in Europe.",
@@ -187,7 +201,7 @@ export const articles: NewsArticle[] = [
     type: "insight",
     sectors: ["seagoing"],
     topic: "Benchmarking",
-    image: { src: "/images/plan-container.jpg", alt: "Container ship from above" },
+    image: { src: "/images/officer.jpg", alt: "Officer on the bridge wing" },
     body: [
       "The report compares results from office audits and ship surveys. The overall scores were 69.5% for office audits and 72.5% for ship surveys, measured against requirements that go beyond international standards.",
     ],

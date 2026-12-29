@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { CertifiedExplorer } from "@/components/certified/certified-explorer";
 import { PageHero } from "@/components/shared/page-hero";
 import { Container } from "@/components/shared/section";
-import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslator } from "@/i18n/server";
 import { getCertifiedShips } from "@/lib/content";
@@ -17,7 +16,7 @@ export async function generateMetadata() {
 }
 
 export default async function CertifiedShipsPage() {
-  const [ships, t] = await Promise.all([getCertifiedShips(), getTranslator()]);
+  const [{ ships, updated }, t] = await Promise.all([getCertifiedShips(), getTranslator()]);
   return (
     <>
       <PageHero
@@ -32,7 +31,7 @@ export default async function CertifiedShipsPage() {
       />
       <Container className="py-10 md:py-14">
         <Suspense fallback={<div className="min-h-[640px]" />}>
-          <CertifiedExplorer ships={ships} fullLists={siteConfig.certifiedLists} />
+          <CertifiedExplorer ships={ships} updated={updated} />
         </Suspense>
       </Container>
     </>

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { certifiedShips } from "@/content/certified";
+import { certifiedShips, certifiedUpdated } from "@/content/certified";
 import { documents } from "@/content/documents";
 import { contactForm, forms } from "@/content/forms";
 import { homeContent } from "@/content/home";
@@ -98,8 +98,16 @@ export function getMapAreas(): Promise<{ areas: MapArea[]; office: MapArea }> {
   return localized("map-areas", { areas: mapAreas, office: headquarters });
 }
 
-export function getCertifiedShips(): Promise<CertifiedShip[]> {
-  return localized("certified", certifiedShips);
+/** Every certified ship and vessel. Only ship types and labels are translated; names never are. */
+export async function getCertifiedShips(): Promise<{ ships: CertifiedShip[]; updated: string }> {
+  const words = [...new Set(certifiedShips.flatMap((ship) => [ship.type, ...(ship.labels ?? [])]))];
+  const translated = await localized("certified", words);
+  const names = new Map(words.map((word, index) => [word, translated[index]]));
+  const name = (word: string) => names.get(word) ?? word;
+  return {
+    ships: certifiedShips.map((ship) => ({ ...ship, type: name(ship.type), ...(ship.labels && { labels: ship.labels.map(name) }) })),
+    updated: certifiedUpdated,
+  };
 }
 
 /** Application form slugs, for generateStaticParams. */

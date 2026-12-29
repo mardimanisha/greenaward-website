@@ -109,7 +109,7 @@ This lists any English text without a translation, and catalog entries whose Eng
 | `/inland/programmes/[slug]` | Inland Navigation, River Cruise Vessels, River Cruise Terminals |
 | `/incentive-providers`, `/incentive-providers/how-to-join` | About the network, eligibility and incentives; how to join |
 | `/incentive-providers/directory` | Map and list with sector, type, country, criteria and text filters |
-| `/certified-ships` | Searchable sample list. `?sector=inland` opens the inland vessels. |
+| `/certified-ships` | All certified ships and vessels, searchable. `?sector=inland` opens the inland vessels. |
 | `/apply/[form]` | `seagoing`, `inland`, `incentive-provider`, `co2-portal`. `/apply/inland?programme=river-cruise-vessels` preselects a programme. |
 | `/organisation`, `/organisation/[slug]` | About, governing boards, team, careers |
 | `/news`, `/news/[slug]` | One News & Media page. Type and sector filters are kept in the URL, so links like `/news?type=insight` work. |
@@ -122,10 +122,12 @@ These are placeholders, not bugs:
 - **Figures**: the numbers on the homepage, Seagoing, Inland and Incentive Providers are not labelled on the pages. Green Award must still confirm them and the wording for levels and Platinum Labels.
 - **Forms** (`content/forms.ts`): the application and contact forms work on screen but send nothing. Connect them in `components/forms/application-form.tsx`, then remove the preview notice.
 - **Newsletter**: connect `NEWSLETTER_WEBHOOK_URL`.
-- **Certified ships** (`content/certified.ts`) and **providers** (`content/providers.ts`): selections from the public lists of December 2026. Connect the full lists, then remove the preview notices.
+- **Certified ships** (`content/certified.json`): the full public lists of greenaward.org. Run `npm run ships:update` to refresh them; private owners are not named. The Dutch type codes `mbs.`, `ips.` and `rvb.` are shown as hopper and passenger vessels: have Green Award confirm this.
+- **Providers** (`content/providers.ts`): a selection from the public lists of December 2026. Connect the full list, then remove the preview notice.
 - **Portal and login links** go to the platforms in use today: `config/site.ts` → `portals`.
 - **Document files**: add `href` to each entry in `content/documents.ts`. Until then the site shows "File coming soon".
 - **Legal texts** (`content/legal.ts`) are sample drafts.
 - **Translation review**: the NL, DE and FR texts need checking by native speakers (see Languages).
+- **Team photos** (`public/images/team`) come from greenaward.org. Cora Bayens-Bosman has no photo there.
 - **Photos** added in December 2026 come from greenaward.org. Confirm that they may be reused. `river-cruise-landing-stage.jpg` is from Unsplash (photo qDxWjphPaKo, Unsplash License).
 - **News text**: the articles use headlines from the design files with short summary bodies. Replace them with the real articles.

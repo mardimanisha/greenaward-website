@@ -11,10 +11,9 @@ export const homeContent = {
     eyebrow: "Seagoing & Inland · Since 1994",
     title: siteConfig.tagline,
     description: siteConfig.description,
-    image: { src: "/images/hero-tanker.jpg", alt: "Tanker under way at sea" } satisfies ImageRef,
     actions: [
-      { label: "Seagoing", href: "/seagoing", icon: "ship" as IconName },
-      { label: "Inland", href: "/inland", icon: "anchor" as IconName },
+      { label: "Seagoing", href: "/seagoing", icon: "ship" as IconName, image: { src: "/images/hero-tanker.jpg", alt: "Tanker under way at sea" } as ImageRef },
+      { label: "Inland", href: "/inland", icon: "anchor" as IconName, image: { src: "/images/hero-inland.jpg", alt: "Inland vessel on a canal" } as ImageRef },
     ],
   },
   programmes: {
@@ -95,6 +94,20 @@ export const homeContent = {
     eyebrow: "Featured",
     title: "Stories that shape the standard",
     items: [
+      {
+        eyebrow: "News",
+        title: "European ports can now use the Green Award Ship Waste module to implement EU Regulation 2022/91",
+        description: "Ports can use Green Award as verifying body when they reduce waste fees.",
+        image: { src: "/images/plan-container.jpg", alt: "Container ship from above" } as ImageRef,
+        action: { label: "Read more", href: "/news/ship-waste-module" } satisfies Link,
+      },
+      {
+        eyebrow: "News",
+        title: "A look at the horizon: explore the Green Award strategic plan",
+        description: "Our challenges, strengths and strategy for the years ahead.",
+        image: { src: "/images/strategic-plan.jpg", alt: "Green Award strategic plan illustration" } as ImageRef,
+        action: { label: "Read more", href: "/news/strategic-plan" } satisfies Link,
+      },
       {
         eyebrow: "Seagoing",
         title: "Sea-Going requirements: Version 2025",

@@ -104,9 +104,9 @@ export interface CertifiedShip {
   level?: "bronze" | "silver" | "gold";
   /** GHG labels (seagoing) or Platinum Labels (inland) */
   labels?: string[];
-  certificate: string;
   /** ISO date */
   expires: string;
+  /** Empty when the holder is a private person */
   holder: string;
 }
 
@@ -177,7 +177,7 @@ export type Block =
   | { type: "programme-cards"; id?: string; heading: string; intro?: string }
   | { type: "news-feed"; id?: string; heading: string; sector?: Sector; newsType?: NewsType; limit?: number }
   | { type: "provider-map"; id?: string; heading: string; intro?: string; sector?: Exclude<Sector, "general"> }
-  | { type: "people"; id?: string; heading: string; intro?: string; people: { name: string; role: string }[] }
+  | { type: "people"; id?: string; heading: string; intro?: string; people: { name: string; role: string; photo?: { src: string } }[] }
   | { type: "cta"; id?: string; title: string; description: string; actions: Link[] };
 
 export type BlockType = Block["type"];

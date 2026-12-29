@@ -1,4 +1,5 @@
 import { BlockRenderer, blockNavLabel } from "@/components/content/block-renderer";
+import { PageToc } from "@/components/content/page-toc";
 import { PageHero } from "@/components/shared/page-hero";
 import { Container } from "@/components/shared/section";
 import { getTranslator } from "@/i18n/server";
@@ -33,22 +34,7 @@ export async function ContentPageTemplate({ eyebrow, title, summary, heroImage, 
       <PageHero eyebrow={eyebrow} title={title} summary={summary} image={heroImage} breadcrumbs={breadcrumbs} />
       {before && <Container className="pt-10">{before}</Container>}
       <Container className={cn("py-12 md:py-16", showToc && "lg:grid lg:grid-cols-[220px_1fr] lg:gap-14")}>
-        {showToc && (
-          <nav aria-label={t("On this page")} className="hidden lg:block">
-            <div className="sticky top-24 border-l-2 border-border">
-              <p className="px-4 pb-2 text-xs font-bold tracking-[0.12em] text-ocean uppercase">{t("On this page")}</p>
-              <ul>
-                {toc.map((item) => (
-                  <li key={item.id}>
-                    <a href={`#${item.id}`} className="-ml-0.5 block border-l-2 border-transparent px-4 py-2 text-[14.5px] text-muted-foreground hover:border-lime hover:text-navy">
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </nav>
-        )}
+        {showToc && <PageToc label={t("On this page")} items={toc} />}
         <div className="min-w-0 space-y-14 md:space-y-16">
           {blocks.map((block, index) => (
             <section key={block.id ?? `${block.type}-${index}`} id={block.id} className="scroll-mt-8">
