@@ -7,6 +7,7 @@ import {
   FaqBlock,
   FeaturesBlock,
   LevelsBlock,
+  ListBlock,
   PeopleBlock,
   ProgrammeCardsBlock,
   RichTextBlock,
@@ -29,6 +30,8 @@ export async function BlockRenderer({ block }: { block: Block }) {
       return <RichTextBlock block={block} />;
     case "features":
       return <FeaturesBlock block={block} />;
+    case "list":
+      return <ListBlock block={block} />;
     case "chips":
       return <ChipsBlock block={block} />;
     case "steps":

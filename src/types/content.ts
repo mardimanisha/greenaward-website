@@ -123,6 +123,8 @@ export interface FormField {
   /** Half width on larger screens */
   half?: boolean;
   hint?: string;
+  /** Height of a textarea, 5 lines by default */
+  rows?: number;
   pattern?: string;
   options?: { id: string; label: string }[];
   /** Only shown for these values of the form's "programme" field */
@@ -164,12 +166,17 @@ export interface DocumentRef {
 export interface FeatureItem {
   title: string;
   description: string;
+  /** Small line above the title */
+  label?: string;
   icon?: IconName;
+  /** Makes the whole card a link */
+  href?: string;
 }
 
 export type Block =
   | { type: "rich-text"; id?: string; heading?: string; paragraphs: string[] }
   | { type: "features"; id?: string; heading: string; intro?: string; items: FeatureItem[]; columns?: 2 | 3 | 4 }
+  | { type: "list"; id?: string; heading: string; items: string[] }
   | { type: "chips"; id?: string; heading: string; intro?: string; items: { label: string; detail: string }[] }
   | { type: "steps"; id?: string; heading: string; intro?: string; steps: { title: string; description: string; owner?: string }[]; cycle?: boolean }
   | { type: "levels"; id?: string; heading: string; intro?: string; levels: { name: string; tag: string; description: string; tone: "bronze" | "silver" | "gold" | "platinum" }[] }

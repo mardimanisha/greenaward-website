@@ -221,7 +221,7 @@ export const contactForm: ApplicationForm = {
         },
         { id: "person", label: "First and last name", type: "text", required: true, half: true },
         { id: "email", label: "Email address", type: "email", required: true, half: true },
-        { id: "message", label: "Message", type: "textarea", required: true },
+        { id: "message", label: "Message", type: "textarea", required: true, rows: 10 },
       ],
     },
   ],

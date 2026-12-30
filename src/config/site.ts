@@ -17,6 +17,8 @@ export const siteConfig = {
     email: "info@greenaward.org",
     inlandEmail: "inlandshipping@greenaward.org",
     address: ["Westerkade 7b", "3016 CL Rotterdam", "The Netherlands"],
+    /** Westerkade 7B in OpenStreetMap */
+    location: { lat: 51.9065226, lon: 4.4781181 },
   },
   /** Languages are configured in src/i18n/config.ts. */
   social: [

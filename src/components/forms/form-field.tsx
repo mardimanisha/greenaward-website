@@ -87,7 +87,7 @@ export function FormFieldInput({ field, value = "", onChange, className }: FormF
           ))}
         </select>
       ) : field.type === "textarea" ? (
-        <textarea {...shared} rows={5} onChange={(event) => onChange(event.target.value)} className={cn(controlClass, "py-2.5")} />
+        <textarea {...shared} rows={field.rows ?? 5} onChange={(event) => onChange(event.target.value)} className={cn(controlClass, "py-2.5")} />
       ) : (
         <input
           {...shared}

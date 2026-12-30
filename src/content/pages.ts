@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { vacancyCards, vacancyPages } from "@/content/vacancies";
 import type { Block, ContentPage } from "@/types/content";
 
 const threeYearCycle: Block = {
@@ -451,13 +452,10 @@ export const pages: ContentPage[] = [
         heading: "Current vacancies",
         intro: "Send us your qualifications, experience and motivation. Interviews are in English.",
         columns: 3,
-        items: [
-          { title: "Data Science & Research Officer", description: "Seagoing and Inland", icon: "chart" },
-          { title: "Data & Research Coordinator", description: "European inland shipping and river cruise", icon: "clipboard" },
-          { title: "Ship Surveyor", description: "Seagoing", icon: "ship" },
-        ],
+        items: vacancyCards,
       },
       { type: "cta", title: "Interested in working with us?", description: "Send an open application to the office in Rotterdam.", actions: [{ label: "Contact us", href: "/contact?subject=careers" }] },
     ],
   },
+  ...vacancyPages,
 ];

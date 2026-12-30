@@ -13,6 +13,9 @@ export async function breadcrumbsFor(page: Pick<ContentPage, "path" | "section" 
   const section = mainNav.find((item) => item.id === page.section);
   const crumbs: Link[] = [{ label: t("Home"), href: "/" }];
   if (section) crumbs.push({ label: section.label, href: section.href });
+  // A page below another one, e.g. a vacancy below Careers.
+  const parent = await getPage(page.path.slice(0, page.path.lastIndexOf("/")));
+  if (parent && parent.path !== section?.href) crumbs.push({ label: parent.title, href: parent.path });
   if (!section || section.href !== page.path) crumbs.push({ label: page.title, href: page.path });
   return crumbs;
 }

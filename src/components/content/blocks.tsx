@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Image from "next/image";
 
 import { ActionLink } from "@/components/shared/action-link";
@@ -46,10 +46,43 @@ export function FeaturesBlock({ block }: { block: BlockOf<"features"> }) {
       <BlockHeading heading={block.heading} intro={block.intro} />
       <ul className={cn("grid gap-4", columnClass[block.columns ?? 3])}>
         {block.items.map((item) => (
-          <li key={item.title} className="rounded-2xl border border-border bg-white p-6">
+          <li
+            key={item.title}
+            className={cn(
+              "rounded-2xl border border-border bg-white p-6",
+              item.href && "group relative flex flex-col transition-[border-color,box-shadow] hover:border-ocean hover:shadow-soft has-focus-visible:ring-3 has-focus-visible:ring-ocean/40",
+            )}
+          >
             <IconBadge name={item.icon} />
-            <h3 className="mt-4 text-[17px] font-bold">{item.title}</h3>
+            {item.label && <p className="mt-4 text-xs font-bold tracking-[0.1em] text-ocean uppercase">{item.label}</p>}
+            <h3 className={cn("text-[17px] font-bold", item.label ? "mt-1.5" : "mt-4")}>
+              {item.href ? (
+                // The link covers the whole card.
+                <Link href={item.href} className="outline-none group-hover:text-ocean after:absolute after:inset-0">
+                  {item.title}
+                </Link>
+              ) : (
+                item.title
+              )}
+            </h3>
             <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">{item.description}</p>
+            {item.href && <ArrowRight className="mt-auto box-content size-5 pt-5 text-ocean transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function ListBlock({ block }: { block: BlockOf<"list"> }) {
+  return (
+    <div className="max-w-3xl">
+      <BlockHeading heading={block.heading} />
+      <ul className="space-y-3">
+        {block.items.map((item) => (
+          <li key={item} className="flex gap-3 leading-relaxed text-foreground/90">
+            <Check className="mt-1 size-4.5 shrink-0 text-ocean" aria-hidden="true" />
+            {item}
           </li>
         ))}
       </ul>

@@ -1,6 +1,7 @@
-import { Mail, MapPin, Phone, Ship } from "lucide-react";
+import { Mail, Phone, Ship } from "lucide-react";
 import { Suspense } from "react";
 
+import { VisitCard } from "@/components/contact/visit-card";
 import { ApplicationForm } from "@/components/forms/application-form";
 import { PageHero } from "@/components/shared/page-hero";
 import { Container } from "@/components/shared/section";
@@ -19,10 +20,9 @@ const { contact } = siteConfig;
 export default async function ContactPage() {
   const [form, t] = await Promise.all([getContactForm(), getTranslator()]);
   const cards = [
-    { icon: MapPin, title: t("Visit us"), lines: contact.address.map((line) => t(line)), href: undefined },
-    { icon: Phone, title: t("Call us"), lines: [contact.phone], href: contact.phoneHref },
-    { icon: Mail, title: t("General enquiries"), lines: [contact.email], href: `mailto:${contact.email}` },
-    { icon: Ship, title: t("Inland shipping"), lines: [contact.inlandEmail], href: `mailto:${contact.inlandEmail}` },
+    { icon: Phone, title: t("Call us"), line: contact.phone, href: contact.phoneHref },
+    { icon: Mail, title: t("General enquiries"), line: contact.email, href: `mailto:${contact.email}` },
+    { icon: Ship, title: t("Inland shipping"), line: contact.inlandEmail, href: `mailto:${contact.inlandEmail}` },
   ];
 
   return (
@@ -36,26 +36,22 @@ export default async function ContactPage() {
           { label: t("Contact"), href: "/contact" },
         ]}
       />
-      <Container className="grid items-start gap-8 py-12 md:py-16 lg:grid-cols-[1fr_1.4fr]">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          {cards.map(({ icon: Icon, title, lines, href }) => (
+      <Container className="grid gap-8 py-12 md:py-16 lg:grid-cols-[1fr_1.4fr]">
+        {/* On large screens the map takes the space that is left, so both columns end at the same height. */}
+        <ul className="flex flex-col gap-4">
+          <li className="flex flex-1 flex-col rounded-2xl border border-border bg-white p-5">
+            <VisitCard lines={contact.address.map((line) => t(line))} />
+          </li>
+          {cards.map(({ icon: Icon, title, line, href }) => (
             <li key={title} className="flex gap-4 rounded-2xl border border-border bg-white p-5">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky text-navy">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 text-muted-foreground">
                 <h2 className="text-lg font-bold">{title}</h2>
-                {lines.map((line) =>
-                  href ? (
-                    <a key={line} href={href} className="block hover:text-ocean">
-                      {line}
-                    </a>
-                  ) : (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ),
-                )}
+                <a href={href} className="block hover:text-ocean">
+                  {line}
+                </a>
               </div>
             </li>
           ))}

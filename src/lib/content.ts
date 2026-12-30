@@ -41,9 +41,9 @@ export async function getPage(path: string): Promise<ContentPage | undefined> {
   return (await localized("pages", pages)).find((page) => page.path === path);
 }
 
-/** Child slugs of a section, e.g. "seagoing" → ["certification-process", …], for generateStaticParams. Same in every language. */
-export function getSectionSlugs(section: ContentPage["section"]): string[] {
-  const prefix = `/${section}/`;
+/** Child slugs of a section, or of a page in it, e.g. "seagoing" → ["certification-process", …], for generateStaticParams. Same in every language. */
+export function getSectionSlugs(section: ContentPage["section"], parent?: string): string[] {
+  const prefix = parent ? `/${section}/${parent}/` : `/${section}/`;
   return pages
     .filter((page) => page.section === section && page.path.startsWith(prefix))
     .map((page) => page.path.slice(prefix.length))
