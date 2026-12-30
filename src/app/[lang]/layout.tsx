@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [locale, t] = await Promise.all([getLocale(), getTranslator()]);
   return (
-    <html lang={locale} className={`${roboto.variable} h-full antialiased`}>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${roboto.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale} messages={uiMessages[locale]}>
           <a

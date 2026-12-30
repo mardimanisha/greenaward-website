@@ -8,8 +8,17 @@ import { useI18n } from "@/i18n/client";
 /**
  * next/link that keeps the visitor in their language: content hrefs are written once in English
  * ("/seagoing") and become "/nl/seagoing" on the Dutch site. External links pass through.
+ * A link to the page the visitor is already on goes back to its top, so a click never seems to do nothing.
  */
-export function Link({ href, ...props }: React.ComponentProps<typeof NextLink>) {
+export function Link({ href, onClick, ...props }: React.ComponentProps<typeof NextLink>) {
   const { locale } = useI18n();
-  return <NextLink href={typeof href === "string" ? localizePath(href, locale) : href} {...props} />;
+  const target = typeof href === "string" ? localizePath(href, locale) : href;
+
+  function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    onClick?.(event);
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || props.scroll === false) return;
+    if (target === window.location.pathname + window.location.search) window.scrollTo({ top: 0 });
+  }
+
+  return <NextLink href={target} onClick={handleClick} {...props} />;
 }
