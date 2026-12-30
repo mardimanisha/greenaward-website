@@ -14,7 +14,7 @@ export function createTranslator(messages: Messages): Translate {
 }
 
 /** Fields that hold identifiers, URLs or codes, never visible text. */
-const nonTextKeys = new Set(["href", "src", "id", "slug", "path", "section", "type", "kind", "icon", "sector", "sectors", "programme", "tone", "date", "newsType", "onlyFor", "criteria", "area", "side", "fit", "pattern", "level", "number", "certificate", "expires", "holder", "currentHref"]);
+const nonTextKeys = new Set(["href", "src", "id", "slug", "path", "section", "type", "kind", "icon", "sector", "sectors", "programme", "tone", "date", "newsType", "onlyFor", "criteria", "area", "side", "fit", "pattern", "level", "number", "certificate", "expires", "holder", "currentHref", "source"]);
 
 /** Returns a copy of `value` with every visible string translated. Structure, ids and URLs are untouched. */
 export function translateDeep<T>(value: T, t: Translate): T {

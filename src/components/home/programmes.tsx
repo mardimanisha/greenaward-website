@@ -25,8 +25,8 @@ interface ProgrammesProps {
 
 /**
  * Option 3's equal, photo-led panels so Seagoing and Inland get the same weight.
- * As in Option 3, the whole panel is clickable (through its main button) and on hover
- * it lifts, the photo slowly zooms and the button's arrow slides forward.
+ * The whole panel is clickable (through its main button). On hover the panel stays in place:
+ * only its photo zooms in, and out again when the pointer leaves.
  */
 export function Programmes({ eyebrow, title, description, items }: ProgrammesProps) {
   return (
@@ -36,8 +36,8 @@ export function Programmes({ eyebrow, title, description, items }: ProgrammesPro
       </Container>
       <div className="mt-12 grid md:grid-cols-2">
         {items.map((item) => (
-          <article key={item.title} className="group relative isolate flex min-h-[420px] items-end overflow-hidden text-white transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-10 hover:-translate-y-1 hover:shadow-[0_4px_8px_rgb(0_55_103/0.06),0_24px_48px_rgb(0_55_103/0.14)] md:min-h-[500px] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-            <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="-z-10 object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none" />
+          <article key={item.title} className="group relative isolate flex min-h-[420px] items-end overflow-hidden text-white md:min-h-[500px]">
+            <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="-z-10 object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08] motion-reduce:transition-none" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#001e3c]/95 via-[#001e3c]/40 to-transparent" aria-hidden="true" />
             {/* Makes the whole panel clickable; keyboard and screen-reader users get the main button below. */}
             <Link href={item.primary.href} tabIndex={-1} aria-hidden="true" className="absolute inset-0" />

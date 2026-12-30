@@ -17,7 +17,11 @@ export function Link({ href, onClick, ...props }: React.ComponentProps<typeof Ne
   function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || props.scroll === false) return;
-    if (target === window.location.pathname + window.location.search) window.scrollTo({ top: 0 });
+    if (props.target || target !== window.location.pathname + window.location.search) return;
+    // Nothing to load. Letting the router "navigate" to the same page would cancel the scroll.
+    event.preventDefault();
+    if (window.location.hash) window.history.replaceState(null, "", target);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   return <NextLink href={target} onClick={handleClick} {...props} />;

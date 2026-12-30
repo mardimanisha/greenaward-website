@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -8,10 +9,11 @@ import { PageHero } from "@/components/shared/page-hero";
 import { PageSkeleton } from "@/components/shared/page-skeleton";
 import { Container } from "@/components/shared/section";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { newsTypeLabels, sectorLabels } from "@/content/news";
 import { pageMetadata } from "@/i18n/metadata";
 import { getLocale, getTranslator } from "@/i18n/server";
-import { getArticle, getArticleSlugs, getRelatedArticles } from "@/lib/content";
+import { getArticle, getArticleSlugs, getFullArticle, getRelatedArticles } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 
 export function generateStaticParams() {
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/news/[slug
 async function ArticleView({ slug }: { slug: string }) {
   const [article, locale, t] = await Promise.all([getArticle(slug), getLocale(), getTranslator()]);
   if (!article) notFound();
-  const related = await getRelatedArticles(article);
+  const [related, full] = await Promise.all([getRelatedArticles(article), getFullArticle(slug)]);
 
   return (
     <>
@@ -53,14 +55,28 @@ async function ArticleView({ slug }: { slug: string }) {
               </Badge>
             ))}
           </div>
-          <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl bg-foam">
-            <Image src={article.image.src} alt={article.image.alt} fill priority sizes="(min-width: 768px) 768px, 100vw" className={article.image.fit === "contain" ? "object-contain p-6" : "object-cover"} />
-          </div>
-          <div className="mt-8 space-y-5 text-[17px] leading-[1.8] text-foreground/90">
-            {article.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          {/* Many complete articles open with their own picture and caption. */}
+          {!full?.html.startsWith("<figure>") && (
+            <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl bg-foam">
+              <Image src={article.image.src} alt={article.image.alt} fill priority sizes="(min-width: 768px) 768px, 100vw" className={article.image.fit === "contain" ? "object-contain p-6" : "object-cover"} />
+            </div>
+          )}
+          {full ? (
+            // Safe: the import script (scripts/update-news.mjs) only lets plain text markup through.
+            <div lang={full.locale} className="article-text mt-8" dangerouslySetInnerHTML={{ __html: full.html }} />
+          ) : (
+            <div className="article-text mt-8">
+              {article.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <Button asChild variant="ocean" size="xl">
+                <a href={article.source} target="_blank" rel="noopener">
+                  {t("Read the full article on greenaward.org")}
+                  <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+          )}
         </article>
         {related.length > 0 && (
           <section className="mt-16" aria-label={t("Related news")}>

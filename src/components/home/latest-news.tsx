@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
+import { InsightsStrip } from "@/components/home/insights-strip";
 import { Container, Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Link } from "@/i18n/link";
@@ -21,7 +22,7 @@ interface LatestNewsProps {
 
 /**
  * Option 3's "News" section: one lead story on the left and four smaller ones in a
- * 2 × 2 grid beside it, followed by a band reserved for industry insights.
+ * 2 × 2 grid beside it, followed by a band with all industry insights that scrolls sideways.
  * Filtering by type and sector lives on the News & Media page.
  */
 export async function LatestNews({ eyebrow, title, action, lead, latest, insights, insightArticles }: LatestNewsProps) {
@@ -90,28 +91,30 @@ export async function LatestNews({ eyebrow, title, action, lead, latest, insight
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <InsightsStrip label={insights.title}>
             {insightArticles.map((article) => (
-              <Link key={article.slug} href={`/news/${article.slug}`} className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-shadow hover:shadow-lift">
-                <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-white">
-                  <Image
-                    src={article.image.src}
-                    alt={article.image.alt}
-                    fill
-                    sizes="(min-width: 768px) 400px, 100vw"
-                    className={cn("transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]", article.image.fit === "contain" ? "object-contain p-3" : "object-cover")}
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="text-xs font-bold tracking-[0.1em] text-ocean uppercase">{article.topic}</p>
-                  <h4 className="mt-2 leading-snug font-bold group-hover:text-ocean">{article.title}</h4>
-                  <time dateTime={article.date} className="mt-auto pt-4 text-[12.5px] text-muted-foreground">
-                    {formatDate(article.date, locale, "long")}
-                  </time>
-                </div>
-              </Link>
+              <li key={article.slug} className="flex w-[82%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]">
+                <Link href={`/news/${article.slug}`} className="group flex w-full flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-shadow hover:shadow-lift">
+                  <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-white">
+                    <Image
+                      src={article.image.src}
+                      alt={article.image.alt}
+                      fill
+                      sizes="(min-width: 768px) 400px, 100vw"
+                      className={cn("transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]", article.image.fit === "contain" ? "object-contain p-3" : "object-cover")}
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs font-bold tracking-[0.1em] text-ocean uppercase">{article.topic}</p>
+                    <h4 className="mt-2 leading-snug font-bold group-hover:text-ocean">{article.title}</h4>
+                    <time dateTime={article.date} className="mt-auto pt-4 text-[12.5px] text-muted-foreground">
+                      {formatDate(article.date, locale, "long")}
+                    </time>
+                  </div>
+                </Link>
+              </li>
             ))}
-          </div>
+          </InsightsStrip>
         </div>
       </Container>
     </Section>

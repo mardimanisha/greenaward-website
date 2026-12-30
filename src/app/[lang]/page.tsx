@@ -23,7 +23,7 @@ export default async function HomePage() {
   // Stories already shown under Featured are not repeated under News.
   const featured = new Set(home.featured.items.map((item) => item.action.href));
   const [lead, ...news] = articles.filter((article) => article.type === "news" && !featured.has(`/news/${article.slug}`));
-  const insightArticles = articles.filter((article) => article.type === "insight").slice(0, 3);
+  const insightArticles = articles.filter((article) => article.type === "insight");
 
   return (
     <>

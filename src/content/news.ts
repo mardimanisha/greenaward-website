@@ -14,7 +14,9 @@ export const sectorLabels: Record<Sector, string> = {
 };
 
 /**
- * Headlines and dates match greenaward.org (checked on 28 December 2026); the texts are short summaries.
+ * Headlines and dates match greenaward.org (checked on 30 December 2026); the texts here are
+ * short summaries. The complete articles are in news-full.json, imported from `source` with
+ * `npm run news:update`.
  */
 export const articles: NewsArticle[] = [
   {
@@ -30,6 +32,7 @@ export const articles: NewsArticle[] = [
       "Green Award has published Version 2025 of its Sea-Going requirements.",
       "The new version applies to all audits, surveys and renewals from 1 October 2025. It also opens certification to cement carriers and dredgers.",
     ],
+    source: "https://greenaward.org/sea-shipping/2025/09/30/green-award-sea-going-requirements-version-2025/",
   },
   {
     slug: "sinoda-shipping-agency-joins",
@@ -41,6 +44,7 @@ export const articles: NewsArticle[] = [
     topic: "Incentive provider",
     image: { src: "/images/sinoda.jpg", alt: "Representatives of Sinoda Shipping Agency" },
     body: ["Sinoda Shipping Agency has joined Green Award as an Incentive Provider, offering benefits to certified ships."],
+    source: "https://greenaward.org/sea-shipping/2026/11/10/sinoda-shipping-agency-joins-green-award-as-incentive-provider/",
   },
   {
     slug: "transk01-first-incentive-provider-indonesia",
@@ -52,6 +56,7 @@ export const articles: NewsArticle[] = [
     topic: "Incentive provider",
     image: { src: "/images/transk01.jpg", alt: "Transk01 Maritime Services team in front of a ship" },
     body: ["Transk01 Maritime Services is the first Green Award Incentive Provider in Indonesia."],
+    source: "https://greenaward.org/sea-shipping/2026/09/30/transk01-maritime-services-becomes-green-awards-first-incentive-provider-in-indonesia/",
   },
   {
     slug: "knutsen-oas-joins-as-certificate-holder",
@@ -63,6 +68,7 @@ export const articles: NewsArticle[] = [
     topic: "Certificate holder",
     image: { src: "/images/knutsen.jpg", alt: "Knutsen OAS Shipping and Green Award representatives" },
     body: ["Knutsen OAS Shipping AS has joined Green Award as a Certificate Holder."],
+    source: "https://greenaward.org/sea-shipping/2026/09/07/knutsen-oas-shipping-as-joins-green-award-as-certificate-holder/",
   },
   {
     slug: "new-board-member-don-davis",
@@ -74,6 +80,7 @@ export const articles: NewsArticle[] = [
     topic: "Governance",
     image: { src: "/images/boe.jpg", alt: "Green Award board meeting" },
     body: ["Green Award welcomes Don Davis as a new member of the Green Award Board."],
+    source: "https://greenaward.org/sea-shipping/2026/07/22/welcoming-our-new-green-award-board-member-don-davis/",
   },
   {
     slug: "stakeholders-evolving-energy-landscape",
@@ -85,6 +92,7 @@ export const articles: NewsArticle[] = [
     topic: "Events",
     image: { src: "/images/event.jpg", alt: "Audience at a Green Award event" },
     body: ["Green Award Foundation brought maritime stakeholders together to discuss the evolving energy landscape."],
+    source: "https://greenaward.org/sea-shipping/2026/07/13/green-award-foundation-brings-maritime-stakeholders-together-to-discuss-the-evolving-energy-landscape/",
   },
   {
     slug: "crossworld-marine-joins",
@@ -96,6 +104,7 @@ export const articles: NewsArticle[] = [
     topic: "Incentive provider",
     image: { src: "/images/crossworld.jpg", alt: "Crossworld Marine receives its Green Award plaque" },
     body: ["Crossworld Marine has joined Green Award as an Incentive Provider, supporting sustainable crew management."],
+    source: "https://greenaward.org/sea-shipping/2026/06/17/crossworld-marine-joins-green-award-as-incentive-provider-supporting-sustainable-crew-management-in-shipping/",
   },
   {
     slug: "board-of-experts-59th-session",
@@ -107,6 +116,7 @@ export const articles: NewsArticle[] = [
     topic: "Governance",
     image: { src: "/images/boe.jpg", alt: "Board of Experts in session" },
     body: ["The Green Award Board of Experts met in Rotterdam for its 59th session."],
+    source: "https://greenaward.org/sea-shipping/2026/04/30/green-award-board-of-experts-meets-for-59th-session-in-rotterdam/",
   },
   {
     slug: "ghg-emissions-labelling",
@@ -120,6 +130,7 @@ export const articles: NewsArticle[] = [
     body: [
       "Since December 2022 certified ships can carry a CO₂ or CH₄ label that makes their greenhouse-gas performance visible to charterers, ports and incentive providers.",
     ],
+    source: "https://greenaward.org/sea-shipping/2022/12/09/ghg-emissions-labelling/",
   },
   {
     slug: "strategic-plan",
@@ -131,6 +142,7 @@ export const articles: NewsArticle[] = [
     topic: "Strategy",
     image: { src: "/images/strategic-plan.jpg", alt: "Green Award strategic plan illustration", fit: "contain" },
     body: ["The Green Award strategic plan sets out our mission, vision, challenges and strategies."],
+    source: "https://greenaward.org/sea-shipping/2024/07/17/a-look-in-the-horizon-explore-green-award-strategic-plan/",
   },
   {
     slug: "ship-waste-module",
@@ -145,6 +157,7 @@ export const articles: NewsArticle[] = [
       "Under EU Regulation 2022/91, ports give ships a lower waste fee when they meet criteria set by the European Commission. Ports can now use the Green Award Ship Waste module to have those criteria verified.",
       "Ship waste has been part of the Green Award programme for more than 20 years.",
     ],
+    source: "https://greenaward.org/sea-shipping/2023/12/08/ship-waste-module/",
   },
   {
     slug: "inland-turns-15",
@@ -156,6 +169,7 @@ export const articles: NewsArticle[] = [
     topic: "Milestone",
     image: { src: "/images/inland.jpg", alt: "Inland vessel on a canal" },
     body: ["Green Award Inland Shipping celebrates 15 years and more than 1,500 certified vessels. The programme started in 2011 and reached 1,000 certified vessels in 2022."],
+    source: "https://greenaward.org/inland-shipping/2026/08/03/green-award-inland-shipping-marks-15-years-and-more-than-1500-certified-vessels/",
   },
   {
     slug: "tresco-co2-sharing",
@@ -167,6 +181,7 @@ export const articles: NewsArticle[] = [
     topic: "CO₂",
     image: { src: "/images/tresco.jpg", alt: "Logos of Green Award and Tresco", fit: "contain" },
     body: ["Green Award and Tresco make it easier for inland vessel owners to share CO₂ data with charterers and partners."],
+    source: "https://greenaward.org/inland-shipping/2026/05/07/green-award-and-tresco-simplify-co2-data-sharing-for-inland-shipping/",
   },
   {
     slug: "river-cruise-terminals",
@@ -178,6 +193,7 @@ export const articles: NewsArticle[] = [
     topic: "Expansion",
     image: { src: "/images/bataviahaven.jpg", alt: "Presentation of the first river cruise terminal certificate to Bataviahaven" },
     body: ["Green Award has certified its first river cruise terminal: Bataviahaven in Lelystad. The programme sets requirements for safety, environment, services and quality on shore."],
+    source: "https://greenaward.org/inland-shipping/2025/12/03/green-award-expands-river-cruise-terminals/",
   },
   {
     slug: "biofouling-management-criteria",
@@ -192,6 +208,7 @@ export const articles: NewsArticle[] = [
       "Growth on a ship's hull spreads invasive species, increases fuel consumption and leads to higher emissions. International guidance is developing quickly, with revised IMO guidelines and a new ISO standard for in-water cleaning.",
       "Green Award is strengthening its criteria for 2027, with risk-based inspections, proactive cleaning and better records of captured waste.",
     ],
+    source: "https://greenaward.org/sea-shipping/2026/12/14/beyond-a-clean-hull-green-award-strengthens-its-biofouling-management-criteria/",
   },
   {
     slug: "benchmarking-report-2024",
@@ -205,6 +222,7 @@ export const articles: NewsArticle[] = [
     body: [
       "The report compares results from office audits and ship surveys. The overall scores were 69.5% for office audits and 72.5% for ship surveys, measured against requirements that go beyond international standards.",
     ],
+    source: "https://greenaward.org/sea-shipping/2025/09/01/driving-sustainable-progress-sea-insights-2024-green-award-benchmarking-report/",
   },
   {
     slug: "meet-port-of-yokohama",
@@ -216,6 +234,7 @@ export const articles: NewsArticle[] = [
     topic: "Incentive provider",
     image: { src: "/images/yokohama.jpg", alt: "Port of Yokohama from the air" },
     body: ["The Port of Yokohama gives certified seagoing ships a 15% discount on the entrance fee of port dues. More than 120 public and private initiatives support its decarbonisation plan."],
+    source: "https://greenaward.org/sea-shipping/2026/03/04/meet-our-incentive-provider-port-of-yokohama-driving-decarbonisation-at-scale/",
   },
   {
     slug: "servis-rhin-certified",
@@ -227,5 +246,114 @@ export const articles: NewsArticle[] = [
     topic: "Certificate holder",
     image: { src: "/images/river-cruise-terminal.jpg", alt: "Certificate presentation at the SERVIS RHIN river cruise terminal in Vogelgrun" },
     body: ["Rivercruiseterminals SERVIS RHIN in France has received the Green Award certificate for its floating terminals Vogelgrun 1, Vogelgrun 2 and Huningue."],
+    source: "https://greenaward.org/inland-shipping/2026/06/10/rivercruiseterminals-servis-rhin-achieves-green-award-certification/",
+  },
+  {
+    slug: "seafarer-day-2026",
+    title: "Carrying World Trade. Carrying the Risks: Recognising the People Who Keep Global Trade Moving",
+    excerpt: "On the Day of the Seafarer we recognise the crews behind world trade, and the risks they face.",
+    date: "2026-06-23",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "Crew welfare",
+    image: { src: "/images/container-port.jpg", alt: "Container ships alongside in port" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2026/06/23/carrying-world-trade-carrying-the-risks-recognising-the-people-who-keep-global-trade-moving-seafarerday-2026/",
+  },
+  {
+    slug: "earth-day-2026-ghg-label-results",
+    title: "Earth Day 2026: Green Award’s 2025 GHG Label Results",
+    excerpt: "The 2025 results of the Green Award GHG labels.",
+    date: "2026-04-22",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "GHG labels",
+    image: { src: "/images/co2.jpg", alt: "CO₂ with a green globe", fit: "contain" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2026/04/22/earth-day-2026-green-award-2025-ghg-label-results/",
+  },
+  {
+    slug: "world-maritime-day-2025",
+    title: "World Maritime Day 2025: A lifelong duty to protect our ocean",
+    excerpt: "Why protecting the ocean is a duty for everyone in shipping.",
+    date: "2025-09-23",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "Ocean",
+    image: { src: "/images/sea.jpg", alt: "Tanker at sea" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2025/09/23/world-maritime-day-2025-lifelong-duty-protect-our-ocean/",
+  },
+  {
+    slug: "seafarer-day-2025",
+    title: "Day of the Seafarer 2025: Building a Harassment-Free culture at sea",
+    excerpt: "A safe and respectful working culture on board.",
+    date: "2025-06-24",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "Crew welfare",
+    image: { src: "/images/hero-tanker.jpg", alt: "Tanker at sea" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2025/06/24/day-seafarer-2025-building-harassment-free-culture-sea/",
+  },
+  {
+    slug: "preventing-whale-strikes",
+    title: "Shared Waters, Shared Responsibility: Preventing Whale Strikes at Sea",
+    excerpt: "How shipping can help to prevent collisions with whales.",
+    date: "2025-04-20",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "Biodiversity",
+    image: { src: "/images/bulk.jpg", alt: "Bulk carrier at sea" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2025/04/20/preventing-whale-strikes-sea/",
+  },
+  {
+    slug: "mepc-83",
+    title: "MEPC 83: Working together for a greener future",
+    excerpt: "On the 83rd session of the IMO's Marine Environment Protection Committee.",
+    date: "2025-04-18",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "Regulation",
+    image: { src: "/images/port-aerial.jpg", alt: "Container port from the air" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2025/04/18/mepc83-working-together-greener-future/",
+  },
+  {
+    slug: "benchmarking-report-august-2024",
+    title: "Greener, cleaner, and more efficient ships: Green Award's latest benchmarking report",
+    excerpt: "A look at how certified ships perform.",
+    date: "2024-08-08",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "Benchmarking",
+    image: { src: "/images/river-bow.jpg", alt: "Bow of a container ship" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2024/08/08/greener-cleaner-and-more-efficient-ships-green-awards-latest-benchmarking-report/",
+  },
+  {
+    slug: "women-at-sea",
+    title: "Safe Horizons: Pain Points for Women at Sea",
+    excerpt: "What women working at sea run into, and why it matters for safety.",
+    date: "2024-05-18",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "Crew welfare",
+    image: { src: "/images/port-city.jpg", alt: "Port city from the air" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2024/05/18/safe-horizons-pain-points-for-women-at-sea/",
+  },
+  {
+    slug: "marpol-convention",
+    title: "MARPOL convention cornerstone of Green Award's certification requirements",
+    excerpt: "How the MARPOL convention underpins our certification requirements.",
+    date: "2023-09-28",
+    type: "insight",
+    sectors: ["seagoing"],
+    topic: "Regulation",
+    image: { src: "/images/plan-container.jpg", alt: "Container ship from above" },
+    body: [],
+    source: "https://greenaward.org/sea-shipping/2023/09/28/marpol-convention-cornerstone-of-green-awards-certification-requirements/",
   },
 ];

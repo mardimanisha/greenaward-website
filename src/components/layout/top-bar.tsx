@@ -5,11 +5,10 @@ import { LinkMenu } from "@/components/layout/link-menu";
 import { Container } from "@/components/shared/section";
 import { siteConfig } from "@/config/site";
 import { localizePath } from "@/i18n/config";
-import { Link } from "@/i18n/link";
 import { getLocale, getTranslator } from "@/i18n/server";
 import type { Link as LinkType } from "@/types/content";
 
-/** Utility bar: contact details, site search, language switch and portal login. */
+/** Utility bar: contact details, site search, language menu and portal login. */
 export async function TopBar({ loginLinks }: { loginLinks: LinkType[] }) {
   const [locale, t] = await Promise.all([getLocale(), getTranslator()]);
 
@@ -17,9 +16,6 @@ export async function TopBar({ loginLinks }: { loginLinks: LinkType[] }) {
     <div className="bg-navy text-[13px] text-sky">
       <Container className="flex h-10 items-center justify-between gap-4">
         <div className="hidden items-center gap-5 md:flex">
-          <Link href="/contact" className="hover:text-white">
-            {t("Contact")}
-          </Link>
           <a href={siteConfig.contact.phoneHref} className="flex items-center gap-1.5 hover:text-white">
             <Phone className="size-3.5" aria-hidden="true" />
             {siteConfig.contact.phone}

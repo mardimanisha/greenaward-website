@@ -162,3 +162,51 @@
 @utility container-page {
   @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
 }
+
+/* Complete news articles (HTML from scripts/update-news.mjs). */
+@utility article-text {
+  @apply text-[17px] leading-[1.8] wrap-break-word text-foreground/90;
+  & > * + * {
+    @apply mt-5;
+  }
+  & h2 {
+    @apply mt-10 text-2xl leading-snug font-bold;
+  }
+  & h3,
+  & h4 {
+    @apply mt-8 text-xl leading-snug font-bold;
+  }
+  & ul {
+    @apply list-disc space-y-2 pl-6 marker:text-ocean;
+  }
+  & ol {
+    @apply list-decimal space-y-2 pl-6 marker:text-ocean;
+  }
+  & p a,
+  & li a,
+  & td a {
+    @apply font-medium text-ocean underline underline-offset-4 hover:text-ocean-deep;
+  }
+  & blockquote {
+    @apply border-l-4 border-lime pl-5 text-navy italic;
+  }
+  & figure {
+    @apply my-8;
+  }
+  & figure:first-child {
+    @apply mt-0;
+  }
+  & img {
+    @apply mx-auto h-auto max-w-full rounded-2xl;
+  }
+  & figcaption {
+    @apply mt-2.5 text-center text-sm leading-relaxed text-muted-foreground;
+  }
+  & table {
+    @apply block overflow-x-auto text-[15px] leading-relaxed;
+  }
+  & td,
+  & th {
+    @apply border border-border px-3 py-2 text-left align-top;
+  }
+}

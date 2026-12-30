@@ -53,7 +53,10 @@ export interface NewsArticle {
   /** Editorial topic shown as a small label, e.g. "Incentive provider" */
   topic: string;
   image: ImageRef;
+  /** Short summary, shown until the complete text has been imported from `source`. */
   body: string[];
+  /** The original article on greenaward.org */
+  source: string;
 }
 
 /* ---------- Incentive providers ---------- */

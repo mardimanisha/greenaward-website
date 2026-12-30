@@ -6,9 +6,11 @@ import { contactForm, forms } from "@/content/forms";
 import { homeContent } from "@/content/home";
 import { applyLinks, footerColumns, legalLinks, loginLinks, mainNav, quickAccess, simpleNav } from "@/content/navigation";
 import { articles } from "@/content/news";
+import { fullArticles } from "@/content/news-full";
 import { pages } from "@/content/pages";
 import { programmes } from "@/content/programmes";
 import { headquarters, mapAreas, providers } from "@/content/providers";
+import { defaultLocale, type Locale } from "@/i18n/config";
 import { getLocale, localize } from "@/i18n/server";
 import { filterNews, sortByDateDesc, type NewsFilter } from "@/lib/news";
 import type { ApplicationForm, ContentPage, DocumentRef, MapArea, NewsArticle, Programme, Provider, Sector } from "@/types/content";
@@ -86,6 +88,15 @@ export function getArticleSlugs(): string[] {
 
 export async function getArticle(slug: string): Promise<NewsArticle | undefined> {
   return (await localized("articles", articles)).find((article) => article.slug === slug);
+}
+
+/** The complete article as HTML, in the visitor's language or else in English. */
+export async function getFullArticle(slug: string): Promise<{ html: string; locale: Locale } | undefined> {
+  const texts = fullArticles[slug];
+  const locale = await getLocale();
+  const found = texts?.[locale] ? locale : defaultLocale;
+  const html = texts?.[found];
+  return html ? { html, locale: found } : undefined;
 }
 
 export async function getRelatedArticles(article: NewsArticle, limit = 3): Promise<NewsArticle[]> {
