@@ -210,3 +210,54 @@
     @apply border border-border px-3 py-2 text-left align-top;
   }
 }
+
+/* Sideways scrolling row whose cards fade out at the edges instead of being cut off. An edge with nothing beyond it stays sharp. */
+@property --fade-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@utility fade-strip {
+  --strip-inset: 24px;
+  --fade-left: var(--strip-inset);
+  --fade-right: 56px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  transition:
+    --fade-left 300ms,
+    --fade-right 300ms;
+  @variant md {
+    --strip-inset: 32px;
+    --fade-right: var(--strip-inset);
+  }
+  &[data-start="true"] {
+    --fade-left: 0px;
+  }
+  &[data-end="true"] {
+    --fade-right: 0px;
+  }
+  /* Each card also fades as a whole while it slides in or out (browsers without scroll animations keep the edge fade). */
+  @supports (animation-timeline: view(inline)) {
+    & > li {
+      animation:
+        strip-card-in linear both,
+        strip-card-out linear forwards;
+      animation-timeline: view(inline var(--strip-inset));
+      animation-range: entry, exit;
+    }
+  }
+}
+@keyframes strip-card-in {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes strip-card-out {
+  to {
+    opacity: 0.2;
+  }
+}

@@ -13,7 +13,7 @@ const STEP_LIMIT = 700;
 /**
  * Row of cards that scrolls sideways: by swiping, with the arrows, or with the mouse wheel while the
  * pointer is on the row. At either end the wheel scrolls the page again, and a scroll that
- * started elsewhere on the page simply passes over the row.
+ * started elsewhere on the page simply passes over the row. Cards fade out at the edges (fade-strip).
  */
 export function InsightsStrip({ label, children }: { label: string; children: ReactNode }) {
   const { t } = useI18n();
@@ -85,7 +85,9 @@ export function InsightsStrip({ label, children }: { label: string; children: Re
       <ul
         ref={list}
         aria-label={label}
-        className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-6 [scrollbar-width:none] md:-mx-8 md:scroll-px-8 md:px-8 [&::-webkit-scrollbar]:hidden"
+        data-start={edge.start}
+        data-end={edge.end}
+        className="fade-strip -mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-6 [scrollbar-width:none] md:-mx-8 md:scroll-px-8 md:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>
