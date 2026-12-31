@@ -186,6 +186,8 @@ export type Block =
   | { type: "programme-cards"; id?: string; heading: string; intro?: string }
   | { type: "news-feed"; id?: string; heading: string; sector?: Sector; newsType?: NewsType; limit?: number }
   | { type: "provider-map"; id?: string; heading: string; intro?: string; sector?: Exclude<Sector, "general"> }
+  /** The three governing boards with their members, from content/boards.ts */
+  | { type: "boards"; id?: string }
   | { type: "people"; id?: string; heading: string; intro?: string; people: { name: string; role: string; photo?: { src: string } }[] }
   | { type: "cta"; id?: string; title: string; description: string; actions: Link[]; apply?: { label: string; email: string; subject: string } };
 

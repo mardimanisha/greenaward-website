@@ -378,9 +378,9 @@ export const pages: ContentPage[] = [
     section: "organisation",
     eyebrow: "Organisation",
     title: "Governing boards",
-    summary: "Independent governance for an independent standard.",
+    summary: "The Green Award Foundation has three governing boards",
     blocks: [
-      { type: "features", heading: "Our governing bodies", columns: 3, items: [{ title: "Green Award Board", description: "Sets strategy and direction.", icon: "building" }, { title: "Board of Experts", description: "Maritime and technical expertise.", icon: "users" }, { title: "Board of Appeal", description: "Independent review of decisions.", icon: "scale" }] },
+      { type: "boards" },
       { type: "news-feed", heading: "Governance news", sector: "general", limit: 3 },
     ],
   },

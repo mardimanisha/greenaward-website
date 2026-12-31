@@ -15,9 +15,10 @@ import {
   StepsBlock,
   TimelineBlock,
 } from "@/components/content/blocks";
+import { BoardsTabs } from "@/components/content/boards-tabs";
 import { DocumentList } from "@/components/content/document-list";
 import { DocumentSelector } from "@/components/content/document-selector";
-import { getArticles, getDocuments, getProgrammes } from "@/lib/content";
+import { getArticles, getBoards, getDocuments, getProgrammes } from "@/lib/content";
 import type { Block } from "@/types/content";
 
 /**
@@ -44,6 +45,8 @@ export async function BlockRenderer({ block }: { block: Block }) {
       return <TimelineBlock block={block} />;
     case "faq":
       return <FaqBlock block={block} />;
+    case "boards":
+      return <BoardsTabs boards={getBoards()} />;
     case "people":
       return <PeopleBlock block={block} />;
     case "cta":

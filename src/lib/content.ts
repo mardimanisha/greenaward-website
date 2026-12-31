@@ -1,5 +1,6 @@
 import "server-only";
 
+import { boards } from "@/content/boards";
 import { certifiedShips, certifiedUpdated } from "@/content/certified";
 import { documents } from "@/content/documents";
 import { contactForm, forms } from "@/content/forms";
@@ -125,6 +126,11 @@ export async function getRelatedArticles(article: NewsArticle, limit = 3): Promi
   return (await getAllArticles())
     .filter((other) => other.slug !== article.slug && other.sectors.some((s) => article.sectors.includes(s)))
     .slice(0, limit);
+}
+
+/** The governing boards, in Green Award's own English words in every language. */
+export function getBoards() {
+  return boards;
 }
 
 export function getMapAreas(): Promise<{ areas: MapArea[]; office: MapArea }> {
