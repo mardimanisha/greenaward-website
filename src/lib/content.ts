@@ -2,7 +2,7 @@ import "server-only";
 
 import { boards } from "@/content/boards";
 import { certifiedShips, certifiedUpdated } from "@/content/certified";
-import { documents } from "@/content/documents";
+import { directory } from "@/content/directory";
 import { contactForm, forms } from "@/content/forms";
 import { homeContent } from "@/content/home";
 import { applyLinks, footerColumns, legalLinks, loginLinks, mainNav, quickAccess, simpleNav } from "@/content/navigation";
@@ -13,11 +13,11 @@ import { pages } from "@/content/pages";
 import { programmes } from "@/content/programmes";
 import { vacancyFrame } from "@/content/vacancies";
 import { fullVacancies } from "@/content/vacancies-full";
-import { headquarters, mapAreas, providers } from "@/content/providers";
-import { defaultLocale, type Locale } from "@/i18n/config";
+import { areaOf, headquarters, mapAreas } from "@/content/providers";
+import { defaultLocale, localeTags, type Locale } from "@/i18n/config";
 import { getLocale, localize } from "@/i18n/server";
 import { filterNews, sortByDateDesc, type NewsFilter } from "@/lib/news";
-import type { ApplicationForm, Block, ContentPage, DocumentRef, MapArea, NewsArticle, Programme, Provider, Sector } from "@/types/content";
+import type { ApplicationForm, Block, CertificateHolder, ContentPage, MapArea, NewsArticle, Programme, Provider, Sector } from "@/types/content";
 
 /**
  * Data-access layer. Pages and components read content only through these functions,
@@ -105,12 +105,6 @@ export async function getProgramme(slug: string): Promise<Programme | undefined>
   return (await getProgrammes()).find((programme) => programme.slug === slug);
 }
 
-export async function getDocuments(filter: { sector: Exclude<Sector, "general">; programme?: string }): Promise<DocumentRef[]> {
-  return (await localized("documents", documents)).filter(
-    (doc) => doc.sector === filter.sector && (filter.programme === undefined || doc.programme === filter.programme),
-  );
-}
-
 export async function getArticles(filter: NewsFilter = {}): Promise<NewsArticle[]> {
   return filterNews(await localized("articles", articles), filter);
 }
@@ -175,7 +169,29 @@ export function getContactForm(): Promise<ApplicationForm> {
   return localized("contact-form", contactForm);
 }
 
+const providerLists = new Map<Locale, Provider[]>();
+
+/** All incentive providers, with the benefits in the visitor's language if Green Award published them, else in English. */
 export async function getProviders(sector?: Exclude<Sector, "general">): Promise<Provider[]> {
-  const all = await localized("providers", providers);
-  return sector ? all.filter((p) => p.sectors.includes(sector)) : all;
+  const locale = await getLocale();
+  let all = providerLists.get(locale);
+  if (!all) {
+    const countryNames = new Intl.DisplayNames(localeTags[locale], { type: "region" });
+    all = directory.providers.map(({ position, country, benefits, ...provider }) => ({
+      ...provider,
+      country: country && countryNames.of(country),
+      area: areaOf({ country, position }),
+      benefits: provider.sectors.map((name) => {
+        const lang = benefits[name]?.[locale] ? locale : defaultLocale;
+        return { sector: name, lang, items: benefits[name]?.[lang] ?? [] };
+      }),
+    }));
+    providerLists.set(locale, all);
+  }
+  return sector ? all.filter((provider) => provider.sectors.includes(sector)) : all;
+}
+
+/** The companies with a certificate for seagoing ships. */
+export function getCertificateHolders(): CertificateHolder[] {
+  return directory.holders.map((holder) => ({ ...holder, ships: certifiedShips.filter((ship) => ship.sector === "seagoing" && ship.holder === holder.name).length }));
 }

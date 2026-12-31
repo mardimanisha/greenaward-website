@@ -67,22 +67,36 @@ export type ProviderKind = "port" | "service";
 /** Seagoing ship types and Inland certificate levels an incentive can apply to. */
 export type ProviderCriterion = "bulk" | "chemical" | "container" | "lng" | "lpg" | "oil" | "roro" | "offshore" | "bronze" | "silver" | "gold" | "platinum";
 
+export interface Logo {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface Provider {
   id: string;
   name: string;
   kind: ProviderKind;
-  /** Short description of the organisation type, e.g. "Shipyard" */
-  category: string;
+  /** Name of the country in the visitor's language */
   country?: string;
   sectors: Exclude<Sector, "general">[];
+  /** Ship types and levels the incentive applies to; empty when Green Award does not say */
   criteria: ProviderCriterion[];
-  /** What the incentive applies to, e.g. "Port dues" */
-  incentive: string;
-  /** Size of the discount, e.g. "15%" */
-  rate?: string;
-  image?: ImageRef;
-  /** Map area (see `mapAreas`). Providers without one appear in the list but not on the map. */
+  /** The incentive in Green Award's own words, per sector */
+  benefits: { sector: Exclude<Sector, "general">; lang: string; items: string[] }[];
+  address: string[];
+  phone: string[];
+  website?: string;
+  logo?: Logo;
+  /** Map area (see `mapAreas`) */
   area?: string;
+}
+
+/** A list of benefits from greenaward.org; items may contain <strong>. */
+export interface Benefits {
+  heading: string;
+  intro: string[];
+  groups: { heading: string; items: string[] }[];
 }
 
 export interface MapArea {
@@ -145,21 +159,25 @@ export interface ApplicationForm {
   steps: { title: string; fields: FormField[] }[];
 }
 
-/* ---------- Central document library ---------- */
-
-export type DocumentKind = "requirements" | "tariffs" | "form" | "guide";
-
-export interface DocumentRef {
+export interface CertificateHolder {
   id: string;
+  name: string;
+  website?: string;
+  logo?: Logo;
+  /** Number of ships in the list of certified ships */
+  ships: number;
+}
+
+/* ---------- Documents ---------- */
+
+export interface Download {
+  /** As on greenaward.org */
   title: string;
-  kind: DocumentKind;
-  sector: Exclude<Sector, "general">;
-  /** Inland programme slug the document belongs to, if any */
-  programme?: string;
-  version: string;
-  format: "PDF" | "Online form";
-  /** Missing until Green Award supplies the file */
+  format: string;
+  /** Missing until the file has been imported */
   href?: string;
+  /** In bytes */
+  size?: number;
 }
 
 /* ---------- Page building blocks ---------- */
@@ -180,7 +198,11 @@ export type Block =
   | { type: "chips"; id?: string; heading: string; intro?: string; items: { label: string; detail: string }[] }
   | { type: "steps"; id?: string; heading: string; intro?: string; steps: { title: string; description: string; owner?: string }[]; cycle?: boolean }
   | { type: "levels"; id?: string; heading: string; intro?: string; levels: { name: string; tag: string; description: string; tone: "bronze" | "silver" | "gold" | "platinum" }[] }
-  | { type: "documents"; id?: string; heading: string; intro?: string; sector: Exclude<Sector, "general">; programme?: string; selector?: boolean }
+  | { type: "documents"; id?: string; heading: string; intro?: string; sector: Exclude<Sector, "general">; programme?: string }
+  /** The GHG infosheet or the letter about CO₂ registration */
+  | { type: "download"; id?: string; heading: string; source: "infosheet" | "letters" }
+  /** Green Award's own list of benefits for certificate holders or incentive providers */
+  | { type: "benefits"; id?: string; heading: string; source: "holders" | "providers" }
   | { type: "stats"; id?: string; heading?: string; items: { value: string; label: string }[] }
   | { type: "timeline"; id?: string; heading: string; intro?: string; events: { year: string; title: string; description: string }[] }
   | { type: "faq"; id?: string; heading: string; items: { question: string; answer: string }[] }

@@ -6,7 +6,7 @@ import { PageHero } from "@/components/shared/page-hero";
 import { Container } from "@/components/shared/section";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslator } from "@/i18n/server";
-import { getCertifiedInfo } from "@/lib/content";
+import { getCertificateHolders, getCertifiedInfo } from "@/lib/content";
 
 const TITLE = "Certified ships & vessels";
 const SUMMARY = "Find Green Award certified seagoing ships and inland vessels.";
@@ -32,7 +32,7 @@ export default async function CertifiedShipsPage() {
       />
       <Container className="py-10 md:py-14">
         <Suspense fallback={<CertifiedSkeleton label={t("Loading the list…")} />}>
-          <CertifiedExplorer names={names} updated={updated} />
+          <CertifiedExplorer names={names} updated={updated} holders={getCertificateHolders()} />
         </Suspense>
       </Container>
     </>

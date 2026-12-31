@@ -15,20 +15,6 @@ const threeYearCycle: Block = {
   ],
 };
 
-const providerBenefits: Block = {
-  type: "features",
-  id: "benefits",
-  heading: "Why become an incentive provider",
-  intro: "Socially responsible ports, companies and organisations that help promote safe, clean shipping by offering certified ships real, tangible benefits.",
-  columns: 4,
-  items: [
-    { title: "Port-due reductions", description: "Discounts for certified ships calling at participating ports.", icon: "percent" },
-    { title: "CSR visibility", description: "Show your commitment to safety and the environment.", icon: "shield" },
-    { title: "Quality network", description: "Attract the best-run ships and operators.", icon: "users" },
-    { title: "Shared impact", description: "Contribute to sustainable waterborne transport.", icon: "globe" },
-  ],
-};
-
 /**
  * Inner pages, keyed by path. Each page is a list of blocks rendered by the shared page template,
  * so editors can add or reorder content without new components.
@@ -43,18 +29,7 @@ export const pages: ContentPage[] = [
     summary: "Certification for ocean-going ships and their management companies: audited in the office, surveyed on board and rewarded by ports worldwide.",
     heroImage: { src: "/images/sea.jpg", alt: "Tanker under way at sea" },
     blocks: [
-      {
-        type: "features",
-        id: "certificate-holders",
-        heading: "About certificate holders",
-        intro: "Get recognition for your efforts and improve even further with Green Award.",
-        columns: 3,
-        items: [
-          { title: "Independent surveys and audits", description: "Of your ships and your office, against versioned requirements.", icon: "clipboard" },
-          { title: "Public listing", description: "In the public directories of certified ships and companies.", icon: "badge" },
-          { title: "Incentives worldwide", description: "From more than 200 ports and service providers.", icon: "percent" },
-        ],
-      },
+      { type: "benefits", id: "certificate-holders", heading: "Benefits for certificate holders", source: "holders" },
       {
         type: "chips",
         id: "ship-types",
@@ -131,6 +106,7 @@ export const pages: ContentPage[] = [
     blocks: [
       { type: "rich-text", heading: "About the GHG labels", paragraphs: ["Since December 2022 certified ships can carry a CO₂ or CH₄ label that makes their greenhouse-gas performance visible.", "The label is optional and is added to the Green Award certificate."] },
       { type: "features", heading: "Two labels", columns: 2, items: [{ title: "CO₂ label", description: "Shows the ship's carbon-dioxide performance.", icon: "leaf" }, { title: "CH₄ label", description: "Shows the ship's methane performance, relevant for LNG-fuelled ships.", icon: "waves" }] },
+      { type: "download", id: "infosheet", heading: "How it works", source: "infosheet" },
       { type: "news-feed", heading: "Insights", sector: "seagoing", newsType: "insight", limit: 3 },
     ],
   },
@@ -190,7 +166,7 @@ export const pages: ContentPage[] = [
     eyebrow: "Inland",
     title: "Requirements & tariffs",
     summary: "Choose a certification programme to see its requirements, tariffs and application form.",
-    blocks: [{ type: "documents", id: "documents", heading: "Documents by programme", sector: "inland", selector: true }],
+    blocks: [{ type: "documents", id: "documents", heading: "Documents by programme", sector: "inland" }],
   },
 
   {
@@ -233,6 +209,7 @@ export const pages: ContentPage[] = [
           { title: "Submit each quarter", description: "Enter voyage and fuel data within two weeks after the end of the quarter." },
         ],
       },
+      { type: "download", id: "letter", heading: "CO₂ registration", source: "letters" },
       {
         type: "cta",
         id: "access",
@@ -264,7 +241,7 @@ export const pages: ContentPage[] = [
           { title: "Organisations", description: "Shipping companies, charterers, registries and other maritime bodies.", icon: "building" },
         ],
       },
-      providerBenefits,
+      { type: "benefits", id: "benefits", heading: "Benefits for incentive providers", source: "providers" },
       {
         type: "features",
         id: "incentives",
@@ -280,7 +257,7 @@ export const pages: ContentPage[] = [
           { title: "Promotion", description: "Recognition and publicity for certified ships and companies.", icon: "users" },
         ],
       },
-      { type: "stats", id: "figures", heading: "The network in figures", items: [{ value: "200+", label: "incentive providers worldwide" }, { value: "47", label: "ports in 16 countries for Seagoing" }, { value: "80+", label: "providers for Inland" }] },
+      { type: "stats", id: "figures", heading: "The network in figures", items: [{ value: "200+", label: "incentive providers worldwide" }, { value: "51", label: "ports in 16 countries for Seagoing" }, { value: "80+", label: "providers for Inland" }] },
       { type: "provider-map", heading: "A network in Asia, Europe and beyond" },
       { type: "news-feed", heading: "Provider stories", newsType: "case-study", limit: 3 },
       { type: "cta", id: "join", title: "Join as incentive provider", description: "Ports, shipyards, agencies and other maritime service providers are welcome.", actions: [{ label: "How to join", href: "/incentive-providers/how-to-join" }, { label: "Find incentive providers", href: "/incentive-providers/directory" }] },

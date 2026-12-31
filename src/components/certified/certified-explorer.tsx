@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { CertifiedSkeleton } from "@/components/certified/certified-skeleton";
+import { CompanyLogo } from "@/components/providers/provider-details";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +14,7 @@ import { useI18n } from "@/i18n/client";
 import { localeTags } from "@/i18n/config";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { CertifiedShip } from "@/types/content";
+import type { CertificateHolder, CertifiedShip } from "@/types/content";
 
 const levelStyle = { bronze: "bg-[#8a5c30]", silver: "bg-[#66727e]", gold: "bg-[#8a6c12]" } as const;
 const selectClass =
@@ -26,6 +27,8 @@ interface CertifiedExplorerProps {
   names: Record<string, string>;
   /** ISO date of the lists */
   updated: string;
+  /** Companies with a certificate for seagoing ships */
+  holders: CertificateHolder[];
 }
 
 const NO_SHIPS: CertifiedShip[] = [];
@@ -34,10 +37,12 @@ const NO_SHIPS: CertifiedShip[] = [];
  * Searchable list of certified ships (Seagoing) or vessels (Inland). The sector lives in the URL.
  * The full list is a separate file, loaded once; after that, switching and filtering need no server.
  */
-export function CertifiedExplorer({ names, updated }: CertifiedExplorerProps) {
+export function CertifiedExplorer({ names, updated, holders }: CertifiedExplorerProps) {
   const { t, locale } = useI18n();
   const pathname = usePathname();
-  const sector: CertifiedShip["sector"] = useSearchParams().get("sector") === "inland" ? "inland" : "seagoing";
+  const tab = useSearchParams().get("sector") ?? "seagoing";
+  const companies = tab === "holders";
+  const sector: CertifiedShip["sector"] = tab === "inland" ? "inland" : "seagoing";
   const inland = sector === "inland";
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
@@ -98,50 +103,67 @@ export function CertifiedExplorer({ names, updated }: CertifiedExplorerProps) {
     if (!value) return;
     clear();
     // Only the address changes: the list is already here, so the page is not requested again.
-    window.history.replaceState(null, "", value === "inland" ? `${pathname}?sector=inland` : pathname);
+    window.history.replaceState(null, "", value === "seagoing" ? pathname : `${pathname}?sector=${value}`);
   }
 
   return (
     <div>
       <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
-        <ToggleGroup type="single" variant="outline" value={sector} onValueChange={changeSector} aria-label={t("Sector")}>
+        <ToggleGroup type="single" variant="outline" value={companies ? tab : sector} onValueChange={changeSector} aria-label={t("List")} className="flex-wrap">
           <ToggleGroupItem value="seagoing" className={toggleItemClass}>
             {t("Seagoing ships")}
           </ToggleGroupItem>
           <ToggleGroupItem value="inland" className={toggleItemClass}>
             {t("Inland vessels")}
           </ToggleGroupItem>
+          <ToggleGroupItem value="holders" className={toggleItemClass}>
+            {t("Certificate holders")}
+          </ToggleGroupItem>
         </ToggleGroup>
-        <select value={type} onChange={(event) => filter(setType, event.target.value)} aria-label={t("Ship type")} className={selectClass}>
-          <option value="all">{t("All ship types")}</option>
-          {types.map((item) => (
-            <option key={item}>{item}</option>
-          ))}
-        </select>
-        <select value={level} onChange={(event) => filter(setLevel, event.target.value)} aria-label={inland ? t("Level") : t("Labels")} className={selectClass}>
-          <option value="all">{inland ? t("All levels") : t("With or without GHG label")}</option>
-          {inland &&
-            Object.entries(levelNames).map(([id, label]) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-          <option value="label">{inland ? t("With Platinum Label") : t("With GHG label")}</option>
-        </select>
+        {!companies && (
+          <>
+            <select value={type} onChange={(event) => filter(setType, event.target.value)} aria-label={t("Ship type")} className={selectClass}>
+              <option value="all">{t("All ship types")}</option>
+              {types.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
+            </select>
+            <select value={level} onChange={(event) => filter(setLevel, event.target.value)} aria-label={inland ? t("Level") : t("Labels")} className={selectClass}>
+              <option value="all">{inland ? t("All levels") : t("With or without GHG label")}</option>
+              {inland &&
+                Object.entries(levelNames).map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              <option value="label">{inland ? t("With Platinum Label") : t("With GHG label")}</option>
+            </select>
+          </>
+        )}
         <div className="relative md:ml-auto md:w-80">
           <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <Input
             type="search"
             value={query}
             onChange={(event) => filter(setQuery, event.target.value)}
-            placeholder={inland ? t("Name, ENI number or company…") : t("Name, IMO number or company…")}
-            aria-label={t("Search certified ships and vessels")}
+            placeholder={companies ? t("Company name…") : inland ? t("Name, ENI number or company…") : t("Name, IMO number or company…")}
+            aria-label={companies ? t("Search certificate holders") : t("Search certified ships and vessels")}
             className="h-10 pl-9"
           />
         </div>
       </div>
 
-      {failed ? (
+      {companies ? (
+        <HolderList
+          holders={holders.filter(({ name }) => name.toLowerCase().includes(q))}
+          total={holders.length}
+          onShowShips={(name) => {
+            changeSector("seagoing");
+            setQuery(name);
+          }}
+          onClear={clear}
+        />
+      ) : failed ? (
         <div role="alert" className="mt-4 rounded-2xl bg-foam p-8 text-center">
           <p className="text-muted-foreground">{t("The list could not be loaded. Please check your connection.")}</p>
           <Button variant="outline-navy" className="mt-4" onClick={() => window.location.reload()}>
@@ -243,5 +265,48 @@ export function CertifiedExplorer({ names, updated }: CertifiedExplorerProps) {
         </>
       )}
     </div>
+  );
+}
+
+/** The companies with a certificate for seagoing ships. */
+function HolderList({ holders, total, onShowShips, onClear }: { holders: CertificateHolder[]; total: number; onShowShips: (name: string) => void; onClear: () => void }) {
+  const { t } = useI18n();
+  return (
+    <>
+      <p aria-live="polite" className="mt-4 text-sm text-muted-foreground">
+        {t("{visible} of {total} certificate holders", { visible: holders.length, total })}
+      </p>
+      {holders.length > 0 ? (
+        <ul className="mt-3 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
+          {holders.map(({ id, name, logo, website, ships }) => (
+            <li key={id} className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 md:px-5">
+              <CompanyLogo name={name} logo={logo} />
+              <span className="min-w-0 flex-1 basis-40">
+                <span className="block font-bold text-navy">{name}</span>
+                {website && (
+                  <a href={website} target="_blank" rel="noopener noreferrer" className="text-sm text-ocean hover:underline">
+                    {t("Website")}
+                    <span className="sr-only">: {name}</span>
+                  </a>
+                )}
+              </span>
+              {ships > 0 && (
+                <button type="button" onClick={() => onShowShips(name)} className="inline-flex items-center gap-1.5 rounded text-sm font-semibold text-ocean hover:underline">
+                  {t("Show ships")} ({ships})<span className="sr-only">: {name}</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-4 rounded-2xl bg-foam p-8 text-center">
+          <p className="text-muted-foreground">{t("No companies match your search.")}</p>
+          <Button variant="outline-navy" className="mt-4" onClick={onClear}>
+            {t("Clear filters")}
+          </Button>
+        </div>
+      )}
+    </>
   );
 }

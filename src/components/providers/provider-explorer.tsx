@@ -1,14 +1,13 @@
 "use client";
 
-import { List, Map as MapIcon, Search } from "lucide-react";
-import Image from "next/image";
-import { useMemo, useState } from "react";
+import { ArrowRight, List, Map as MapIcon, Search } from "lucide-react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { MapLegend, MapPins } from "@/components/map/map-pins";
-import { Badge } from "@/components/ui/badge";
+import { CompanyLogo, ProviderDetails } from "@/components/providers/provider-details";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { sectorLabels } from "@/content/news";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useI18n } from "@/i18n/client";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { MapPoint } from "@/lib/geo/types";
@@ -28,6 +27,10 @@ const selectClass =
   "h-9 max-w-full rounded-lg border border-input bg-white px-3 text-sm font-medium text-navy focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
 const toggleItemClass = "h-9 px-3.5 text-[13.5px] font-semibold data-[state=on]:bg-navy data-[state=on]:text-white";
 
+/** The provider in the address (?provider=…), used by links from the search results. Unknown until the page runs in the browser. */
+const noSubscription = () => () => {};
+const useLinkedProvider = () => useSyncExternalStore(noSubscription, () => new URLSearchParams(window.location.search).get("provider") ?? "", () => "");
+
 /** Incentive Provider Directory: map and list views with filters by sector, type, country and certification criteria. */
 export function ProviderExplorer({ providers, points, baseMap }: ProviderExplorerProps) {
   const { t } = useI18n();
@@ -36,11 +39,23 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
   /** Area chosen on the map; narrows the list beside it */
   const [area, setArea] = useState<string | undefined>();
 
+  const linked = useLinkedProvider();
+  const [chosen, setChosen] = useState<string>();
+  const selected = providers.find(({ id }) => id === (chosen ?? linked));
+  /** Details in a panel over the page; in the list view on a wide screen they stand beside the list instead. */
+  const [sheet, setSheet] = useState<boolean>();
+  const sheetOpen = sheet ?? !!linked;
+  function open(id: string) {
+    setChosen(id);
+    setSheet(view === "map" || !window.matchMedia("(min-width: 64rem)").matches);
+  }
+
   const countries = useMemo(() => providerCountries(providers), [providers]);
   const visible = useMemo(() => filterProviders(providers, filter), [providers, filter]);
   const counts = useMemo(() => countByArea(visible), [visible]);
   const activeArea = area && counts[area] ? area : undefined;
   const listed = activeArea ? visible.filter((provider) => provider.area === activeArea) : visible;
+  const beside = visible.find(({ id }) => id === selected?.id) ?? visible[0];
   const areaLabel = points.find((point) => point.id === activeArea)?.label;
   const setField = <K extends keyof ProviderFilter>(key: K, value: ProviderFilter[K]) => setFilter((current) => ({ ...current, [key]: value }));
 
@@ -110,10 +125,9 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-muted-foreground">
-        <p aria-live="polite">{t("{visible} of {total} providers in this preview", { visible: visible.length, total: providers.length })}</p>
-        <p className="rounded-full bg-lime-soft px-3 py-1 text-[13px] font-medium text-[#5b6512]">{t("Preview: a selection of the network, not the full list.")}</p>
-      </div>
+      <p aria-live="polite" className="mt-4 text-sm text-muted-foreground">
+        {t("{visible} of {total} providers", { visible: visible.length, total: providers.length })}
+      </p>
 
       {view === "map" ? (
         <div className="mt-4 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
@@ -136,51 +150,33 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
                 </button>
               </div>
             )}
-            <ul className="divide-y divide-border overflow-y-auto" aria-label={t("Providers")} tabIndex={0}>
+            <ul className="divide-y divide-border overflow-y-auto" aria-label={t("Providers")}>
               {listed.map((provider) => (
-                <li key={provider.id} className="flex items-center gap-3 px-4 py-3">
-                  <ProviderInitials name={provider.name} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-navy">{provider.name}</span>
-                    <span className="block text-[13px] text-muted-foreground">{[provider.category, provider.country].filter(Boolean).join(" · ")}</span>
-                    <span className="block text-[13px] text-muted-foreground">{provider.incentive}</span>
-                  </span>
-                  {provider.rate && <Badge className="shrink-0 bg-lime-soft text-[#5b6512]">{provider.rate}</Badge>}
-                </li>
+                <ProviderRow key={provider.id} provider={provider} onOpen={open} />
               ))}
             </ul>
           </div>
         </div>
       ) : (
-        <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((provider) => (
-            <li key={provider.id} className="overflow-hidden rounded-2xl border border-border bg-white">
-              <div className="relative flex aspect-[16/9] items-center justify-center bg-foam">
-                {provider.image ? (
-                  <Image src={provider.image.src} alt={provider.image.alt} fill sizes="(min-width: 1024px) 400px, 50vw" className="object-cover" />
-                ) : (
-                  <ProviderInitials name={provider.name} className="size-16 text-lg" />
-                )}
-              </div>
-              <div className="p-5">
-                <div className="flex flex-wrap gap-1.5">
-                  {provider.sectors.map((sector) => (
-                    <Badge key={sector} variant="outline">
-                      {t(sectorLabels[sector])}
-                    </Badge>
-                  ))}
-                </div>
-                <h3 className="mt-3 text-lg font-bold">{provider.name}</h3>
-                <p className="text-sm text-muted-foreground">{[provider.category, provider.country].filter(Boolean).join(" · ")}</p>
-                <p className="mt-3 text-sm font-semibold text-navy">{[provider.incentive, provider.rate].filter(Boolean).join(" · ")}</p>
-                <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
-                  {t("For:")} {provider.criteria.map((criterion) => t(criterionLabels[criterion])).join(", ")}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4 grid items-start gap-6 lg:grid-cols-[1.25fr_1fr]">
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white" aria-label={t("Providers")}>
+            {visible.map((provider) => (
+              <ProviderRow key={provider.id} provider={provider} onOpen={open} active={provider.id === beside?.id} />
+            ))}
+          </ul>
+          {beside && (
+            <section aria-live="polite" className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-border bg-white p-6 max-lg:hidden">
+              <ProviderDetails provider={beside} title={<h3 className="text-xl font-bold">{beside.name}</h3>} />
+            </section>
+          )}
+        </div>
       )}
+
+      <Sheet open={sheetOpen && !!selected} onOpenChange={setSheet}>
+        <SheetContent className="overflow-y-auto p-6 data-[side=right]:w-[min(92vw,26rem)] data-[side=right]:sm:max-w-md" aria-describedby={undefined}>
+          {selected && <ProviderDetails provider={selected} title={<SheetTitle className="text-xl font-bold text-navy">{selected.name}</SheetTitle>} />}
+        </SheetContent>
+      </Sheet>
 
       {visible.length === 0 && (
         <div className="mt-6 rounded-2xl bg-foam p-8 text-center">
@@ -194,17 +190,27 @@ export function ProviderExplorer({ providers, points, baseMap }: ProviderExplore
   );
 }
 
-function ProviderInitials({ name, className }: { name: string; className?: string }) {
-  const initials = name
-    .split(/\s+/)
-    .filter((word) => /^[A-Za-z]/.test(word))
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join("")
-    .toUpperCase();
+/** One provider in a list; opens its details. */
+function ProviderRow({ provider, onOpen, active }: { provider: Provider; onOpen: (id: string) => void; active?: boolean }) {
+  const [{ lang, items }] = provider.benefits;
   return (
-    <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl bg-foam text-[13px] font-bold text-navy", className)} aria-hidden="true">
-      {initials}
-    </span>
+    <li className="[contain-intrinsic-size:auto_80px] [content-visibility:auto]">
+      <button
+        type="button"
+        onClick={() => onOpen(provider.id)}
+        aria-current={active || undefined}
+        className={cn("group flex w-full items-center gap-4 px-4 py-3 text-left outline-none hover:bg-foam focus-visible:ring-3 focus-visible:ring-ocean/50 focus-visible:ring-inset", active && "bg-foam lg:shadow-[inset_3px_0_0_var(--color-ocean)]")}
+      >
+        <CompanyLogo name={provider.name} logo={provider.logo} />
+        <span className="min-w-0 flex-1">
+          <span className="block leading-snug font-semibold text-navy">{provider.name}</span>
+          <span className="block text-[13px] text-muted-foreground">{provider.country}</span>
+          <span lang={lang} className="line-clamp-2 text-[13px] leading-snug [overflow-wrap:anywhere] text-muted-foreground">
+            {items[0]}
+          </span>
+        </span>
+        <ArrowRight className="size-4 shrink-0 text-ocean transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </button>
+    </li>
   );
 }

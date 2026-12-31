@@ -176,7 +176,7 @@ export const quickAccess: QuickLink[] = [
     ],
   },
   { label: "CO₂ Registration Portal", description: "Inland vessels", href: "/inland/co2-registration-portal", icon: "leaf" },
-  { label: "Certificate holder login", description: "Seagoing & Inland", icon: "login", choices: [siteConfig.portals.seagoing, siteConfig.portals.inland] },
+  { label: "Certificate holder login", description: "Seagoing and Inland", icon: "login", choices: [siteConfig.portals.seagoing, siteConfig.portals.inland] },
 ];
 
 export const footerColumns: { title: string; links: Link[] }[] = [

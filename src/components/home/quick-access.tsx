@@ -28,8 +28,8 @@ export async function QuickAccess({ items }: { items: QuickLink[] }) {
               <>
                 <IconBadge name={item.icon} tone={last ? "glass" : "sky"} className="size-10 max-sm:hidden" />
                 <span className="min-w-0 flex-1">
-                  <span className={cn("block text-[14.5px] leading-snug font-semibold", last ? "text-white" : "text-navy")}>{item.label}</span>
-                  <span className={cn("block text-[12.5px] leading-snug", last ? "text-sky/80" : "text-muted-foreground")}>{item.description}</span>
+                  <span className={cn("block text-[14.5px] leading-snug font-semibold wrap-anywhere hyphens-auto", last ? "text-white" : "text-navy")}>{item.label}</span>
+                  <span className={cn("block text-[12.5px] leading-snug wrap-anywhere hyphens-auto", last ? "text-sky/80" : "text-muted-foreground")}>{item.description}</span>
                 </span>
               </>
             );

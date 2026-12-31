@@ -70,9 +70,11 @@ An inner page (`content/pages.ts`) is a list of typed **blocks**: rich text, fea
 
 All Inland programmes share one template (`app/inland/programmes/[slug]`). Adding a programme to `content/programmes.ts` creates its page, its switcher card and its documents.
 
-### Documents live in one library
+### Documents, providers and benefits come from greenaward.org
 
-`content/documents.ts` is the single source for requirements, tariffs and applications. Pages reference a document by sector or programme, so updating a file updates every page that shows it.
+- `npm run downloads:update` copies the public documents to `public/documents` and lists them in `content/downloads.json`. New versions on greenaward.org appear after running it again.
+- `npm run directory:update` copies the incentive providers, certificate holders, both lists of benefits and the logos (`content/directory.json`, `public/images/logos`). Names and email addresses of contact persons are left out, because this repository is public.
+- `npm run missing:update` runs both.
 
 ## Languages
 
@@ -105,11 +107,11 @@ This lists any English text without a translation, and catalog entries whose Eng
 | --- | --- |
 | `/` | Homepage |
 | `/seagoing`, `/seagoing/[slug]` | Overview, certification process, requirements & tariffs, GHG labels, services for ports |
-| `/inland`, `/inland/[slug]` | Overview, certification levels, requirements & tariffs (with programme selector), CO₂ Registration Portal |
+| `/inland`, `/inland/[slug]` | Overview, certification levels, requirements & tariffs (in four languages), CO₂ Registration Portal |
 | `/inland/programmes/[slug]` | Inland Navigation, River Cruise Vessels, River Cruise Terminals |
 | `/incentive-providers`, `/incentive-providers/how-to-join` | About the network, eligibility and incentives; how to join |
-| `/incentive-providers/directory` | Map and list with sector, type, country, criteria and text filters |
-| `/certified-ships` | All certified ships and vessels, searchable. `?sector=inland` opens the inland vessels. |
+| `/incentive-providers/directory` | Map and list with sector, type, country, criteria and text filters. `?provider=<id>` opens one provider. |
+| `/certified-ships` | All certified ships and vessels, searchable. `?sector=inland` opens the inland vessels, `?sector=holders` the companies. |
 | `/apply/[form]` | `seagoing`, `inland`, `incentive-provider`, `co2-portal`. `/apply/inland?programme=river-cruise-vessels` preselects a programme. |
 | `/organisation`, `/organisation/[slug]` | About, governing boards, team, careers |
 | `/news`, `/news/[slug]` | One News & Media page. Type and sector filters are kept in the URL, so links like `/news?type=insight` work. |
@@ -123,9 +125,9 @@ These are placeholders, not bugs:
 - **Forms** (`content/forms.ts`): the application and contact forms work on screen but send nothing. Connect them in `components/forms/application-form.tsx`, then remove the preview notice.
 - **Newsletter**: connect `NEWSLETTER_WEBHOOK_URL`.
 - **Certified ships** (`content/certified.json`): the full public lists of greenaward.org. Run `npm run ships:update` to refresh them; private owners are not named. The Dutch type codes `mbs.`, `ips.` and `rvb.` are shown as hopper and passenger vessels: have Green Award confirm this.
-- **Providers** (`content/providers.ts`): a selection from the public lists of December 2026. Connect the full list, then remove the preview notice.
+- **Providers** (`content/directory.json`): the full public lists of greenaward.org. Countries come from the address, or from the place on the map.
 - **Portal and login links** go to the platforms in use today: `config/site.ts` → `portals`.
-- **Document files**: add `href` to each entry in `content/documents.ts`. Until then the site shows "File coming soon".
+- **Document files**: have Green Award confirm that the versions on greenaward.org are the right ones.
 - **Legal texts** (`content/legal.ts`) are sample drafts.
 - **Translation review**: the NL, DE and FR texts need checking by native speakers (see Languages).
 - **Team photos** (`public/images/team`) come from greenaward.org. Cora Bayens-Bosman has no photo there.

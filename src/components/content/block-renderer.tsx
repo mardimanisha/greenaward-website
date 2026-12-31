@@ -15,10 +15,10 @@ import {
   StepsBlock,
   TimelineBlock,
 } from "@/components/content/blocks";
+import { BenefitsBlock } from "@/components/content/benefits";
 import { BoardsTabs } from "@/components/content/boards-tabs";
-import { DocumentList } from "@/components/content/document-list";
-import { DocumentSelector } from "@/components/content/document-selector";
-import { getArticles, getBoards, getDocuments, getProgrammes } from "@/lib/content";
+import { InlandDocuments, SeagoingDocuments, SingleDownload } from "@/components/content/downloads";
+import { getArticles, getBoards, getProgrammes } from "@/lib/content";
 import type { Block } from "@/types/content";
 
 /**
@@ -56,19 +56,22 @@ export async function BlockRenderer({ block }: { block: Block }) {
       return <CtaBlock block={block} />;
     case "programme-cards":
       return <ProgrammeCardsBlock block={block} programmes={await getProgrammes()} />;
-    case "documents": {
-      const documents = await getDocuments({ sector: block.sector, programme: block.selector ? undefined : block.programme });
+    case "documents":
       return (
         <div>
           <BlockHeading heading={block.heading} intro={block.intro} />
-          {block.selector ? (
-            <DocumentSelector programmes={(await getProgrammes()).map(({ slug, name }) => ({ slug, name }))} documents={documents} />
-          ) : (
-            <DocumentList documents={documents} />
-          )}
+          {block.sector === "seagoing" ? <SeagoingDocuments /> : <InlandDocuments programme={block.programme} />}
         </div>
       );
-    }
+    case "download":
+      return (
+        <div>
+          <BlockHeading heading={block.heading} />
+          <SingleDownload source={block.source} />
+        </div>
+      );
+    case "benefits":
+      return <BenefitsBlock heading={block.heading} source={block.source} />;
     case "news-feed": {
       const articles = (await getArticles({ sector: block.sector, type: block.newsType })).slice(0, block.limit ?? 3);
       if (articles.length === 0) return null;

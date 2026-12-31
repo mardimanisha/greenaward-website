@@ -1,0 +1,548 @@
+{
+ "updated": "2026-12-31",
+ "seagoing": {
+  "general": [
+   {
+    "title": "Tariffs 2027",
+    "format": "PDF",
+    "href": "/documents/GA-Tariffs-2027_v1.0.pdf",
+    "size": 392467
+   },
+   {
+    "title": "Seacure for Operations (regulations)",
+    "format": "PDF",
+    "href": "/documents/1-1-1-Seacure-for-Operations_v2026-04-10.pdf",
+    "size": 795753
+   },
+   {
+    "title": "Requirements at one glance",
+    "format": "PDF",
+    "href": "/documents/1-1-2-Green-Award-Requirements-at-one-glance-for-ALL-ship-types_2025_v1.0.pdf",
+    "size": 250460
+   },
+   {
+    "title": "Ships eligible for Intermediate Survey scheme",
+    "format": "PDF",
+    "href": "/documents/1-1-3-Ships-eligible-for-Intermediate-Survey-scheme_230224.pdf",
+    "size": 20344
+   },
+   {
+    "title": "How to use the Interactive Checklist",
+    "format": "PDF",
+    "href": "/documents/1-1-4-Using-the-Interactive-Checklist-of-Green-Award-Requirements-Annex-3.pdf",
+    "size": 339978
+   }
+  ],
+  "ships": [
+   {
+    "name": "Oil Tankers",
+    "version": "2025-1.1",
+    "requirements": {
+     "title": "Oil Tanker requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-2-Oil-tanker-requirements-Version-2025-1.1.pdf",
+     "size": 2793727
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-2-1-Oil-tanker-office-checklist-Version-2025-1.1.xlsx",
+     "size": 347314
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-2-2-Oil-tanker-ship-checklist-Version-2025-1.1.xlsx",
+     "size": 479271
+    }
+   },
+   {
+    "name": "Chemical Tankers",
+    "version": "2025-2.0",
+    "requirements": {
+     "title": "Chemical Tanker requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-3-Chemical-tanker-requirements-Version-2025-2.0.pdf",
+     "size": 2812951
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-3-1-Chemical-tanker-office-checklist-Version-2025-2.0.xlsx",
+     "size": 418920
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-3-2-Chemical-tanker-ship-checklist-Version-2025-2.0.xlsx",
+     "size": 631540
+    }
+   },
+   {
+    "name": "Bulk Carriers",
+    "version": "2025-1.0",
+    "requirements": {
+     "title": "Bulk Carrier requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-4-Bulk-carrier-requirements-Version-2025-1.0.pdf",
+     "size": 2911139
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-4-1-Bulk-carrier-office-checklist-Version-2025-1.0.xlsx",
+     "size": 504020
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-4-2-Bulk-carrier-ship-checklist-Version-2025-1.0-1.xlsx",
+     "size": 793229
+    }
+   },
+   {
+    "name": "Bulk Carriers (General Cargo Carrier)",
+    "version": "2025-1.0",
+    "requirements": {
+     "title": "Bulk Carrier (General Cargo Carrier) requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-5-Bulk-carrier-GCC-requirements-Version-2025-1.0.pdf",
+     "size": 2969435
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-5-1-Bulk-carrier-GCC-office-checklist-Version-2025-1.0.xlsx",
+     "size": 548357
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-5-2-Bulk-carrier-GCC-ship-checklist-Version-2025-1.0.xlsx",
+     "size": 802289
+    }
+   },
+   {
+    "name": "Bulk Carriers (Cement Carriers)",
+    "version": "2025-2.0",
+    "requirements": {
+     "title": "Bulk Carrier (Cement Carriers) requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-6-Bulk-carrier-BCE-requirements-Version-2025-2.0.pdf",
+     "size": 2906237
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-6-1-Bulk-carrier-BCE-office-checklist-Version-2025-2.0.xlsx",
+     "size": 505701
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-6-2-Bulk-carrier-BCE-ship-checklist-Version-2025-2.0.xlsx",
+     "size": 797049
+    }
+   },
+   {
+    "name": "LNG Carriers",
+    "version": "2025-1.0",
+    "requirements": {
+     "title": "LNG Carrier requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-8-LNG-carrier-requirements-Version-2025-1.0.pdf",
+     "size": 2826388
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-8-1-LNG-carrier-office-checklist-Version-2025-1.0.xlsx",
+     "size": 446755
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-8-2-LNG-carrier-ship-checklist-Version-2025-1.0.xlsx",
+     "size": 521114
+    }
+   },
+   {
+    "name": "Container Carrier",
+    "version": "2025-1.0",
+    "requirements": {
+     "title": "Container Carrier requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-9-Container-carrier-requirements-Version-2025-1.0.pdf",
+     "size": 2746864
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-9-1-Container-carrier-office-checklist-Version-2025-1.0.xlsx",
+     "size": 674717
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-9-2-Container-carrier-ship-checklist-Version-2025-1.0.xlsx",
+     "size": 1022868
+    }
+   },
+   {
+    "name": "LPG Carriers",
+    "version": "2025-1.0",
+    "requirements": {
+     "title": "LPG Carrier requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-10-LPG-carrier-requirements-Version-2025-1.0.pdf",
+     "size": 2828596
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-10-1-LPG-carrier-office-checklist-Version-2025-1.0.xlsx",
+     "size": 455651
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-10-2-LPG-carrier-ship-checklist-Version-2025-1.0.xlsx",
+     "size": 567198
+    }
+   },
+   {
+    "name": "Offshore Vessels",
+    "version": "2025-1.0",
+    "requirements": {
+     "title": "Offshore Vessels requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-11-Offshore-supply-requirements-Version-2025-1.0.pdf",
+     "size": 2631356
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-11-1-Offshore-supply-office-checklist-Version-2025-1.0.xlsx",
+     "size": 473318
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-11-2-Offshore-supply-ship-checklist-Version-2025-1.0.xlsx",
+     "size": 757983
+    }
+   },
+   {
+    "name": "Ro-Ro Cargo Ships",
+    "version": "2025-1.0",
+    "requirements": {
+     "title": "Ro-Ro Cargo Ship requirements - FULL (.pdf)",
+     "format": "PDF",
+     "href": "/documents/1-12-Ro-Ro-requirements-Version-2025-1.0.pdf",
+     "size": 2817463
+    },
+    "office": {
+     "title": "Checklist for Office Audit (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-12-1-Ro-Ro-office-checklist-Version-2025-1.0.xlsx",
+     "size": 459824
+    },
+    "ship": {
+     "title": "Checklist for Ship Survey (interactive version) (.xlsx)",
+     "format": "Excel",
+     "href": "/documents/1-12-2-Ro-Ro-ship-checklist-Version-2025-1.0.xlsx",
+     "size": 686293
+    }
+   }
+  ]
+ },
+ "inland": {
+  "inland-navigation": {
+   "version": "2027",
+   "files": {
+    "en": {
+     "requirements": {
+      "title": "Program of Requirements",
+      "format": "Excel",
+      "href": "/documents/2027-EN-Programme-of-Requirements-GA-Navigation_v1.0.xlsx",
+      "size": 291996
+     },
+     "guide": {
+      "title": "Reader's guide",
+      "format": "PDF",
+      "href": "/documents/2027-EN-Guidance-Notes-GA-Inland-Shipping_v1.0.pdf",
+      "size": 865867
+     },
+     "tariffs": {
+      "title": "Tariffs 2027 (from 1 January)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-EN.pdf",
+      "size": 156121
+     }
+    },
+    "de": {
+     "requirements": {
+      "title": "Programm der Anforderungen",
+      "format": "Excel",
+      "href": "/documents/2027-DE-Programm-der-Anforderungen-GA-Binnenschifffahrt_v1.0.xlsx",
+      "size": 292048
+     },
+     "guide": {
+      "title": "Leseführer",
+      "format": "PDF",
+      "href": "/documents/2027-DE-Leitfaden-GA-Binnenschifffahrt_v1.0.pdf",
+      "size": 991430
+     },
+     "tariffs": {
+      "title": "Tarife 2027 (ab 1. Januar)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-DE.pdf",
+      "size": 155121
+     }
+    },
+    "fr": {
+     "requirements": {
+      "title": "Programme d'Exigences",
+      "format": "Excel",
+      "href": "/documents/2027-FR-Programme-des-exigences-GA-Navigation_v1.0.xlsx",
+      "size": 291433
+     },
+     "guide": {
+      "title": "Guide de lecture",
+      "format": "PDF",
+      "href": "/documents/2027-FR-Guide-GA-Navigation-interieure_v1.0.pdf",
+      "size": 1005428
+     },
+     "tariffs": {
+      "title": "Tarifs 2027 (à partir du 1er janvier)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-FR.pdf",
+      "size": 154825
+     }
+    },
+    "nl": {
+     "requirements": {
+      "title": "Programma van Eisen",
+      "format": "Excel",
+      "href": "/documents/2027-NL-Programma-van-Eisen-GA-Binnenvaart_v1.0.xlsx",
+      "size": 157025
+     },
+     "guide": {
+      "title": "Leeswijzer",
+      "format": "PDF",
+      "href": "/documents/2027-NL-Leeswijzer-GA-Binnenvaart_v1.0.pdf",
+      "size": 996313
+     },
+     "tariffs": {
+      "title": "Tarieven 2027 (vanaf 1 januari)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-NL.pdf",
+      "size": 153970
+     }
+    }
+   }
+  },
+  "river-cruise-vessels": {
+   "version": "2027",
+   "files": {
+    "en": {
+     "requirements": {
+      "title": "Program of Requirements",
+      "format": "Excel",
+      "href": "/documents/2027-EN-Requirements-GA-RiverCruiseVessels_v1.0.xlsx",
+      "size": 461628
+     },
+     "guide": {
+      "title": "Reader's guide",
+      "format": "PDF",
+      "href": "/documents/2027-EN-Guidance-Notes-GA-River-Cruise-Vessels_v1.0.pdf",
+      "size": 1039369
+     },
+     "tariffs": {
+      "title": "Tariffs 2027 (from 1 January)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-EN.pdf",
+      "size": 156121
+     }
+    },
+    "de": {
+     "requirements": {
+      "title": "Programm der Anforderungen",
+      "format": "Excel",
+      "href": "/documents/2027-DE-Anforderungen-GA-Flusskreuzfahrtschiffe_v1.0.xlsx",
+      "size": 461614
+     },
+     "guide": {
+      "title": "Leseführer",
+      "format": "PDF",
+      "href": "/documents/2027-DE-Leitfaden-GA-Flusskreuzfahrtschiffe_v1.0.pdf",
+      "size": 1257631
+     },
+     "tariffs": {
+      "title": "Tarife 2027 (ab 1. Januar)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-DE.pdf",
+      "size": 155121
+     }
+    },
+    "fr": {
+     "requirements": {
+      "title": "Programme d'Exigences",
+      "format": "Excel",
+      "href": "/documents/2027-FR-Exigences-GA-Bateaux-de-croisiere-fluviale_v1.0.xlsx",
+      "size": 462552
+     },
+     "guide": {
+      "title": "Guide de lecture",
+      "format": "PDF",
+      "href": "/documents/2027-FR-Guide-GA-Bateaux-de-croisiere-fluviale_v1.0.pdf",
+      "size": 1127553
+     },
+     "tariffs": {
+      "title": "Tarifs 2027 (à partir du 1er janvier)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-FR.pdf",
+      "size": 154825
+     }
+    },
+    "nl": {
+     "requirements": {
+      "title": "Programma van Eisen",
+      "format": "Excel",
+      "href": "/documents/2027-NL-Programma-van-Eisen-GA-Riviercruiseschepen_v1.0.xlsx",
+      "size": 295911
+     },
+     "guide": {
+      "title": "Leeswijzer",
+      "format": "PDF",
+      "href": "/documents/2027-NL-Leeswijzer-GA-Riviercruiseschepen_v1.0.pdf",
+      "size": 1161233
+     },
+     "tariffs": {
+      "title": "Tarieven 2027 (vanaf 1 januari)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-NL.pdf",
+      "size": 153970
+     }
+    }
+   }
+  },
+  "river-cruise-terminals": {
+   "version": "2025",
+   "files": {
+    "en": {
+     "requirements": {
+      "title": "Program of Requirements",
+      "format": "Excel",
+      "href": "/documents/2025-EN-Requirements-GA-RCV-Terminals-v1.2-23-08-2025.xlsx",
+      "size": 44048
+     },
+     "guide": {
+      "title": "Reader's guide",
+      "format": "PDF",
+      "href": "/documents/2025-EN-Reader-GA-RCV-Terminals-v1.2-23-08-2025.pdf",
+      "size": 1761759
+     },
+     "tariffs": {
+      "title": "Tariffs 2027 (from 1 January)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-EN.pdf",
+      "size": 156121
+     }
+    },
+    "de": {
+     "requirements": {
+      "title": "Programm der Anforderungen",
+      "format": "Excel",
+      "href": "/documents/2025-DE-Anforderungsprogramm-GA-RCV-Terminals-v1.2-23-08-2025.xlsx",
+      "size": 44225
+     },
+     "guide": {
+      "title": "Leseführer",
+      "format": "PDF",
+      "href": "/documents/2025-DE-Lesefuhrer-GA-RCV-Terminals-v1.2-23-08-2025.pdf",
+      "size": 1748300
+     },
+     "tariffs": {
+      "title": "Tarife 2027 (ab 1. Januar)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-DE.pdf",
+      "size": 155121
+     }
+    },
+    "fr": {
+     "requirements": {
+      "title": "Programme d'Exigences",
+      "format": "Excel",
+      "href": "/documents/2025-FR-Programme-dexigences-GA-Terminaux-v1.2-23-08-25.xlsx",
+      "size": 44131
+     },
+     "guide": {
+      "title": "Guide de lecture",
+      "format": "PDF",
+      "href": "/documents/2025-FR-Guide-GA-RCV-Terminals-v1.2-23-08-2025.pdf",
+      "size": 1830681
+     },
+     "tariffs": {
+      "title": "Tarifs 2027 (à partir du 1er janvier)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-FR.pdf",
+      "size": 154825
+     }
+    },
+    "nl": {
+     "requirements": {
+      "title": "Programma van Eisen",
+      "format": "Excel",
+      "href": "/documents/2025-NL-Programma-van-Eisen-GA-RCV-Terminals-v1.2-23-08-2025.xlsx",
+      "size": 44579
+     },
+     "guide": {
+      "title": "Leeswijzer",
+      "format": "PDF",
+      "href": "/documents/2025-NL-Leeswijzer-GA-RCV-Terminals-v1.2-23-08-2025.pdf",
+      "size": 1646888
+     },
+     "tariffs": {
+      "title": "Tarieven 2027 (vanaf 1 januari)",
+      "format": "PDF",
+      "href": "/documents/2027-GA-Inland-Shipping-tariff_v1.0-NL.pdf",
+      "size": 153970
+     }
+    }
+   }
+  }
+ },
+ "infosheet": {
+  "title": "GHG label infosheet",
+  "format": "PNG",
+  "href": "/documents/02-GHG-label-infosheet_v1.0.png",
+  "size": 98366
+ },
+ "letters": {
+  "nl": {
+   "title": "",
+   "format": "PDF",
+   "href": "/documents/2025-GA-Informatie-CO2-NL_2025-04-10.pdf",
+   "size": 259631
+  },
+  "en": {
+   "title": "",
+   "format": "PDF",
+   "href": "/documents/2025-GA-Information-CO2-EN_2025-04-10.pdf",
+   "size": 265726
+  },
+  "de": {
+   "title": "",
+   "format": "PDF",
+   "href": "/documents/2025-GA-Information-CO2-DE_2025-04-10.pdf",
+   "size": 247645
+  },
+  "fr": {
+   "title": "",
+   "format": "PDF",
+   "href": "/documents/2025-GA-Information-CO2-FR_2025-04-10.pdf",
+   "size": 260917
+  }
+ }
+}

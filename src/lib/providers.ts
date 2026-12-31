@@ -42,14 +42,14 @@ export function filterProviders(providers: Provider[], { sector, kind, country, 
         (sector === "all" || provider.sectors.includes(sector)) &&
         (kind === "all" || provider.kind === kind) &&
         (country === "all" || provider.country === country) &&
-        (criterion === "all" || provider.criteria.includes(criterion)) &&
-        (!q || `${provider.name} ${provider.category} ${provider.country ?? ""}`.toLowerCase().includes(q)),
+        (criterion === "all" || provider.criteria.includes(criterion) || provider.criteria.length === 0) &&
+        (!q || `${provider.name} ${provider.country ?? ""} ${provider.benefits.flatMap(({ items }) => items).join(" ")}`.toLowerCase().includes(q)),
     )
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export function providerCountries(providers: Provider[]): string[] {
-  return [...new Set(providers.map((p) => p.country).filter((c): c is string => !!c))].sort();
+  return [...new Set(providers.map((p) => p.country).filter((c): c is string => !!c))].sort((a, b) => a.localeCompare(b));
 }
 
 /** Number of providers per map area. */

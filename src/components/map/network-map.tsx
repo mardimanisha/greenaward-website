@@ -18,7 +18,6 @@ export async function NetworkMap({ sector, className }: { sector?: Exclude<Secto
       </div>
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <MapLegend area={t("Incentive providers in this area")} office={t("Green Award office")} />
-        <span className="text-xs text-muted-foreground italic">{t("Preview: a selection of the network, not the full list.")}</span>
       </figcaption>
     </figure>
   );

@@ -26,10 +26,10 @@ async function buildIndex(): Promise<(SearchResult & { text: string })[]> {
   const news = allArticles.map((a) => ({ title: a.title, href: `/news/${a.slug}`, excerpt: a.excerpt, kind: "News" as const, text: `${a.title} ${a.excerpt} ${a.topic} ${a.body.join(" ")}` }));
   const providers = allProviders.map((p) => ({
     title: p.name,
-    href: "/incentive-providers/directory",
-    excerpt: [p.category, p.country].filter(Boolean).join(" · "),
+    href: `/incentive-providers/directory?provider=${p.id}`,
+    excerpt: [p.country, p.benefits[0]?.items[0]].filter(Boolean).join(" · "),
     kind: "Incentive provider" as const,
-    text: `${p.name} ${p.category} ${p.country ?? ""}`,
+    text: `${p.name} ${p.country ?? ""}`,
   }));
   return [...pages, ...programmes, ...news, ...providers];
 }
