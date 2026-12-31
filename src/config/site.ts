@@ -19,6 +19,8 @@ export const siteConfig = {
     address: ["Westerkade 7b", "3016 CL Rotterdam", "The Netherlands"],
     /** Westerkade 7B in OpenStreetMap */
     location: { lat: 51.9065226, lon: 4.4781181 },
+    /** Opens the listing of Green Award in Google Maps; with the address alone Google picks another place. */
+    mapHref: "https://www.google.com/maps/search/?api=1&query=Green%20Award%20Foundation%2C%20Westerkade%207b%2C%20Rotterdam",
   },
   /** Languages are configured in src/i18n/config.ts. */
   social: [

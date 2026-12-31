@@ -6,6 +6,7 @@ import {
   CtaBlock,
   FaqBlock,
   FeaturesBlock,
+  HtmlBlock,
   LevelsBlock,
   ListBlock,
   PeopleBlock,
@@ -28,6 +29,8 @@ export async function BlockRenderer({ block }: { block: Block }) {
   switch (block.type) {
     case "rich-text":
       return <RichTextBlock block={block} />;
+    case "html":
+      return <HtmlBlock block={block} />;
     case "features":
       return <FeaturesBlock block={block} />;
     case "list":

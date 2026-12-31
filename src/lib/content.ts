@@ -9,11 +9,12 @@ import { articles } from "@/content/news";
 import { fullArticles } from "@/content/news-full";
 import { pages } from "@/content/pages";
 import { programmes } from "@/content/programmes";
+import { fullVacancies } from "@/content/vacancies-full";
 import { headquarters, mapAreas, providers } from "@/content/providers";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { getLocale, localize } from "@/i18n/server";
 import { filterNews, sortByDateDesc, type NewsFilter } from "@/lib/news";
-import type { ApplicationForm, ContentPage, DocumentRef, MapArea, NewsArticle, Programme, Provider, Sector } from "@/types/content";
+import type { ApplicationForm, Block, ContentPage, DocumentRef, MapArea, NewsArticle, Programme, Provider, Sector } from "@/types/content";
 
 /**
  * Data-access layer. Pages and components read content only through these functions,
@@ -38,7 +39,21 @@ export function getHomeContent() {
 }
 
 export async function getPage(path: string): Promise<ContentPage | undefined> {
-  return (await localized("pages", pages)).find((page) => page.path === path);
+  const page = (await localized("pages", pages)).find((page) => page.path === path);
+  return page && withFullVacancy(page);
+}
+
+/** Replaces the summary on a vacancy page by the complete text, in the visitor's language or else in English. */
+async function withFullVacancy(page: ContentPage): Promise<ContentPage> {
+  const texts = fullVacancies[page.path.replace("/organisation/careers/", "")];
+  const locale = await getLocale();
+  const found = texts?.[locale] ? locale : defaultLocale;
+  const sections = texts?.[found];
+  if (!sections) return page;
+  const about = page.blocks.find((block) => block.type === "rich-text")?.heading ?? "";
+  const text = sections.map(({ heading, html }, index): Block => ({ type: "html", id: `part-${index + 1}`, heading: heading || about, html, lang: found }));
+  const kept = page.blocks.filter((block) => block.type === "chips" || block.type === "cta");
+  return { ...page, blocks: [...kept.filter((block) => block.type === "chips"), ...text, ...kept.filter((block) => block.type === "cta")] };
 }
 
 /** Child slugs of a section, or of a page in it, e.g. "seagoing" → ["certification-process", …], for generateStaticParams. Same in every language. */

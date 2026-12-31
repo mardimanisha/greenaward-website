@@ -2,8 +2,11 @@ import type { IconName } from "@/lib/icons";
 import type { ContentPage, FeatureItem } from "@/types/content";
 
 /**
- * Open vacancies, summarised from https://greenaward.org/sea-shipping/job-vacancies/ (30 December 2026).
+ * Open vacancies on https://greenaward.org/sea-shipping/job-vacancies/ (30 December 2026).
  * Each one gets a card on the careers page and a page of its own. Remove an entry when the position is filled.
+ *
+ * The page shows the complete text from vacancies-full.json (`npm run vacancies:update`). The role, tasks
+ * and profile below are a summary, shown only for a vacancy that has not been imported.
  */
 interface Vacancy {
   slug: string;
@@ -16,8 +19,10 @@ interface Vacancy {
   facts: { label: string; detail: string }[];
   tasks: string[];
   profile: string[];
-  /** The complete vacancy text */
+  /** Where the complete text comes from */
   source: string;
+  /** The Dutch version, if Green Award published one */
+  sourceNl?: string;
 }
 
 const vacancies: Vacancy[] = [
@@ -76,6 +81,7 @@ const vacancies: Vacancy[] = [
       "You live in the Netherlands, within travelling distance of Rotterdam",
     ],
     source: "https://greenaward.org/sea-shipping/job-vacancy-data-research-coordinator/",
+    sourceNl: "https://greenaward.org/inland-shipping/nl/job-vacancy-data-research-coordinator/",
   },
   {
     slug: "ship-surveyor",
@@ -106,6 +112,8 @@ const vacancies: Vacancy[] = [
     source: "https://greenaward.org/sea-shipping/job-vacancy-ship-surveyor-seagoing-2026/",
   },
 ];
+
+export const vacancySources = vacancies.map(({ slug, source, sourceNl }) => ({ slug, sources: { en: source, ...(sourceNl && { nl: sourceNl }) } }));
 
 const path = (slug: string) => `/organisation/careers/${slug}`;
 
@@ -139,10 +147,7 @@ export const vacancyPages: ContentPage[] = vacancies.map((vacancy) => ({
       id: "apply",
       title: "Is this your job?",
       description: "Send your CV and motivation in English to secretariat@greenaward.org.",
-      actions: [
-        { label: "Apply by email", href: `mailto:secretariat@greenaward.org?subject=${encodeURIComponent(`Vacancy: ${vacancy.title}`)}` },
-        { label: "Full job description", href: vacancy.source },
-      ],
+      actions: [{ label: "Apply by email", href: `mailto:secretariat@greenaward.org?subject=${encodeURIComponent(`Vacancy: ${vacancy.title}`)}` }],
     },
   ],
 }));

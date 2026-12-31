@@ -38,10 +38,10 @@ export async function SiteFooter() {
         </div>
 
         <address className="flex flex-col gap-x-8 gap-y-3 border-t border-border py-5 text-slate not-italic md:flex-row md:items-center">
-          <span className="flex items-center gap-2 md:mr-auto">
+          <a href={contact.mapHref} target="_blank" rel="noopener" title={t("Open in Google Maps")} className="flex items-center gap-2 hover:text-navy md:mr-auto">
             <MapPin className="size-4 shrink-0 text-ocean" aria-hidden="true" />
             {contact.address.map((line) => t(line)).join(", ")}
-          </span>
+          </a>
           <a href={contact.phoneHref} className="flex items-center gap-2 hover:text-navy">
             <Phone className="size-4 shrink-0 text-ocean" aria-hidden="true" />
             {contact.phone}

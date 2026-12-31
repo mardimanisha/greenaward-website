@@ -175,6 +175,8 @@ export interface FeatureItem {
 
 export type Block =
   | { type: "rich-text"; id?: string; heading?: string; paragraphs: string[] }
+  /** Text imported from greenaward.org, in the language it was published in */
+  | { type: "html"; id?: string; heading: string; html: string; lang: string }
   | { type: "features"; id?: string; heading: string; intro?: string; items: FeatureItem[]; columns?: 2 | 3 | 4 }
   | { type: "list"; id?: string; heading: string; items: string[] }
   | { type: "chips"; id?: string; heading: string; intro?: string; items: { label: string; detail: string }[] }

@@ -9,6 +9,7 @@
     "lint": "eslint",
     "ships:update": "node scripts/update-certified-ships.mjs",
     "news:update": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-alias.mjs scripts/update-news.mjs",
+    "vacancies:update": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-alias.mjs scripts/update-vacancies.mjs",
     "i18n:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-alias.mjs scripts/i18n-check.mjs"
   },
   "dependencies": {

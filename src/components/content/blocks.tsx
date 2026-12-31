@@ -38,6 +38,16 @@ export function RichTextBlock({ block }: { block: BlockOf<"rich-text"> }) {
   );
 }
 
+export function HtmlBlock({ block }: { block: BlockOf<"html"> }) {
+  return (
+    <div lang={block.lang} className="max-w-3xl">
+      <BlockHeading heading={block.heading} />
+      {/* Safe: the import scripts only let plain text markup through. */}
+      <div className="article-text" dangerouslySetInnerHTML={{ __html: block.html }} />
+    </div>
+  );
+}
+
 const columnClass = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 xl:grid-cols-4" } as const;
 
 export function FeaturesBlock({ block }: { block: BlockOf<"features"> }) {
