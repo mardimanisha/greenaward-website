@@ -5,6 +5,7 @@
  * Components only render these shapes, so the content can later move to a CMS without touching the UI.
  */
 
+import type { OrganisationText } from "@/content/organisation";
 import type { IconName } from "@/lib/icons";
 
 export type Sector = "seagoing" | "inland" | "general";
@@ -186,6 +187,8 @@ export type Block =
   | { type: "programme-cards"; id?: string; heading: string; intro?: string }
   | { type: "news-feed"; id?: string; heading: string; sector?: Sector; newsType?: NewsType; limit?: number }
   | { type: "provider-map"; id?: string; heading: string; intro?: string; sector?: Exclude<Sector, "general"> }
+  /** Text of a greenaward.org page about the organisation; becomes one html block per heading, or a single one under `heading` */
+  | { type: "organisation-text"; id: string; heading?: string; source: OrganisationText }
   /** The three governing boards with their members, from content/boards.ts */
   | { type: "boards"; id?: string }
   | { type: "people"; id?: string; heading: string; intro?: string; people: { name: string; role: string; photo?: { src: string } }[] }

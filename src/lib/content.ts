@@ -8,6 +8,7 @@ import { homeContent } from "@/content/home";
 import { applyLinks, footerColumns, legalLinks, loginLinks, mainNav, quickAccess, simpleNav } from "@/content/navigation";
 import { articles } from "@/content/news";
 import { fullArticles } from "@/content/news-full";
+import { organisationTexts } from "@/content/organisation";
 import { pages } from "@/content/pages";
 import { programmes } from "@/content/programmes";
 import { vacancyFrame } from "@/content/vacancies";
@@ -42,7 +43,21 @@ export function getHomeContent() {
 
 export async function getPage(path: string): Promise<ContentPage | undefined> {
   const page = (await localized("pages", pages)).find((page) => page.path === path);
-  return page && withFullVacancy(page);
+  return page && withOrganisationTexts(await withFullVacancy(page));
+}
+
+/** Fills in Green Award's own texts, in the visitor's language if they published it, else in English. */
+async function withOrganisationTexts(page: ContentPage): Promise<ContentPage> {
+  const locale = await getLocale();
+  const blocks = page.blocks.flatMap((block): Block[] => {
+    if (block.type !== "organisation-text") return [block];
+    const texts = organisationTexts[block.source];
+    const lang = texts?.[locale] ? locale : defaultLocale;
+    const parts = texts?.[lang] ?? [];
+    if (block.heading && parts.length) return [{ type: "html", id: block.id, heading: block.heading, html: parts.map(({ heading, html }) => `<h3>${heading}</h3>${html}`).join(""), lang }];
+    return parts.map(({ heading, html }, index) => ({ type: "html", id: index ? `${block.id}-${index + 1}` : block.id, heading, html, lang }));
+  });
+  return { ...page, blocks };
 }
 
 /** Puts the job description on a vacancy page, in the visitor's language if Green Award published it, else in English. */

@@ -199,6 +199,10 @@
   & img {
     @apply mx-auto h-auto max-w-full rounded-2xl;
   }
+  /* Small pictures are logos: keep their corners. */
+  & img[width="420"] {
+    @apply rounded-none;
+  }
   & figcaption {
     @apply mt-2.5 text-center text-sm leading-relaxed text-muted-foreground;
   }

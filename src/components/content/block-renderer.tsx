@@ -31,6 +31,9 @@ export async function BlockRenderer({ block }: { block: Block }) {
       return <RichTextBlock block={block} />;
     case "html":
       return <HtmlBlock block={block} />;
+    case "organisation-text":
+      // Replaced by html blocks in lib/content.ts
+      return null;
     case "features":
       return <FeaturesBlock block={block} />;
     case "chips":
