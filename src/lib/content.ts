@@ -9,6 +9,7 @@ import { articles } from "@/content/news";
 import { fullArticles } from "@/content/news-full";
 import { pages } from "@/content/pages";
 import { programmes } from "@/content/programmes";
+import { vacancyFrame } from "@/content/vacancies";
 import { fullVacancies } from "@/content/vacancies-full";
 import { headquarters, mapAreas, providers } from "@/content/providers";
 import { defaultLocale, type Locale } from "@/i18n/config";
@@ -43,17 +44,23 @@ export async function getPage(path: string): Promise<ContentPage | undefined> {
   return page && withFullVacancy(page);
 }
 
-/** Replaces the summary on a vacancy page by the complete text, in the visitor's language or else in English. */
+/** Puts the job description on a vacancy page, in the visitor's language if Green Award published it, else in English. */
 async function withFullVacancy(page: ContentPage): Promise<ContentPage> {
   const texts = fullVacancies[page.path.replace("/organisation/careers/", "")];
   const locale = await getLocale();
   const found = texts?.[locale] ? locale : defaultLocale;
   const sections = texts?.[found];
-  if (!sections) return page;
-  const about = page.blocks.find((block) => block.type === "rich-text")?.heading ?? "";
-  const text = sections.map(({ heading, html }, index): Block => ({ type: "html", id: `part-${index + 1}`, heading: heading || about, html, lang: found }));
-  const kept = page.blocks.filter((block) => block.type === "chips" || block.type === "cta");
-  return { ...page, blocks: [...kept.filter((block) => block.type === "chips"), ...text, ...kept.filter((block) => block.type === "cta")] };
+  const frame = vacancyFrame[found];
+  if (!sections || !frame) return page;
+  const text = sections.map(({ heading, html }, index): Block => ({
+    type: "html",
+    id: `part-${index + 1}`,
+    heading,
+    html: index === 0 ? `<blockquote>${frame.slogan}</blockquote>${html}` : html,
+    lang: found,
+  }));
+  const apply = page.blocks.map((block) => (block.type === "cta" ? { ...block, title: frame.interested, description: frame.send } : block));
+  return { ...page, blocks: [...text, ...apply] };
 }
 
 /** Child slugs of a section, or of a page in it, e.g. "seagoing" → ["certification-process", …], for generateStaticParams. Same in every language. */

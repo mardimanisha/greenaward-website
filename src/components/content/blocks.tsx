@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import Image from "next/image";
 
+import { ApplyMenu } from "@/components/content/apply-menu";
 import { ActionLink } from "@/components/shared/action-link";
 import { IconBadge } from "@/components/shared/icon-badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -64,8 +65,7 @@ export function FeaturesBlock({ block }: { block: BlockOf<"features"> }) {
             )}
           >
             <IconBadge name={item.icon} />
-            {item.label && <p className="mt-4 text-xs font-bold tracking-[0.1em] text-ocean uppercase">{item.label}</p>}
-            <h3 className={cn("text-[17px] font-bold", item.label ? "mt-1.5" : "mt-4")}>
+            <h3 className="mt-4 text-[17px] font-bold">
               {item.href ? (
                 // The link covers the whole card.
                 <Link href={item.href} className="outline-none group-hover:text-ocean after:absolute after:inset-0">
@@ -77,22 +77,6 @@ export function FeaturesBlock({ block }: { block: BlockOf<"features"> }) {
             </h3>
             <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">{item.description}</p>
             {item.href && <ArrowRight className="mt-auto box-content size-5 pt-5 text-ocean transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export function ListBlock({ block }: { block: BlockOf<"list"> }) {
-  return (
-    <div className="max-w-3xl">
-      <BlockHeading heading={block.heading} />
-      <ul className="space-y-3">
-        {block.items.map((item) => (
-          <li key={item} className="flex gap-3 leading-relaxed text-foreground/90">
-            <Check className="mt-1 size-4.5 shrink-0 text-ocean" aria-hidden="true" />
-            {item}
           </li>
         ))}
       </ul>
@@ -258,8 +242,10 @@ export function CtaBlock({ block }: { block: BlockOf<"cta"> }) {
       <div>
         <h2 className="text-2xl font-bold text-white">{block.title}</h2>
         <p className="mt-1.5 text-sky/85">{block.description}</p>
+        {block.apply && <p className="mt-1.5 text-lg font-semibold text-white">{block.apply.email}</p>}
       </div>
       <div className="flex flex-wrap gap-3">
+        {block.apply && <ApplyMenu {...block.apply} />}
         {block.actions.map((action, index) => (
           <ActionLink key={action.href} link={action} variant={index === 0 ? "inverse" : "outline-inverse"} />
         ))}

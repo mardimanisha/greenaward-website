@@ -18,7 +18,7 @@ const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "
 const write = process.argv.includes("--write");
 const locales = ["nl", "de", "fr"];
 
-const nonTextKeys = new Set(["href", "src", "id", "slug", "path", "section", "type", "kind", "icon", "sector", "sectors", "programme", "tone", "date", "newsType", "onlyFor", "criteria", "area", "side", "fit", "pattern", "level", "number", "certificate", "expires", "holder", "currentHref", "source"]);
+const nonTextKeys = new Set(["href", "src", "id", "slug", "path", "section", "type", "kind", "icon", "sector", "sectors", "programme", "tone", "date", "newsType", "onlyFor", "criteria", "area", "side", "fit", "pattern", "level", "number", "certificate", "expires", "holder", "currentHref", "source", "subject"]);
 const hasLetters = (s) => /\p{L}/u.test(s);
 
 function walk(value, out) {

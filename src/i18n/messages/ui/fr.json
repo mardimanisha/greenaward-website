@@ -155,5 +155,9 @@
   "Previous insights": "Analyses précédentes",
   "More insights": "Plus d'analyses",
   "Back to top": "Retour en haut de page",
-  "Open in Google Maps": "Ouvrir dans Google Maps"
+  "Open in Google Maps": "Ouvrir dans Google Maps",
+  "Open my email app": "Ouvrir ma messagerie",
+  "Write in {name}": "Écrire dans {name}",
+  "Address copied": "Adresse copiée",
+  "Copy the email address": "Copier l'adresse e-mail"
 }

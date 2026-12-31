@@ -445,16 +445,16 @@ export const pages: ContentPage[] = [
     section: "organisation",
     eyebrow: "Organisation",
     title: "Careers",
-    summary: "Show your talent and join our team in Rotterdam.",
+    summary: "Job vacancies",
+    // Literally from greenaward.org, like the vacancies themselves.
     blocks: [
       {
         type: "features",
-        heading: "Current vacancies",
-        intro: "Send us your qualifications, experience and motivation. Interviews are in English.",
+        heading: "We are looking for:",
+        intro: "Application stating qualifications, experience, motivation and contact details would be welcomed by Bureau Green Award. The interviews will be in English.",
         columns: 3,
         items: vacancyCards,
       },
-      { type: "cta", title: "Interested in working with us?", description: "Send an open application to the office in Rotterdam.", actions: [{ label: "Contact us", href: "/contact?subject=careers" }] },
     ],
   },
   ...vacancyPages,

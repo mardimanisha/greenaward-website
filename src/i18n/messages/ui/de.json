@@ -155,5 +155,9 @@
   "Previous insights": "Vorherige Einblicke",
   "More insights": "Weitere Einblicke",
   "Back to top": "Nach oben",
-  "Open in Google Maps": "In Google Maps öffnen"
+  "Open in Google Maps": "In Google Maps öffnen",
+  "Open my email app": "Mein E-Mail-Programm öffnen",
+  "Write in {name}": "In {name} schreiben",
+  "Address copied": "Adresse kopiert",
+  "Copy the email address": "E-Mail-Adresse kopieren"
 }

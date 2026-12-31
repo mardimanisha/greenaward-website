@@ -166,8 +166,6 @@ export interface DocumentRef {
 export interface FeatureItem {
   title: string;
   description: string;
-  /** Small line above the title */
-  label?: string;
   icon?: IconName;
   /** Makes the whole card a link */
   href?: string;
@@ -178,7 +176,6 @@ export type Block =
   /** Text imported from greenaward.org, in the language it was published in */
   | { type: "html"; id?: string; heading: string; html: string; lang: string }
   | { type: "features"; id?: string; heading: string; intro?: string; items: FeatureItem[]; columns?: 2 | 3 | 4 }
-  | { type: "list"; id?: string; heading: string; items: string[] }
   | { type: "chips"; id?: string; heading: string; intro?: string; items: { label: string; detail: string }[] }
   | { type: "steps"; id?: string; heading: string; intro?: string; steps: { title: string; description: string; owner?: string }[]; cycle?: boolean }
   | { type: "levels"; id?: string; heading: string; intro?: string; levels: { name: string; tag: string; description: string; tone: "bronze" | "silver" | "gold" | "platinum" }[] }
@@ -190,7 +187,7 @@ export type Block =
   | { type: "news-feed"; id?: string; heading: string; sector?: Sector; newsType?: NewsType; limit?: number }
   | { type: "provider-map"; id?: string; heading: string; intro?: string; sector?: Exclude<Sector, "general"> }
   | { type: "people"; id?: string; heading: string; intro?: string; people: { name: string; role: string; photo?: { src: string } }[] }
-  | { type: "cta"; id?: string; title: string; description: string; actions: Link[] };
+  | { type: "cta"; id?: string; title: string; description: string; actions: Link[]; apply?: { label: string; email: string; subject: string } };
 
 export type BlockType = Block["type"];
 
